@@ -1,31 +1,49 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주유기록 · 강두원</title><meta property="og:title" content="주유기록 · 강두원"><meta property="og:description" content="운전자가 주유 내역과 차량 유지비를 기록하는 모바일 차계부"><meta name="description" content="운전자가 주유 내역과 차량 유지비를 기록하는 모바일 차계부"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>주유기록 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="주유기록 · 강두원"><meta property="og:description" content="운전자가 주유 내역과 차량 유지비를 기록하는 모바일 차계부"><meta name="description" content="운전자가 주유 내역과 차량 유지비를 기록하는 모바일 차계부"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 07</div>
- <h1>주유기록</h1><h2>운전자가 주유 내역과 차량 유지비를 기록하는 모바일 차계부</h2>
- <div class="facts">IBRDOS · Nogglee Crew　·　2024.03 - 2026.07<br>앱·백엔드 개발<br>React Native · Expo · AWS Lambda · MySQL</div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>주유 직후에는 계기판과 영수증을 번갈아 보며 여러 숫자를 적어야 합니다. 주유기록은 금액과 단가를 입력하면 이전 기록을 토대로 주행거리를 제안합니다. 여러 대의 차를 등록한 운전자도 차량별로 주유 내역과 연비, 연간 지출을 확인할 수 있습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">주요 구현 과정</a><a href="#part-3">사용 기술</a><a href="#part-4">기술적 의사결정</a><a href="#part-5">프로젝트 성과</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 5</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/fuel-log/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/fuel-log/0.webp" alt="주유기록 대표 이미지"></a><a href="../../media/fuel-log/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/fuel-log/1.webp" alt="주유기록 프로젝트 화면 1"></a><a href="../../media/fuel-log/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/fuel-log/2.webp" alt="주유기록 프로젝트 화면 2"></a><a href="../../media/fuel-log/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/fuel-log/3.webp" alt="주유기록 프로젝트 화면 3"></a><a href="../../media/fuel-log/4.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/fuel-log/4.webp" alt="주유기록 프로젝트 화면 4"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>운전자가 주유비와 차량 유지비를 기록할 수 있도록 만든 모바일 앱입니다. 두 명이 함께하는 프로젝트에서 앱과 백엔드를 개발하고 AWS 서버리스 인프라를 운영했습니다.</p><p>매번 숫자를 세 개씩 입력해야 하는 불편을 줄이기 위해 두 값만 입력하면 나머지를 계산하도록 만들었습니다. 평균 기록 시간이 30초에서 10초로 줄었고, 7개국 언어로 서비스를 제공했습니다.</p>
-
- <h2 id="part-1">인원 및 역할</h2><p>2명 (초기: 개발자 2명 → 이후: 개발자 1명 + 기획자 1명)</p>
-<p>내 역할: 개발 총괄</p>
+ <article class="case fuel-log">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　07 / 18</small></div>
+ <div class="case-top"><div><h1>주유기록</h1><p>운전자가 주유 내역과 차량 유지비를 기록하는 모바일 차계부</p></div>
+ </div>
+ <div class="facts"><b>앱·백엔드 개발</b><span>IBRDOS · Nogglee Crew</span><span>2024.03 - 2026.07</span></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M57 9h86v106l-11-6-10 6-11-6-11 6-11-6-11 6-10-6-11 6z"/><path d="M71 28h58M71 43h22m18 0h18M71 55h32m8 0h18M71 67h17m23 0h18M71 81h58"/><path d="M100 94h27" stroke="var(--ac)" stroke-width="6"/></svg>
+      <div><strong>주유 영수증</strong><p>금액과 리터당 단가 입력</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M34 94a66 66 0 1 1 132 0z" fill="var(--paint)"/><path d="M47 86h8m8-35 6 6m31-18v10m36 2-6 6m15 29h8" stroke-width="3"/><path d="M96 78l28-16-20 25Z" fill="var(--ac)"/><circle cx="100" cy="83" r="7"/></svg>
+      <div><strong>주행거리 제안</strong><p>이전 기록으로 예상값 계산</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M40 89h116"/><path fill="var(--paint)" d="M48 68h17v21H48zM76 57h17v32H76zM104 63h17v26h-17zM132 42h17v47h-17z"/></svg>
+      <div><strong>차량별 내역</strong><p>기록을 저장하고 연비 확인</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/fuel-log/2.webp" target="_blank" rel="noopener" aria-label="주유 정보 입력 원본 보기"><img loading="lazy" src="../../media/fuel-log/2.webp" alt="주유기록 · 주유 정보 입력"></a><figcaption>주유 정보 입력</figcaption></figure><figure><a href="../../media/fuel-log/0.webp" target="_blank" rel="noopener" aria-label="주유기록 대표 이미지 원본 보기"><img loading="lazy" src="../../media/fuel-log/0.webp" alt="주유기록 · 주유기록 대표 이미지"></a><figcaption>주유기록 대표 이미지</figcaption></figure><figure><a href="../../media/fuel-log/1.webp" target="_blank" rel="noopener" aria-label="앱 시작 화면 원본 보기"><img loading="lazy" src="../../media/fuel-log/1.webp" alt="주유기록 · 앱 시작 화면"></a><figcaption>앱 시작 화면</figcaption></figure><figure><a href="../../media/fuel-log/3.webp" target="_blank" rel="noopener" aria-label="차량과 기록 설정 원본 보기"><img loading="lazy" src="../../media/fuel-log/3.webp" alt="주유기록 · 차량과 기록 설정"></a><figcaption>차량과 기록 설정</figcaption></figure><figure><a href="../../media/fuel-log/4.webp" target="_blank" rel="noopener" aria-label="다크 모드의 주유 내역 원본 보기"><img loading="lazy" src="../../media/fuel-log/4.webp" alt="주유기록 · 다크 모드의 주유 내역"></a><figcaption>다크 모드의 주유 내역</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>주유 직후에 꼭 입력해야 할 숫자는 몇 개일까?</h2>
+ <div class="compare"><div><b>이전</b><p>영수증을 보며 금액과 단가를 입력한 뒤 계기판까지 확인해야 했습니다. 주행거리를 비워 두는 경우가 많았습니다.</p></div><div><b>개선</b><p>이전 주유 내역으로 예상 주행거리를 계산해 보여주고, 운전자가 필요할 때만 수정하도록 했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>3개 → 2개</dt><dd>주유할 때 직접 입력하는 숫자</dd></div><div><dt>157건 → 105건</dt><dd>주행거리 누락 건수. 업데이트 전후 각각 20일을 비교했습니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>React Native · Expo · AWS Lambda · MySQL</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>운전자들이 주유 내역을 <strong>10초 만에 간편하게</strong> 기록하고 관리할 수 있는 모바일 앱입니다. 주유 금액, 주행거리, 연비 등을 자동으로 계산하고 통계를 제공하여, 차량 유지비를 효율적으로 관리할 수 있도록 돕습니다.</p>
+<p><strong>주요 성과</strong></p>
+<ul>
+<li>다운로드: 500+</li>
+<li>DAU: 70+</li>
+<li>유저수: 2,000+</li>
+</ul>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>2명</strong> (초기: 개발자 2명 → 이후: 개발자 1명 + 기획자 1명)</p>
+<p><strong>내 역할: 개발 총괄</strong></p>
 <table>
 <thead>
 <tr>
@@ -35,68 +53,41 @@
 </thead>
 <tbody>
 <tr>
-<td>기획</td>
+<td><strong>기획</strong></td>
 <td>기획 단계부터 참여, UX 개선 제안</td>
 </tr>
 <tr>
-<td>개발</td>
+<td><strong>개발</strong></td>
 <td>프론트엔드(앱) &amp; 백엔드 전체 개발</td>
 </tr>
 <tr>
-<td>인프라</td>
+<td><strong>인프라</strong></td>
 <td>AWS Lambda, RDS, S3 구축 및 관리</td>
 </tr>
 <tr>
-<td>외부 연동</td>
+<td><strong>외부 연동</strong></td>
 <td>SMS 인증, 광고 시스템 연동</td>
 </tr>
 <tr>
-<td>유지보수</td>
+<td><strong>유지보수</strong></td>
 <td>버그 수정, 기능 업데이트, 성능 개선</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-2">주요 구현 과정</h2><h3>버전별 개발 히스토리</h3>
-<p>Version 1 (2024.03) - MVP 출시</p>
-<ul>
-<li>휴대폰 번호 로그인</li>
-<li>기본 주유 기록 기능</li>
-<li>DB 기반 데이터 저장</li>
-</ul>
-<p>Version 2 (2024.11) - 사용성 개선</p>
-<ul>
-<li>디자인 전면 개편</li>
-<li>차량 다중 등록 기능</li>
-<li>연간 데이터 종합 보기</li>
-<li>여러 편의 기능 추가</li>
-</ul>
-<p>Version 3 (2025.01) - 글로벌 확장</p>
-<ul>
-<li>ID/PW 로그인으로 변경</li>
-<li>7개국 언어 지원</li>
-<li>로그인 플로우 개선</li>
-</ul>
-<h3>간헐적인 인증 문자 전송 실패</h3>
-<p>처음에는 문자가 발송되지만 시간이 지나면 요청이 거절됐습니다. AWS Lambda가 실행 환경을 재사용하면서 초기화 시점에 만든 시각 정보도 남아 있었습니다. 요청마다 시각을 새로 읽어 서명을 생성하도록 고쳤습니다.</p>
-<h3>기존 기록을 보존하는 로그인 전환</h3>
-<p>해외 사용자를 위해 휴대폰 번호 인증에서 아이디와 비밀번호 방식으로 전환했습니다. 기존 사용자 식별자를 유지해 로그인 방식이 바뀌어도 차량 정보와 주유 내역이 연결되도록 했습니다.</p>
-<h3>7개국 언어 지원</h3>
-<p>기존 JSON 번역 파일을 유지하면서 React Context로 언어 설정을 공유했습니다. 각 화면은 같은 키를 사용하고 선택한 언어에 따라 다른 문구를 표시합니다.</p>
-<h3>입력해야 하는 숫자 줄이기</h3>
-<p>주유 금액과 리터당 가격에 더해 계기판의 누적 주행거리까지 매번 입력해야 했습니다. 이전 주유 기록으로 예상값을 제시하고 필요하면 직접 수정하도록 했습니다. 업데이트 전후 각 20일을 비교했을 때 주행거리를 비워 둔 기록은 157건에서 105건으로 줄었습니다.</p>
-<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
-<pre><code>// Frontend (Mobile)
-React Native + TypeScript
-Expo (Build &amp; Deployment)
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><h3>개발 스택</h3>
+<pre><code class="language-ts"><span class="hljs-comment">// Frontend (Mobile)</span>
+<span class="hljs-title class_">React</span> <span class="hljs-title class_">Native</span> + <span class="hljs-title class_">TypeScript</span>
+<span class="hljs-title class_">Expo</span> (<span class="hljs-title class_">Build</span> &amp; <span class="hljs-title class_">Deployment</span>)
 
-// Backend
-Node.js + Fastify (Server Framework)
-Objection.js (ORM)
+<span class="hljs-comment">// Backend</span>
+<span class="hljs-title class_">Node</span>.<span class="hljs-property">js</span> + <span class="hljs-title class_">Fastify</span> (<span class="hljs-title class_">Server</span> <span class="hljs-title class_">Framework</span>)
+<span class="hljs-title class_">Objection</span>.<span class="hljs-property">js</span> (<span class="hljs-variable constant_">ORM</span>)
 
-// Database &amp; Infrastructure
-AWS RDS (MySQL)
-AWS Lambda (Serverless)
-AWS S3 (Media Storage)
+<span class="hljs-comment">// Database &amp; Infrastructure</span>
+<span class="hljs-variable constant_">AWS</span> <span class="hljs-title function_">RDS</span> (<span class="hljs-title class_">MySQL</span>)
+<span class="hljs-variable constant_">AWS</span> <span class="hljs-title class_">Lambda</span> (<span class="hljs-title class_">Serverless</span>)
+<span class="hljs-variable constant_">AWS</span> <span class="hljs-title function_">S3</span> (<span class="hljs-title class_">Media</span> <span class="hljs-title class_">Storage</span>)
 </code></pre>
 <h3>외부 서비스</h3>
 <table>
@@ -108,20 +99,246 @@ AWS S3 (Media Storage)
 </thead>
 <tbody>
 <tr>
-<td>Naver Cloud SMS</td>
+<td><strong>Naver Cloud SMS</strong></td>
 <td>휴대폰 인증</td>
 </tr>
 <tr>
-<td>Google AdMob</td>
+<td><strong>Google AdMob</strong></td>
 <td>광고 배너</td>
 </tr>
 <tr>
-<td>Expo</td>
+<td><strong>Expo</strong></td>
 <td>앱 빌드 및 배포 자동화</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-4">기술적 의사결정</h2><h3>Why React Native?</h3>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>버전별 개발 히스토리</h3>
+<p><strong>Version 1 (2024.03)</strong> - MVP 출시</p>
+<ul>
+<li>휴대폰 번호 로그인</li>
+<li>기본 주유 기록 기능</li>
+<li>DB 기반 데이터 저장</li>
+</ul>
+<p><strong>Version 2 (2024.11)</strong> - 사용성 개선</p>
+<ul>
+<li>디자인 전면 개편</li>
+<li>차량 다중 등록 기능</li>
+<li>연간 데이터 종합 보기</li>
+<li>여러 편의 기능 추가</li>
+</ul>
+<p><strong>Version 3 (2025.01)</strong> - 글로벌 확장</p>
+<ul>
+<li>ID/PW 로그인으로 변경</li>
+<li>7개 국 언어 지원</li>
+<li>로그인 플로우 개선</li>
+</ul>
+<h3>1. Lambda 콜드스타트 문제 해결</h3>
+<p>운영 중 SMS 전송이 간헐적으로 실패하는 문제가 발생했습니다.</p>
+<p><strong>문제 상황:</strong></p>
+<ul>
+<li>초기 호출은 성공하지만, 시간이 지나면 SMS 전송이 실패</li>
+<li>Naver Cloud SMS API에서 401 Unauthorized 에러 반환</li>
+</ul>
+<p><strong>원인 분석:</strong></p>
+<p>함수 초기화 때 만들어 둔 시각이 다음 요청에도 그대로 쓰였습니다.</p>
+<p><strong>문제의 핵심:</strong></p>
+<p>AWS Lambda는 콜드스타트 후 컨테이너를 재사용합니다. 함수 초기화 시점에 생성한 <code>timestamp</code>가 고정되어 있어, 다음 호출부터는 오래된 timestamp로 HMAC 서명을 생성하게 되어 Naver SMS API 서명 검증에 실패했습니다.</p>
+<p><strong>해결 방법:</strong></p>
+<p>문자 전송을 요청할 때마다 시각을 다시 읽어 서명하도록 바꿨습니다.</p>
+<p><strong>성과:</strong></p>
+<ul>
+<li>문제 파악 및 해결: <strong>2일</strong></li>
+<li>SMS 전송 실패 완전 해결</li>
+<li>Lambda 컨테이너 재사용 메커니즘에 대한 깊은 이해</li>
+</ul>
+<h3>2. 호환성 유지 로그인 전환</h3>
+<p>기존 사용자들의 데이터를 유지하면서 로그인 방식을 변경해야 했습니다.</p>
+<p><strong>요구사항:</strong></p>
+<ul>
+<li>Version 1,2: 휴대폰 번호 SMS 인증</li>
+<li>Version 3: ID/Password 로그인</li>
+<li>기존 사용자 데이터 유지</li>
+<li>자연스러운 사용자 경험</li>
+</ul>
+<p><strong>구현 전략:</strong></p>
+<p>이전 계정을 유지한 채 새로운 로그인 방식으로 전환할 수 있도록 두 로그인 절차를 함께 지원했습니다.</p>
+<p><strong>특징:</strong></p>
+<ul>
+<li>기존 JWT 토큰 구조(<code>user_pk</code>) 유지로 호환성 보장</li>
+<li>계정 전환을 강제하지 않고 선택적으로 유도</li>
+<li>두 방식 모두 지원하여 사용자 편의성 극대화</li>
+</ul>
+<h3>3. 라이브러리 없는 다국어 구현</h3>
+<p><strong>문제 상황:</strong></p>
+<ul>
+<li>기존에 사용하던 커스텀 JSON 포맷이 i18n 라이브러리 포맷과 달라 변환이 어려움</li>
+<li>7개 국 언어 지원 필요</li>
+</ul>
+<p><strong>우리의 JSON 포맷:</strong></p>
+<pre><code class="language-json">{
+  &quot;ko&quot;: {
+    &quot;welcome&quot;: &quot;환영합니다&quot;,
+    &quot;login&quot;: {
+      &quot;title&quot;: &quot;로그인&quot;,
+      &quot;button&quot;: &quot;로그인하기&quot;
+    }
+  },
+  &quot;en&quot;: {
+    &quot;welcome&quot;: &quot;Welcome&quot;,
+    &quot;login&quot;: {
+      &quot;title&quot;: &quot;Login&quot;,
+      &quot;button&quot;: &quot;Sign In&quot;
+    }
+  }
+}
+</code></pre>
+<p><strong>React Context 기반 구현:</strong></p>
+<pre><code class="language-ts"><span class="hljs-comment">// 1. Context 생성</span>
+<span class="hljs-keyword">interface</span> I18nContextType {
+  <span class="hljs-attr">language</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">setLanguage</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">lang</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-built_in">void</span>;
+  <span class="hljs-attr">t</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">key</span>: <span class="hljs-built_in">string</span></span>) =&gt;</span> <span class="hljs-built_in">string</span>;
+}
+
+<span class="hljs-keyword">const</span> I18nContext = createContext&lt;I18nContextType&gt;(<span class="hljs-literal">null</span>!);
+
+<span class="hljs-comment">// 2. Provider 구현</span>
+<span class="hljs-keyword">const</span> <span class="hljs-attr">I18nProvider</span>: <span class="hljs-title class_">React</span>.<span class="hljs-property">FC</span> = <span class="hljs-function">(<span class="hljs-params">{ children }</span>) =&gt;</span> {
+  <span class="hljs-keyword">const</span> [language, setLanguage] = <span class="hljs-title function_">useState</span>(<span class="hljs-string">&#x27;ko&#x27;</span>);
+  <span class="hljs-keyword">const</span> translations = <span class="hljs-built_in">require</span>(<span class="hljs-string">`./locales/<span class="hljs-subst">${language}</span>.json`</span>);
+
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">t</span> = (<span class="hljs-params"><span class="hljs-attr">key</span>: <span class="hljs-built_in">string</span></span>) =&gt; {
+    <span class="hljs-keyword">const</span> keys = key.<span class="hljs-title function_">split</span>(<span class="hljs-string">&#x27;.&#x27;</span>);
+    <span class="hljs-keyword">let</span> value = translations[language];
+
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> k <span class="hljs-keyword">of</span> keys) {
+      value = value?.[k];
+    }
+
+    <span class="hljs-keyword">return</span> value || key;
+  };
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">I18nContext.Provider</span> <span class="hljs-attr">value</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">language</span>, <span class="hljs-attr">setLanguage</span>, <span class="hljs-attr">t</span> }}&gt;</span>
+      {children}
+    <span class="hljs-tag">&lt;/<span class="hljs-name">I18nContext.Provider</span>&gt;</span></span>
+  );
+};
+
+<span class="hljs-comment">// 3. Hook 사용</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">LoginScreen</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> { t, language, setLanguage } = <span class="hljs-title function_">useI18n</span>();
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">View</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Text</span>&gt;</span>{t(&#x27;login.title&#x27;)}<span class="hljs-tag">&lt;/<span class="hljs-name">Text</span>&gt;</span>
+      <span class="hljs-tag">&lt;<span class="hljs-name">Button</span>&gt;</span>{t(&#x27;login.button&#x27;)}<span class="hljs-tag">&lt;/<span class="hljs-name">Button</span>&gt;</span>
+
+      <span class="hljs-tag">&lt;<span class="hljs-name">LanguageSelector</span>
+        <span class="hljs-attr">current</span>=<span class="hljs-string">{language}</span>
+        <span class="hljs-attr">onChange</span>=<span class="hljs-string">{setLanguage}</span>
+        <span class="hljs-attr">languages</span>=<span class="hljs-string">{[</span>&#x27;<span class="hljs-attr">ko</span>&#x27;, &#x27;<span class="hljs-attr">en</span>&#x27;, &#x27;<span class="hljs-attr">ja</span>&#x27;, &#x27;<span class="hljs-attr">zh</span>&#x27;, &#x27;<span class="hljs-attr">vi</span>&#x27;, &#x27;<span class="hljs-attr">es</span>&#x27;, &#x27;<span class="hljs-attr">fr</span>&#x27;]}
+      /&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">View</span>&gt;</span></span>
+  );
+};
+</code></pre>
+<p><strong>장점:</strong></p>
+<ul>
+<li>기존 JSON 포맷 그대로 사용</li>
+<li>외부 라이브러리 의존성 없음 (번들 크기 감소)</li>
+<li>React 기본 기능만으로 구현하여 과도한 추상화 방지</li>
+</ul>
+<h3>4. 스마트 자동 계산 로직</h3>
+<p>주유 기록 시 여러 데이터를 입력하는 것이 번거롭다는 피드백을 받았습니다.</p>
+<p><strong>필수 입력 항목:</strong></p>
+<ul>
+<li>현재 주유 금액</li>
+<li>리터당 단가</li>
+<li>현재 총 주행거리 (계기판 수치)</li>
+</ul>
+<p><strong>해결 방법: 과거 데이터 기반 예측</strong></p>
+<pre><code class="language-ts">interface FuelRecord {
+  amount: number;           // 주유 금액
+  pricePerLiter: number;    // 리터당 단가
+  totalKm: number;          // 총 주행거리
+  fuelEfficiency: number;   // 연비 (km/L)
+}
+
+// 자동 계산 로직
+const calculateTotalKm = (
+  prevRecord: FuelRecord,
+  currentAmount: number,
+  currentPricePerLiter: number
+): number =&gt; {
+  // 현재 주유량 (L) = 주유 금액 / 리터당 단가
+  const currentLiters = currentAmount / currentPricePerLiter;
+
+  // 예상 주행거리 = 직전 연비 * 현재 주유량
+  const expectedKm = prevRecord.fuelEfficiency * currentLiters;
+
+  // 예상 총 주행거리 = 직전 총 주행거리 + 예상 주행거리
+  return prevRecord.totalKm + expectedKm;
+};
+
+// UI 구현
+const AddRecordScreen = () =&gt; {
+  const [amount, setAmount] = useState('');
+  const [pricePerLiter, setPricePerLiter] = useState('');
+  const [totalKm, setTotalKm] = useState('');
+  const [isAutoCalculated, setIsAutoCalculated] = useState(false);
+
+  const prevRecord = usePreviousRecord();
+
+  useEffect(() =&gt; {
+    if (amount &amp;&amp; pricePerLiter &amp;&amp; prevRecord) {
+      const calculated = calculateTotalKm(
+        prevRecord,
+        parseFloat(amount),
+        parseFloat(pricePerLiter)
+      );
+
+      setTotalKm(calculated.toFixed(1));
+      setIsAutoCalculated(true);
+    }
+  }, [amount, pricePerLiter]);
+
+  return (
+    &lt;View&gt;
+      &lt;Input
+        label=&quot;주유 금액&quot;
+        value={amount}
+        onChange={setAmount}
+      /&gt;
+      &lt;Input
+        label=&quot;리터당 단가&quot;
+        value={pricePerLiter}
+        onChange={setPricePerLiter}
+      /&gt;
+      &lt;Input
+        label=&quot;총 주행거리&quot;
+        value={totalKm}
+        onChange={setTotalKm}
+        suffix={isAutoCalculated &amp;&amp; &quot;자동 계산&quot;}
+        editable={true} // 수동 수정 가능
+      /&gt;
+    &lt;/View&gt;
+  );
+};
+</code></pre>
+<p>“총 주행거리” 필드의 누락 건수가 업데이트 전 20일간 157건에서 이후 20일간 105건으로 약 33% 감소한 것을 관측하였습니다.</p>
+<p><strong>성과:</strong></p>
+<ul>
+<li>
+<p>입력 항목 3개 → 2개로 감소</p>
+</li>
+<li>
+<p>수동 수정 가능하여 유연성 유지</p>
+</li>
+</ul>
+</div></details>
+<details id="part-4"><summary>기술적 의사결정</summary><div><h3>Why React Native?</h3>
 <table>
 <thead>
 <tr>
@@ -131,15 +348,15 @@ AWS S3 (Media Storage)
 </thead>
 <tbody>
 <tr>
-<td>크로스 플랫폼</td>
+<td><strong>크로스 플랫폼</strong></td>
 <td>iOS/Android 동시 개발로 2인 팀 효율성 극대화</td>
 </tr>
 <tr>
-<td>Expo 생태계</td>
+<td><strong>Expo 생태계</strong></td>
 <td>OTA 업데이트, 쉬운 빌드/배포</td>
 </tr>
 <tr>
-<td>활발한 커뮤니티</td>
+<td><strong>활발한 커뮤니티</strong></td>
 <td>풍부한 라이브러리와 문제 해결 리소스</td>
 </tr>
 </tbody>
@@ -154,20 +371,45 @@ AWS S3 (Media Storage)
 </thead>
 <tbody>
 <tr>
-<td>비용 효율</td>
+<td><strong>비용 효율</strong></td>
 <td>사용한 만큼만 과금, 초기 비용 최소화</td>
 </tr>
 <tr>
-<td>서버 관리 불필요</td>
+<td><strong>서버 관리 불필요</strong></td>
 <td>인프라 운영 부담 제로</td>
 </tr>
 <tr>
-<td>확장성</td>
+<td><strong>확장성</strong></td>
 <td>사용자 증가 시 자동 스케일링</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-5">프로젝트 성과</h2><h3>기술적 성과</h3>
+</div></details>
+<details id="part-5"><summary>프로젝트 성과</summary><div><h3>비즈니스 성과</h3>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>수치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>다운로드</strong></td>
+<td>500+</td>
+</tr>
+<tr>
+<td><strong>DAU</strong></td>
+<td>70+</td>
+</tr>
+<tr>
+<td><strong>MAU</strong></td>
+<td>1,800+</td>
+</tr>
+</tbody>
+</table>
+<p>| <strong>지원 언어</strong> | 7개국 |</p>
+<h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>
@@ -177,33 +419,27 @@ AWS S3 (Media Storage)
 </thead>
 <tbody>
 <tr>
-<td>SMS 전송</td>
+<td><strong>SMS 전송</strong></td>
 <td>Lambda 콜드스타트 이슈 해결</td>
 </tr>
 <tr>
-<td>로그인 전환</td>
+<td><strong>로그인 전환</strong></td>
 <td>호환성 유지하며 ID/PW 지원</td>
 </tr>
 <tr>
-<td>다국어 지원</td>
+<td><strong>다국어 지원</strong></td>
 <td>라이브러리 없이 7개국 언어</td>
-</tr>
-<tr>
-<td>기록 시간</td>
-<td>평균 30초 → 10초</td>
-</tr>
-<tr>
-<td>자동 계산</td>
-<td>오차율 5% 이내</td>
 </tr>
 </tbody>
 </table>
 <h3>개인적 성장</h3>
 <ol>
-<li>서버리스 아키텍처 이해: Lambda 콜드스타트와 컨테이너 재사용 메커니즘에 대한 깊은 이해를 얻었습니다. 특히 상태 관리의 중요성과 timestamp 같은 시간 기반 데이터의 주의점을 배웠습니다.</li>
-<li>호환성 유지 설계: 기존 사용자의 데이터를 유지하면서 새로운 기능을 추가하는 방법을 배웠습니다. JWT 토큰 구조를 유지하면서 로그인 방식을 전환한 경험은 후향 호환성의 중요성을 일깨워줬습니다.</li>
-<li>사용자 경험 최적화: 실제 사용 패턴을 분석하여 입력 항목을 줄이고 자동 계산을 구현한 경험은, 사용자의 피드백을 기술적으로 해결하는 능력을 기르는 계기가 되었습니다.</li>
-<li>경량화 설계: 외부 라이브러리 대신 직접 구현을 선택하여 번들 크기를 줄이고 성능을 향상시킨 경험을 통해, 항상 라이브러리가 정답은 아니라는 것을 배웠습니다.</li>
+<li><strong>서버리스 아키텍처 이해</strong>: Lambda 콜드스타트와 컨테이너 재사용 메커니즘에 대한 깊은 이해를 얻었습니다. 특히 상태 관리의 중요성과 timestamp 같은 시간 기반 데이터의 주의점을 배웠습니다.</li>
+<li><strong>호환성 유지 설계</strong>: 기존 사용자의 데이터를 유지하면서 새로운 기능을 추가하는 방법을 배웠습니다. JWT 토큰 구조를 유지하면서 로그인 방식을 전환한 경험은 후향 호환성의 중요성을 일깨워줬습니다.</li>
+<li><strong>사용자 경험 최적화</strong>: 실제 사용 패턴을 분석하여 입력 항목을 줄이고 자동 계산을 구현한 경험은, 사용자의 피드백을 기술적으로 해결하는 능력을 기르는 계기가 되었습니다.</li>
+<li><strong>경량화 설계</strong>: 외부 라이브러리 대신 직접 구현을 선택하여 번들 크기를 줄이고 성능을 향상시킨 경험을 통해, 항상 라이브러리가 정답은 아니라는 것을 배웠습니다.</li>
 </ol>
-</section>
- <a class="next" href="../pawpawnut/">다음 프로젝트　포포넛 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+<p><strong>프로젝트 규모</strong>: 2인 프로젝트</p>
+</div></details></section>
+ <a class="next" href="../pawpawnut/">다음 프로젝트　포포넛 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

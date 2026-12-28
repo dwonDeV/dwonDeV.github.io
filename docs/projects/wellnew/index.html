@@ -1,31 +1,44 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>웰뉴 · 강두원</title><meta property="og:title" content="웰뉴 · 강두원"><meta property="og:description" content="가구 브랜드를 소개하는 반응형 웹사이트"><meta name="description" content="가구 브랜드를 소개하는 반응형 웹사이트"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>웰뉴 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="웰뉴 · 강두원"><meta property="og:description" content="가구 브랜드를 소개하는 반응형 웹사이트"><meta name="description" content="가구 브랜드를 소개하는 반응형 웹사이트"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 10</div>
- <h1>웰뉴</h1><h2>가구 브랜드를 소개하는 반응형 웹사이트</h2>
- <div class="facts">IBRDOS　·　2024.05 – 2024.12<br>프론트엔드 개발<br>Nuxt.js · Vue · GSAP</div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>의자 제조사 웰뉴의 제품과 계열사를 소개하는 웹사이트입니다. 방문자가 페이지를 아래로 스크롤하면 제품이 가로로 펼쳐지고, 영상에 맞춰 브랜드 로고가 바뀝니다. 휴대폰에서도 같은 순서로 브랜드와 제품을 둘러볼 수 있습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">주요 구현 과정</a><a href="#part-3">사용 기술</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 4</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/wellnew/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/0.webp" alt="웰뉴 대표 이미지"></a><a href="../../media/wellnew/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/1.webp" alt="웰뉴 프로젝트 화면 1"></a><a href="../../media/wellnew/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/2.webp" alt="웰뉴 프로젝트 화면 2"></a><a href="../../media/wellnew/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/3.webp" alt="웰뉴 프로젝트 화면 3"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>디자이너와 두 명이 한 팀으로 기업 홈페이지의 10개 페이지를 개발했습니다. 휴대폰부터 데스크톱까지 화면 크기에 맞춰 제품을 볼 수 있게 구성했습니다.</p><p>GSAP으로 스크롤에 반응하는 화면 전환과 캐러셀을 구현했습니다. 검색 엔진이 페이지 내용을 읽을 수 있도록 Nuxt.js의 서버 렌더링을 적용했습니다.</p>
-
- <h2 id="part-1">인원 및 역할</h2><p>총 2명 (디자이너 1명 + 개발자 1명)</p>
-<p>내 역할: 프론트엔드 개발자</p>
+ <article class="case wellnew">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　10 / 18</small></div>
+ <div class="case-top"><div><h1>웰뉴</h1><p>가구 브랜드를 소개하는 반응형 웹사이트</p></div>
+ </div>
+ <div class="facts"><b>프론트엔드 개발</b><span>IBRDOS</span><span>2024.05 – 2024.12</span></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="67" y="7" width="66" height="112" rx="11"/><rect x="73" y="24" width="54" height="77" rx="2" fill="var(--paint)"/><path d="M94 15h12M94 110h12M82 78h36M82 87h23"/><use href="#dwn-ok" x="100" y="51"/></svg>
+      <div><strong>세로 스크롤</strong><p>방문자가 페이지를 내림</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="14" y="32" width="66" height="62" rx="5"/><rect x="120" y="32" width="66" height="62" rx="5"/><rect x="54" y="20" width="92" height="86" rx="7" fill="var(--paint)"/><path d="M78 41v27h38v-6H79M86 68v17m25-17v17M24 63h18m-10-8-8 8 8 8m126-8h18m-8-8 8 8-8 8" fill="none"/></svg>
+      <div><strong>가로 탐색</strong><p>제품이 차례로 등장</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M89 45v32l28-16Z" fill="var(--paint)"/><path d="M36 89h128M36 89h47" fill="none"/><circle cx="83" cy="89" r="5" fill="var(--ac)"/></svg>
+      <div><strong>브랜드 전환</strong><p>영상과 로고가 함께 변경</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/wellnew/1.webp" target="_blank" rel="noopener" aria-label="의자 제품 소개 원본 보기"><img loading="lazy" src="../../media/wellnew/1.webp" alt="웰뉴 · 의자 제품 소개"></a><figcaption>의자 제품 소개</figcaption></figure><figure><a href="../../media/wellnew/2.webp" target="_blank" rel="noopener" aria-label="계열사별 브랜드 소개 원본 보기"><img loading="lazy" src="../../media/wellnew/2.webp" alt="웰뉴 · 계열사별 브랜드 소개"></a><figcaption>계열사별 브랜드 소개</figcaption></figure><figure><a href="../../media/wellnew/3.webp" target="_blank" rel="noopener" aria-label="인재상 안내 원본 보기"><img loading="lazy" src="../../media/wellnew/3.webp" alt="웰뉴 · 인재상 안내"></a><figcaption>인재상 안내</figcaption></figure><figure><a href="../../media/wellnew/0.webp" target="_blank" rel="noopener" aria-label="웰뉴 로고 원본 보기"><img loading="lazy" src="../../media/wellnew/0.webp" alt="웰뉴 · 웰뉴 로고"></a><figcaption>웰뉴 로고</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>제품과 로고가 어긋나지 않게 하려면?</h2>
+ <div class="compare"><div><b>이전</b><p>제품마다 영상이 준비되는 시간이 달라 화면에 나타난 제품과 로고가 서로 달라질 수 있었습니다.</p></div><div><b>개선</b><p>선택한 제품을 기준으로 영상과 로고를 함께 전환하고, 세로 스크롤 위치에 맞춰 제품을 가로로 배치했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>10개 페이지</dt><dd>디자이너와 함께 작업하며 전체 페이지 개발을 맡았습니다.</dd></div><div><dt>반응형 화면</dt><dd>휴대폰과 데스크톱에서 같은 순서로 제품을 둘러봅니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>Nuxt.js · Vue · GSAP</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>웰뉴는 <strong>프리미엄 의자 제조 기업</strong>의 회사 소개 홈페이지입니다. 클라이언트의 브랜드 아이덴티티를 표현하고 계열사를 효과적으로 소개하기 위해, <strong>GSAP 애니메이션</strong>과 <strong>Nuxt.js SSR</strong>을 활용하여 고품질의 인터랙티브 웹 경험을 구현했습니다.</p>
+<p>특히 <strong>세로 스크롤을 가로 스크롤로 전환</strong>하는 독창적인 UX와, <strong>동영상과 로고를 동기화한 계열사 캐러셀</strong>로 클라이언트로부터 높은 만족도를 얻었습니다.</p>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>총 2명</strong> (디자이너 1명 + 개발자 1명)</p>
+<p><strong>내 역할: 프론트엔드 개발자</strong></p>
 <table>
 <thead>
 <tr>
@@ -35,61 +48,557 @@
 </thead>
 <tbody>
 <tr>
-<td>전체 개발</td>
+<td><strong>전체 개발</strong></td>
 <td>10개 페이지 전체 개발</td>
 </tr>
 <tr>
-<td>GSAP 애니메이션</td>
+<td><strong>GSAP 애니메이션</strong></td>
 <td>스크롤 인터랙션, 캐러셀 구현</td>
 </tr>
 <tr>
-<td>반응형 디자인</td>
+<td><strong>반응형 디자인</strong></td>
 <td>모바일/태블릿/데스크탑 대응</td>
 </tr>
 <tr>
-<td>SEO 최적화</td>
+<td><strong>SEO 최적화</strong></td>
 <td>Nuxt.js SSR, 메타 태그, 사이트맵</td>
 </tr>
 <tr>
-<td>클라이언트 협업</td>
+<td><strong>클라이언트 협업</strong></td>
 <td>디자인 방향성 논의, 수정 사항 반영</td>
 </tr>
 </tbody>
 </table>
-<p>협업 방식:</p>
+<p><strong>협업 방식:</strong></p>
 <ul>
 <li>디자이너와 긴밀한 협업</li>
 <li>클라이언트와 직접 디자인 방향 논의</li>
 <li>반복적인 피드백 반영</li>
 </ul>
-<h2 id="part-2">주요 구현 과정</h2><h3>스크롤로 둘러보는 제품</h3>
-<p>GSAP ScrollTrigger로 세로 스크롤 위치에 맞춰 제품이 가로로 이동하도록 구현했습니다.</p>
-<h3>영상과 로고의 동기화</h3>
-<p>캐러셀에서 제품이 전환될 때 영상과 브랜드 로고가 함께 바뀌도록 연결했습니다. 영상 로딩 시간이 달라도 선택된 항목과 일치하도록 조정했습니다.</p>
-<h3>검색과 반응형 화면</h3>
-<p>Nuxt.js 서버 렌더링으로 페이지별 메타 정보를 제공하고 모바일과 태블릿, 데스크톱에 맞춰 제품 이미지와 문구 배치를 바꿨습니다.</p>
-<h2 id="part-3">사용 기술</h2><pre><code>// Frontend Framework
-Vue 3 + TypeScript
-Nuxt.js 3 (SSR)
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><pre><code class="language-ts"><span class="hljs-comment">// Frontend Framework</span>
+<span class="hljs-title class_">Vue</span> <span class="hljs-number">3</span> + <span class="hljs-title class_">TypeScript</span>
+<span class="hljs-title class_">Nuxt</span>.<span class="hljs-property">js</span> <span class="hljs-number">3</span> (<span class="hljs-variable constant_">SSR</span>)
 
-// Animation &amp; Interaction
-GSAP (GreenSock Animation Platform)
-ScrollTrigger Plugin
+<span class="hljs-comment">// Animation &amp; Interaction</span>
+<span class="hljs-title function_">GSAP</span> (<span class="hljs-title class_">GreenSock</span> <span class="hljs-title class_">Animation</span> <span class="hljs-title class_">Platform</span>)
+<span class="hljs-title class_">ScrollTrigger</span> <span class="hljs-title class_">Plugin</span>
 
-// Styling
-SCSS (Sass)
-Responsive Design (Mobile-first)
+<span class="hljs-comment">// Styling</span>
+<span class="hljs-title function_">SCSS</span> (<span class="hljs-title class_">Sass</span>)
+<span class="hljs-title class_">Responsive</span> <span class="hljs-title class_">Design</span> (<span class="hljs-title class_">Mobile</span>-first)
 
-// Performance
-Lazy Loading (Images, Videos)
-Code Splitting
+<span class="hljs-comment">// Performance</span>
+<span class="hljs-title class_">Lazy</span> <span class="hljs-title class_">Loading</span> (<span class="hljs-title class_">Images</span>, <span class="hljs-title class_">Videos</span>)
+<span class="hljs-title class_">Code</span> <span class="hljs-title class_">Splitting</span>
 
-// SEO
-SSR (Server-Side Rendering)
-Meta Tags
-Sitemap
+<span class="hljs-comment">// SEO</span>
+<span class="hljs-title function_">SSR</span> (<span class="hljs-title class_">Server</span>-<span class="hljs-title class_">Side</span> <span class="hljs-title class_">Rendering</span>)
+<span class="hljs-title class_">Meta</span> <span class="hljs-title class_">Tags</span>
+<span class="hljs-title class_">Sitemap</span>
 </code></pre>
-<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>1. GSAP 기반 스크롤 인터랙션</h3>
+<p>일반적인 세로 스크롤 대신 <strong>가로 스크롤</strong>로 전환되는 독창적인 인터랙션을 구현했습니다.</p>
+<p><strong>구현 개념:</strong></p>
+<p>사용자가 마우스 휠을 아래로 내리면 → 콘텐츠가 왼쪽으로 이동</p>
+<pre><code class="language-ts"><span class="hljs-comment">// GSAP ScrollTrigger를 활용한 가로 스크롤 구현</span>
+<span class="hljs-keyword">import</span> { gsap } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;gsap&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">ScrollTrigger</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;gsap/ScrollTrigger&#x27;</span>;
+
+gsap.<span class="hljs-title function_">registerPlugin</span>(<span class="hljs-title class_">ScrollTrigger</span>);
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title function_">defineComponent</span>({
+  <span class="hljs-title function_">mounted</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">initHorizontalScroll</span>();
+  },
+
+  <span class="hljs-attr">methods</span>: {
+    <span class="hljs-title function_">initHorizontalScroll</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">const</span> sections = gsap.<span class="hljs-property">utils</span>.<span class="hljs-title function_">toArray</span>(<span class="hljs-string">&#x27;.horizontal-section&#x27;</span>);
+
+      <span class="hljs-comment">// 가로 스크롤 애니메이션</span>
+      gsap.<span class="hljs-title function_">to</span>(sections, {
+        <span class="hljs-attr">xPercent</span>: -<span class="hljs-number">100</span> * (sections.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>),  <span class="hljs-comment">// 왼쪽으로 이동</span>
+        <span class="hljs-attr">ease</span>: <span class="hljs-string">&#x27;none&#x27;</span>,
+        <span class="hljs-attr">scrollTrigger</span>: {
+          <span class="hljs-attr">trigger</span>: <span class="hljs-string">&#x27;.horizontal-container&#x27;</span>,
+          <span class="hljs-attr">pin</span>: <span class="hljs-literal">true</span>,           <span class="hljs-comment">// 요소 고정</span>
+          <span class="hljs-attr">scrub</span>: <span class="hljs-number">1</span>,            <span class="hljs-comment">// 스크롤과 동기화</span>
+          <span class="hljs-attr">end</span>: <span class="hljs-function">() =&gt;</span> <span class="hljs-string">`+=<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.getScrollAmount()}</span>`</span>,
+          <span class="hljs-attr">invalidateOnRefresh</span>: <span class="hljs-literal">true</span>,
+        }
+      });
+    },
+
+    <span class="hljs-title function_">getScrollAmount</span>(<span class="hljs-params"></span>) {
+      <span class="hljs-keyword">const</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&#x27;.horizontal-container&#x27;</span>);
+      <span class="hljs-keyword">const</span> sections = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&#x27;.horizontal-section&#x27;</span>);
+
+      <span class="hljs-comment">// 전체 너비 계산</span>
+      <span class="hljs-keyword">const</span> totalWidth = <span class="hljs-title class_">Array</span>.<span class="hljs-title function_">from</span>(sections).<span class="hljs-title function_">reduce</span>(
+        <span class="hljs-function">(<span class="hljs-params">total, section</span>) =&gt;</span> total + section.<span class="hljs-property">offsetWidth</span>,
+        <span class="hljs-number">0</span>
+      );
+
+      <span class="hljs-keyword">return</span> totalWidth - <span class="hljs-variable language_">window</span>.<span class="hljs-property">innerWidth</span>;
+    }
+  }
+});
+</code></pre>
+<p><strong>HTML 구조:</strong></p>
+<pre><code class="language-javascript">&lt;template&gt;
+  &lt;div class=&quot;horizontal-wrapper&quot;&gt;
+    &lt;div class=&quot;horizontal-container&quot;&gt;
+      &lt;section class=&quot;horizontal-section section-1&quot;&gt;
+        &lt;h2&gt;계열사 소개&lt;/h2&gt;
+        &lt;p&gt;웰뉴 그룹의 다양한 브랜드&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;horizontal-section section-2&quot;&gt;
+        &lt;div class=&quot;brand-content&quot;&gt;
+          &lt;!-- 계열사 콘텐츠 --&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;horizontal-section section-3&quot;&gt;
+        &lt;div class=&quot;brand-content&quot;&gt;
+          &lt;!-- 계열사 콘텐츠 --&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style lang=&quot;scss&quot; scoped&gt;
+.horizontal-wrapper {
+  overflow: hidden;
+}
+
+.horizontal-container {
+  display: flex;
+  width: 300vw;  // 3개 섹션
+}
+
+.horizontal-section {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+&lt;/style&gt;
+</code></pre>
+<p><strong>효과:</strong></p>
+<ul>
+<li>일반적인 웹사이트와 차별화된 UX</li>
+<li>수동 가로 스크롤보다 직관적인 조작</li>
+<li>프리미엄 브랜드 이미지 강화</li>
+</ul>
+<h3>2. 동영상-로고 동기화 캐러셀</h3>
+<p>클라이언트가 <strong>가장 만족했던 기능</strong>으로, 계열사 로고와 동영상이 완벽하게 동기화되는 캐러셀을 구현했습니다.</p>
+<p><strong>기능 요구사항:</strong></p>
+<ol>
+<li>하단 로고 클릭 시 해당 계열사 표시</li>
+<li>슬라이드 전환 시 동영상 재생 및 이미지 노출</li>
+<li>로고 하이라이트 효과</li>
+<li>부드러운 전환 애니메이션</li>
+</ol>
+<p><strong>구현 방법:</strong></p>
+<pre><code class="language-javascript">&lt;template&gt;
+  &lt;div class=&quot;brand-carousel&quot;&gt;
+    &lt;!-- 메인 콘텐츠 영역 --&gt;
+    &lt;div class=&quot;carousel-content&quot;&gt;
+      &lt;div
+        v-for=&quot;(brand, index) in brands&quot;
+        :key=&quot;brand.id&quot;
+        class=&quot;brand-slide&quot;
+        :class=&quot;{ active: currentIndex === index }&quot;
+      &gt;
+        &lt;video
+          :ref=&quot;el =&gt; videoRefs[index] = el&quot;
+          :src=&quot;brand.videoUrl&quot;
+          muted
+          loop
+          playsinline
+          @loadeddata=&quot;handleVideoLoaded(index)&quot;
+        /&gt;
+
+        &lt;div class=&quot;brand-info&quot;&gt;
+          &lt;h3&gt;{{ brand.name }}&lt;/h3&gt;
+          &lt;p&gt;{{ brand.description }}&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- 하단 로고 네비게이션 --&gt;
+    &lt;div class=&quot;logo-navigation&quot;&gt;
+      &lt;button
+        v-for=&quot;(brand, index) in brands&quot;
+        :key=&quot;brand.id&quot;
+        class=&quot;logo-button&quot;
+        :class=&quot;{ active: currentIndex === index }&quot;
+        @click=&quot;goToSlide(index)&quot;
+      &gt;
+        &lt;img :src=&quot;brand.logoUrl&quot; :alt=&quot;brand.name&quot; /&gt;
+      &lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script setup lang=&quot;ts&quot;&gt;
+import { ref, watch, onMounted } from 'vue';
+import { gsap } from 'gsap';
+
+interface Brand {
+  id: string;
+  name: string;
+  description: string;
+  videoUrl: string;
+  logoUrl: string;
+}
+
+const brands = ref&lt;Brand[]&gt;([
+  {
+    id: 'brand1',
+    name: '브랜드 A',
+    description: '프리미엄 오피스 체어',
+    videoUrl: '/videos/brand-a.mp4',
+    logoUrl: '/logos/brand-a.svg'
+  },
+  // ... 다른 브랜드들
+]);
+
+const currentIndex = ref(0);
+const videoRefs = ref&lt;HTMLVideoElement[]&gt;([]);
+const videosLoaded = ref&lt;boolean[]&gt;([]);
+
+// 동영상 로드 상태 관리
+const handleVideoLoaded = (index: number) =&gt; {
+  videosLoaded.value[index] = true;
+
+  // 첫 번째 비디오는 자동 재생
+  if (index === 0) {
+    videoRefs.value[0]?.play();
+  }
+};
+
+// 슬라이드 전환
+const goToSlide = (index: number) =&gt; {
+  if (index === currentIndex.value) return;
+
+  const prevIndex = currentIndex.value;
+  currentIndex.value = index;
+
+  // 이전 비디오 정지
+  const prevVideo = videoRefs.value[prevIndex];
+  if (prevVideo) {
+    prevVideo.pause();
+    prevVideo.currentTime = 0;
+  }
+
+  // 새 비디오 재생
+  const newVideo = videoRefs.value[index];
+  if (newVideo &amp;&amp; videosLoaded.value[index]) {
+    // 비디오가 준비되면 재생
+    newVideo.play().catch(error =&gt; {
+      console.error('Video play failed:', error);
+      // 재생 실패 시 포스터 이미지 표시
+    });
+  }
+
+  // GSAP 슬라이드 애니메이션
+  animateSlideTransition(prevIndex, index);
+};
+
+// 슬라이드 전환 애니메이션
+const animateSlideTransition = (from: number, to: number) =&gt; {
+  const slides = document.querySelectorAll('.brand-slide');
+  const fromSlide = slides[from];
+  const toSlide = slides[to];
+
+  // 타임라인 생성
+  const tl = gsap.timeline();
+
+  // 이전 슬라이드 페이드 아웃
+  tl.to(fromSlide, {
+    opacity: 0,
+    scale: 0.95,
+    duration: 0.4,
+    ease: 'power2.in'
+  });
+
+  // 새 슬라이드 페이드 인
+  tl.fromTo(toSlide,
+    {
+      opacity: 0,
+      scale: 1.05,
+      zIndex: 1
+    },
+    {
+      opacity: 1,
+      scale: 1,
+      duration: 0.6,
+      ease: 'power2.out'
+    },
+    '-=0.2'  // 0.2초 겹침
+  );
+
+  // 로고 하이라이트 애니메이션
+  tl.to(`.logo-button:nth-child(${to + 1})`, {
+    scale: 1.1,
+    duration: 0.3,
+    ease: 'back.out(1.7)'
+  }, '-=0.4');
+};
+
+// 비디오 프리로드
+onMounted(() =&gt; {
+  // 다음 비디오 미리 로드
+  videoRefs.value.forEach((video, index) =&gt; {
+    if (index &gt; 0 &amp;&amp; video) {
+      video.load();  // 프리로드
+    }
+  });
+});
+&lt;/script&gt;
+
+&lt;style lang=&quot;scss&quot; scoped&gt;
+.brand-carousel {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+}
+
+.carousel-content {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 100px);
+}
+
+.brand-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+
+  &amp;.active {
+    opacity: 1;
+    z-index: 1;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.logo-navigation {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.logo-button {
+  width: 80px;
+  height: 80px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  transition: all 0.3s;
+
+  &amp;.active {
+    border-color: #000;
+    transform: scale(1.1);
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+}
+&lt;/style&gt;
+</code></pre>
+<p><strong>비디오 로딩 문제 해결:</strong></p>
+<p>초기에 비디오가 제대로 로딩되지 않는 문제가 있었습니다.</p>
+<pre><code class="language-ts"><span class="hljs-comment">// 문제 해결 방법</span>
+
+<span class="hljs-comment">// 1. Lazy Loading 적용</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">lazyLoadVideo</span> = (<span class="hljs-params"><span class="hljs-attr">video</span>: <span class="hljs-title class_">HTMLVideoElement</span></span>) =&gt; {
+  <span class="hljs-keyword">if</span> (<span class="hljs-string">&#x27;IntersectionObserver&#x27;</span> <span class="hljs-keyword">in</span> <span class="hljs-variable language_">window</span>) {
+    <span class="hljs-keyword">const</span> videoObserver = <span class="hljs-keyword">new</span> <span class="hljs-title class_">IntersectionObserver</span>(<span class="hljs-function">(<span class="hljs-params">entries</span>) =&gt;</span> {
+      entries.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">entry</span> =&gt;</span> {
+        <span class="hljs-keyword">if</span> (entry.<span class="hljs-property">isIntersecting</span>) {
+          <span class="hljs-keyword">const</span> video = entry.<span class="hljs-property">target</span> <span class="hljs-keyword">as</span> <span class="hljs-title class_">HTMLVideoElement</span>;
+          video.<span class="hljs-title function_">load</span>();  <span class="hljs-comment">// 화면에 보일 때 로드</span>
+          videoObserver.<span class="hljs-title function_">unobserve</span>(video);
+        }
+      });
+    });
+
+    videoObserver.<span class="hljs-title function_">observe</span>(video);
+  } <span class="hljs-keyword">else</span> {
+    video.<span class="hljs-title function_">load</span>();  <span class="hljs-comment">// Fallback</span>
+  }
+};
+
+<span class="hljs-comment">// 2. 포스터 이미지 Fallback</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">handleVideoError</span> = (<span class="hljs-params"><span class="hljs-attr">index</span>: <span class="hljs-built_in">number</span></span>) =&gt; {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">`Video <span class="hljs-subst">${index}</span> failed to load`</span>);
+  <span class="hljs-comment">// 비디오 대신 포스터 이미지 표시</span>
+  <span class="hljs-keyword">const</span> slide = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">`.brand-slide:nth-child(<span class="hljs-subst">${index + <span class="hljs-number">1</span>}</span>)`</span>);
+  <span class="hljs-keyword">if</span> (slide) {
+    slide.<span class="hljs-property">style</span>.<span class="hljs-property">backgroundImage</span> = <span class="hljs-string">`url(<span class="hljs-subst">${brands.value[index].posterUrl}</span>)`</span>;
+  }
+};
+
+<span class="hljs-comment">// 3. 프리로드 최적화</span>
+<span class="hljs-title function_">onMounted</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-comment">// 첫 번째만 즉시 로드, 나머지는 지연 로드</span>
+  videoRefs.<span class="hljs-property">value</span>[<span class="hljs-number">0</span>]?.<span class="hljs-title function_">load</span>();
+
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+    videoRefs.<span class="hljs-property">value</span>.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">video, index</span>) =&gt;</span> {
+      <span class="hljs-keyword">if</span> (index &gt; <span class="hljs-number">0</span>) {
+        <span class="hljs-title function_">lazyLoadVideo</span>(video);
+      }
+    });
+  }, <span class="hljs-number">1000</span>);
+});
+</code></pre>
+<h3>3. Nuxt.js SSR로 SEO 최적화</h3>
+<p>기업 홈페이지의 검색 노출을 위해 <strong>Server-Side Rendering</strong>을 적용했습니다.</p>
+<pre><code class="language-ts">// nuxt.config.ts
+export default defineNuxtConfig({
+  // SSR 활성화
+  ssr: true,
+
+  // SEO 메타 태그
+  app: {
+    head: {
+      title: '웰뉴 - 프리미엄 오피스 가구',
+      meta: [
+        { charset: 'utf-8' },
+        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        {
+          name: 'description',
+          content: '웰뉴는 프리미엄 오피스 의자를 제조하는 기업입니다.'
+        },
+        // Open Graph
+        { property: 'og:title', content: '웰뉴 - 프리미엄 오피스 가구' },
+        { property: 'og:description', content: '...' },
+        { property: 'og:image', content: '/og-image.jpg' },
+      ],
+      link: [
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'canonical', href: 'https://wellnew.co.kr' }
+      ]
+    }
+  },
+
+  // 사이트맵 자동 생성
+  modules: ['@nuxtjs/sitemap'],
+  sitemap: {
+    hostname: 'https://wellnew.co.kr',
+    gzip: true,
+  }
+});
+</code></pre>
+<p><strong>페이지별 메타 태그:</strong></p>
+<pre><code class="language-javascript">&lt;script setup lang=&quot;ts&quot;&gt;
+// 페이지별 SEO 설정
+useHead({
+  title: '계열사 소개 - 웰뉴',
+  meta: [
+    {
+      name: 'description',
+      content: '웰뉴 그룹의 다양한 브랜드를 소개합니다.'
+    }
+  ]
+});
+&lt;/script&gt;
+</code></pre>
+<h3>4. 반응형 디자인 구현</h3>
+<p>모바일, 태블릿, 데스크탑 모든 환경에서 최적화된 경험을 제공했습니다.</p>
+<pre><code class="language-scss"><span class="hljs-comment">// 반응형 브레이크포인트</span>
+<span class="hljs-variable">$breakpoints</span>: (
+  mobile: <span class="hljs-number">768px</span>,
+  tablet: <span class="hljs-number">1024px</span>,
+  desktop: <span class="hljs-number">1440px</span>
+);
+
+<span class="hljs-comment">// Mixin</span>
+<span class="hljs-keyword">@mixin</span> respond-to(<span class="hljs-variable">$breakpoint</span>) {
+  <span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: map-get(<span class="hljs-variable">$breakpoints</span>, <span class="hljs-variable">$breakpoint</span>)) {
+    <span class="hljs-keyword">@content</span>;
+  }
+}
+
+<span class="hljs-comment">// 사용 예시</span>
+<span class="hljs-selector-class">.horizontal-section</span> {
+  <span class="hljs-attribute">width</span>: <span class="hljs-number">100vw</span>;
+  <span class="hljs-attribute">height</span>: <span class="hljs-number">100vh</span>;
+  <span class="hljs-attribute">padding</span>: <span class="hljs-number">80px</span>;
+
+  <span class="hljs-keyword">@include</span> respond-to(tablet) {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">40px</span>;
+  }
+
+  <span class="hljs-keyword">@include</span> respond-to(mobile) {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">20px</span>;
+    <span class="hljs-comment">// 모바일에서는 가로 스크롤 비활성화</span>
+    <span class="hljs-attribute">display</span>: block;
+    <span class="hljs-attribute">height</span>: auto;
+  }
+}
+</code></pre>
+</div></details>
+<details id="part-4"><summary>클라이언트 협업 경험</summary><div><h3>협업 프로세스</h3>
+<ol>
+<li><strong>초기 설정</strong>
+<ul>
+<li>클라이언트로부터 &quot;프리미엄한 느낌&quot; 요구</li>
+<li>디자이너와 레퍼런스 사이트 분석</li>
+<li>방향성 논의 후 디자인 시작</li>
+</ul>
+</li>
+<li><strong>반복적인 피드백</strong>
+<ul>
+<li>주 1-2회 진행 상황 공유</li>
+<li>수정 요청 받고 즉시 반영</li>
+<li>디자인 방향성 함께 논의</li>
+</ul>
+</li>
+<li><strong>최종 조율</strong>
+<ul>
+<li>세부 애니메이션 타이밍 조정</li>
+<li>모바일 반응형 테스트</li>
+<li>브라우저 호환성 확인</li>
+</ul>
+</li>
+</ol>
+<h3>수정 사항 예시</h3>
+<ul>
+<li>캐러셀 전환 속도 조절 (0.6초 → 0.4초)</li>
+<li>로고 크기 키우기 (60px → 80px)</li>
+<li>모바일에서 가로 스크롤 비활성화</li>
+<li>동영상 포스터 이미지 추가</li>
+</ul>
+</div></details>
+<details id="part-5"><summary>프로젝트 성과 및 회고</summary><div><h3>프로젝트 현황</h3>
+<ul>
+<li><strong>개발 기간</strong>: 3일 (빠른 개발)</li>
+<li><strong>유지보수</strong>: 6개월</li>
+<li><strong>페이지 수</strong>: 10개</li>
+</ul>
+<h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>
@@ -99,33 +608,33 @@ Sitemap
 </thead>
 <tbody>
 <tr>
-<td>GSAP 활용</td>
+<td><strong>GSAP 활용</strong></td>
 <td>스크롤 인터랙션, 복잡한 애니메이션</td>
 </tr>
 <tr>
-<td>Vue/Nuxt</td>
+<td><strong>Vue/Nuxt</strong></td>
 <td>SSR, SEO 최적화, 컴포년트 설계</td>
 </tr>
 <tr>
-<td>반응형 디자인</td>
+<td><strong>반응형 디자인</strong></td>
 <td>모바일-퍼스트 접근</td>
 </tr>
 <tr>
-<td>비디오 최적화</td>
+<td><strong>비디오 최적화</strong></td>
 <td>Lazy Loading, 프리로드</td>
 </tr>
 <tr>
-<td>클라이언트 협업</td>
+<td><strong>클라이언트 협업</strong></td>
 <td>디자인 방향 설정, 피드백 반영</td>
 </tr>
 </tbody>
 </table>
 <h3>개인적 성장</h3>
 <ol>
-<li>GSAP 라이브러리 습득: GSAP을 처음 사용하며 ScrollTrigger, Timeline 등 고급 기능을 배웠습니다. 특히 세로 스크롤을 가로 스크롤로 전환하는 독창적인 UX를 구현하며, 웹 애니메이션의 무한한 가능성을 경험했습니다.</li>
-<li>복잡한 동기화 로직: 동영상 재생, 로고 하이라이트, 슬라이드 전환을 완벽하게 동기화하는 경험을 통해, 상태 관리와 타이밍 제어의 중요성을 배웠습니다. 특히 비디오 로딩 문제를 해결하며 비동기 처리와 Lazy Loading의 실무 적용법을 체득했습니다.</li>
-<li>클라이언트 커뮤니케이션: 디자이너와 클라이언트 사이에서 기술적 가능성을 설명하고 방향성을 함께 논의하는 경험을 통해, 기술과 디자인의 균형을 맞추는 법을 배웠습니다. 반복적인 피드백에 유연하게 대응하며 클라이언트 만족도를 높일 수 있었습니다.</li>
-<li>Vue/Nuxt 심화: 기존 Vue 프로젝트에 투입되어 Nuxt.js의 SSR, SEO 최적화, 컴포저블 등을 실무에 적용하며 프레임워크 이해도를 높였습니다.</li>
+<li><strong>GSAP 라이브러리 습득</strong>: GSAP을 처음 사용하며 ScrollTrigger, Timeline 등 고급 기능을 배웠습니다. 특히 세로 스크롤을 가로 스크롤로 전환하는 독창적인 UX를 구현하며, 웹 애니메이션의 무한한 가능성을 경험했습니다.</li>
+<li><strong>복잡한 동기화 로직</strong>: 동영상 재생, 로고 하이라이트, 슬라이드 전환을 완벽하게 동기화하는 경험을 통해, <strong>상태 관리와 타이밍 제어</strong>의 중요성을 배웠습니다. 특히 비디오 로딩 문제를 해결하며 비동기 처리와 Lazy Loading의 실무 적용법을 체득했습니다.</li>
+<li><strong>클라이언트 커뮤니케이션</strong>: 디자이너와 클라이언트 사이에서 기술적 가능성을 설명하고 방향성을 함께 논의하는 경험을 통해, <strong>기술과 디자인의 균형</strong>을 맞추는 법을 배웠습니다. 반복적인 피드백에 유연하게 대응하며 클라이언트 만족도를 높일 수 있었습니다.</li>
+<li><strong>Vue/Nuxt 심화</strong>: 기존 Vue 프로젝트에 투입되어 Nuxt.js의 SSR, SEO 최적화, 컴포저블 등을 실무에 적용하며 프레임워크 이해도를 높였습니다.</li>
 </ol>
 <h3>개선 희망 사항</h3>
 <ul>
@@ -133,5 +642,6 @@ Sitemap
 <li>WebGL/Three.js를 활용한 3D 인터랙션</li>
 <li>사용자 분석 툴 도입으로 데이터 기반 개선</li>
 </ul>
-</section>
- <a class="next" href="../ddib/">다음 프로젝트　띱 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+</div></details></section>
+ <a class="next" href="../ddib/">다음 프로젝트　띱 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

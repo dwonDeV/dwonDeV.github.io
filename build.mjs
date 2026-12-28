@@ -1,3 +1,5 @@
+import {diagram} from './flows.mjs'
+import {stories} from './stories.mjs'
 import {mark,portrait} from './artwork.mjs'
 import { projects } from './projects.mjs'
 import fs from 'node:fs'
@@ -50,11 +52,11 @@ const md=new MarkdownIt({highlight(code,lang){
 const dir='docs/'
 fs.mkdirSync(dir+'notes',{recursive:true})
 fs.writeFileSync(dir+'.nojekyll','')
-for(const f of ['diagram.svg','style.css','profile.jpg'])fs.copyFileSync(f,dir+f)
+for(const f of ['favicon.svg','favicon.ico','apple-touch-icon.png','diagram.svg','style.css','profile.jpg','project.js'])fs.copyFileSync(f,dir+f)
 fs.copyFileSync('node_modules/highlight.js/styles/github-dark.min.css',dir+'code.css')
 const styleVersion=createHash('sha256').update(fs.readFileSync('style.css')).digest('hex').slice(0,10)
 function page(title,desc,html,prefix=''){
-return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css?v=${styleVersion}"><link rel="stylesheet" href="${prefix}code.css">
+return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css?v=${styleVersion}"><link rel="stylesheet" href="${prefix}code.css">
 <header><a href="${prefix||'./'}">${mark}Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix||'./'}#how-i-work" lang="en">How I Work</a><a href="${prefix||'./'}#career">경력</a><a href="${prefix}notes/">Dwon’s Log</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
 <main>${html}</main><footer><a href="${prefix||'./'}">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>`
 }
@@ -94,52 +96,57 @@ const contacts=`<div class="links socials">
 <a href="https://github.com/dwonDeV">GitHub ↗</a>
 <a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
 <a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
-function projectContent(slug,name,problem,solution,url){
- const dir='media/'+slug+'/'
- const files=fs.readdirSync('docs/'+dir).sort((a,b)=>parseInt(a)-parseInt(b))
- const images=files.map((f,i)=>`<a href="../../${dir+f}" target="_blank" rel="noopener"><img loading="lazy" src="../../${dir+f}" alt="${name} ${i?'프로젝트 화면 '+i:'대표 이미지'}"></a>`)
- const controls=files.length>1?`<div class="browse"><strong>프로젝트 이미지 · ${files.length}</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>`:''
- const gallery=`${controls}<div class="gallery">${images.join('')}</div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+const inventoryExample=`<div class="demo" hidden>
+ <div class="demo-top"><h2>창고 간 이동 예시</h2><small>상품 10개 기준</small></div>
+ <div class="stock" aria-live="polite">
+ ${['출발 창고','이동 중','도착 창고'].map(label=>`<div><span>${label}</span><b></b></div>`).join('')}
+ </div>
+ <div class="demo-controls"><button>처음부터</button><button>출고 처리 →</button></div>
+</div>`
+function media(slug,name,files,images){
+ if(files.length!==images.length)throw Error('Review new images for '+slug)
+ const start=({'pawpawnut-biz':2,relay:5,supplmarket:2,'fuel-log':2,coiner:1,wellnew:1,atflee:6,pawpawnut:2,ddib:1,pokke:2,ymath:1,vision:4})[slug]||0
+ const order=files.map((_,i)=>i).filter(i=>i!==start)
+ order.unshift(start)
+ order.sort((a,b)=>Number(/로고|아이콘/.test(images[a]))-Number(/로고|아이콘/.test(images[b])))
+ const frames=order.map(i=>{
+   const file=files[i]
+   const src='../../media/'+slug+'/'+file
+   return `<figure><a href="${src}" target="_blank" rel="noopener" aria-label="${images[i]} 원본 보기"><img loading="lazy" src="${src}" alt="${name} · ${images[i]}"></a><figcaption>${images[i]}</figcaption></figure>`
  })
- </script>`
+ if(files.length===1)return slug==='eppo'?inventoryExample:''
+ return `<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0">${frames.join('')}</div>
+ </div>`
+}
+const work=projects.map(([slug,name,date,org,role,stack,summary,url],i)=>{
+ const {flow,title,before,after,results,images}=stories[slug]
+ const files=fs.readdirSync(dir+'media/'+slug).sort((a,b)=>parseInt(a)-parseInt(b))
+ const logo=slug==='relay'?'relay-mark.svg':'media/'+slug+'/'+files[0]
  const content=fs.readFileSync('projects/'+slug+'.md','utf8')
  const chapters=content.trim().split(/^## /m).filter(Boolean).map((s,i)=>{
-  const [heading,...lines]=s.split('\n')
-  return {heading,body:md.render(lines.join('\n')),anchor:'part-'+i}
+   const [heading,...lines]=s.trim().split('\n')
+   return `<details id="part-${i}"><summary>${heading}</summary><div>${md.render(lines.join('\n'))}</div></details>`
  })
- const overview=chapters.shift()
- const toc=chapters.map(c=>`<a href="#${c.anchor}">${c.heading}</a>`).join('')
- const body=chapters.map(c=>`<h2 id="${c.anchor}">${c.heading}</h2>${c.body}`).join('')
- return {logo:slug==='relay'?'relay-mark.svg':dir+files[0],details:`
- <h2 class="overview">${overview.heading}</h2>${overview.body}
- <nav class="toc" aria-label="프로젝트 목차">${toc}</nav>
- ${gallery}<p>${problem}</p><p>${solution}</p>
-${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}
- ${body}` }
-}
-const work=projects.map(([slug,name,date,org,role,stack,summary,problem,solution,url],i)=>{
- const {logo,details}=projectContent(slug,name,problem,solution,url)
  const next=projects[(i+1)%projects.length]
  const path='projects/'+slug+'/'
  fs.mkdirSync(dir+path,{recursive:true})
  fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',summary,`
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / ${String(i+1).padStart(2,'0')}</div>
- <h1>${name}</h1><h2>${summary}</h2>
- <div class="facts">${org}　·　${date}<br>${role}<br>${stack}</div>${highlights[slug]?`<div class="contribution"><strong>나의 기여</strong><p>${highlights[slug].result}</p></div>`:''}
- <section>${details}</section>
- <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>`,'../../'))
+ <article class="case ${slug}">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　${String(i+1).padStart(2,'0')} / ${projects.length}</small></div>
+ <div class="case-top"><div><h1>${name}</h1><p>${summary}</p></div>
+ ${files.length===1?`<a class="identity" target="_blank" rel="noopener" href="../../${logo}"><img src="../../${logo}" alt="${images[0]}"></a>`:''}</div>
+ <div class="facts"><b>${role}</b><span>${org}</span><span>${date}</span>${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}</div>
+ ${diagram(flow)}
+${media(slug,name,files,images)}
+ <div class="change"><h2>${title}</h2>
+ <div class="compare"><div><b>이전</b><p>${before}</p></div><div><b>개선</b><p>${after}</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl>${results.map(([value,label])=>`<div><dt>${value}</dt><dd>${label}</dd></div>`).join('')}</dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>${stack}</p>
+ ${chapters.join('\n')}</section>
+ <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>
+ <script src="../../project.js" defer></script>`,'../../'))
  if(highlights[slug]){
   const {role:position,result}=highlights[slug]
   return `<a class="work ${slug}" href="${path}">

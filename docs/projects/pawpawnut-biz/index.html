@@ -1,31 +1,44 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포포넛 비즈니스 · 강두원</title><meta property="og:title" content="포포넛 비즈니스 · 강두원"><meta property="og:description" content="반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스"><meta name="description" content="반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포포넛 비즈니스 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="포포넛 비즈니스 · 강두원"><meta property="og:description" content="반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스"><meta name="description" content="반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 02</div>
- <h1>포포넛 비즈니스</h1><h2>반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스</h2>
- <div class="facts">IBRDOS　·　2025.02 – 2025.11<br>개발 팀장<br>Next.js · Node.js · MySQL · AWS</div><div class="contribution"><strong>나의 기여</strong><p>AI가 통화 내용을 예약 초안으로 정리하고 업주가 확인해 확정하는 기능을 출시했습니다.</p></div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>반려동물 미용실이나 호텔에서는 돌봄과 전화 상담이 동시에 이뤄집니다. 통화가 끝나고 한참 뒤에 예약을 옮겨 적다 보면 시간이나 요청 사항을 놓치기 쉽습니다. 포포넛 비즈니스는 통화 내용을 예약 초안으로 정리해, 업주가 내용을 확인한 뒤 일정에 바로 등록할 수 있도록 돕습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">주요 구현 과정</a><a href="#part-3">사용 기술</a><a href="#part-4">기술적 의사결정 과정</a><a href="#part-5">프로젝트 성과 및 회고</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 4</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/pawpawnut-biz/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut-biz/0.webp" alt="포포넛 비즈니스 대표 이미지"></a><a href="../../media/pawpawnut-biz/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut-biz/1.webp" alt="포포넛 비즈니스 프로젝트 화면 1"></a><a href="../../media/pawpawnut-biz/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut-biz/2.webp" alt="포포넛 비즈니스 프로젝트 화면 2"></a><a href="../../media/pawpawnut-biz/3.svg" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut-biz/3.svg" alt="포포넛 비즈니스 프로젝트 화면 3"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>미용이나 돌봄 중에는 전화를 받으며 예약 장부까지 쓰기 어렵습니다. 개발자 4명의 팀을 이끌며 가상번호로 받은 통화에서 GPT-4가 예약 정보를 추출하도록 설계했습니다.</p><p>프로젝트 기록상 AI의 예약 초안 생성 정확도는 95%였습니다. 최종 예약은 업주가 통화 내용과 초안을 대조해 확정하도록 했습니다. 고객명과 반려동물명 검색에는 MySQL 전문 검색을 도입해 기존 LIKE 쿼리보다 응답 속도를 10배 높였습니다.</p>
-
- <h2 id="part-1">인원 및 역할</h2><p>총 9명 (개발자 4명, 기획자 2명, 디자이너 1명, 마케팅 2명)</p>
-<p>내 역할: 개발 팀장 (Full-stack Lead Developer)</p>
+ <article class="case pawpawnut-biz">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　02 / 18</small></div>
+ <div class="case-top"><div><h1>포포넛 비즈니스</h1><p>반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스</p></div>
+ </div>
+ <div class="facts"><b>개발 팀장</b><span>IBRDOS</span><span>2025.02 – 2025.11</span></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="65" y="7" width="69" height="111" rx="11" fill="var(--face)"/><rect x="69" y="11" width="61" height="103" rx="8"/><path d="M92 17h15M92 108h15"/><path d="M80 59v7m8-17v27m8-40v53m8-45v37m8-28v20m8-16v10" stroke="var(--ac)" stroke-width="4"/></svg>
+      <div><strong>전화 상담</strong><p>보호자가 예약을 요청</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M38 47h31m-31 20h20M38 87h26"/><path d="M79 40h85v13H79zM79 60h65v13H79zM79 80h74v13H79z" fill="var(--paint)" stroke="var(--ac)"/></svg>
+      <div><strong>AI 예약 초안</strong><p>통화에서 날짜와 요청 사항 추출</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="35" y="20" width="130" height="87" rx="6"/><path d="M35 43h130m-104-23v87m26-87v87m26-87v87m26-87v87M35 64h130M35 86h130" stroke="var(--border)"/><path d="M35 42V20h130v22z" fill="var(--paint)"/><path d="M58 14v13m84-13v13" stroke-width="4"/><rect x="89" y="66" width="48" height="18" rx="3" fill="var(--ac)" stroke="none"/><use href="#dwn-ok" x="153" y="90"/></svg>
+      <div><strong>업주 확인</strong><p>내용을 검토하고 일정에 등록</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/pawpawnut-biz/2.webp" target="_blank" rel="noopener" aria-label="매장 예약 관리 캘린더 원본 보기"><img loading="lazy" src="../../media/pawpawnut-biz/2.webp" alt="포포넛 비즈니스 · 매장 예약 관리 캘린더"></a><figcaption>매장 예약 관리 캘린더</figcaption></figure><figure><a href="../../media/pawpawnut-biz/1.webp" target="_blank" rel="noopener" aria-label="포포넛 비즈니스 소개 원본 보기"><img loading="lazy" src="../../media/pawpawnut-biz/1.webp" alt="포포넛 비즈니스 · 포포넛 비즈니스 소개"></a><figcaption>포포넛 비즈니스 소개</figcaption></figure><figure><a href="../../media/pawpawnut-biz/0.webp" target="_blank" rel="noopener" aria-label="앱 아이콘 원본 보기"><img loading="lazy" src="../../media/pawpawnut-biz/0.webp" alt="포포넛 비즈니스 · 앱 아이콘"></a><figcaption>앱 아이콘</figcaption></figure><figure><a href="../../media/pawpawnut-biz/3.svg" target="_blank" rel="noopener" aria-label="포포넛 로고 원본 보기"><img loading="lazy" src="../../media/pawpawnut-biz/3.svg" alt="포포넛 비즈니스 · 포포넛 로고"></a><figcaption>포포넛 로고</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>통화가 끝난 뒤 누가 예약을 확정할까?</h2>
+ <div class="compare"><div><b>이전</b><p>반려동물을 돌보면서 전화를 받다 보면 예약 시간을 놓치기 쉽고, AI도 날짜를 잘못 들을 수 있습니다.</p></div><div><b>개선</b><p>개발자 4명으로 구성된 팀을 이끌며 AI가 초안을 만들고 업주가 수정한 뒤 저장하는 절차를 구현했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>업주 확인 후 저장</dt><dd>AI가 잘못 읽은 예약을 확정 전에 수정할 수 있습니다.</dd></div><div><dt>10배</dt><dd>고객·반려동물 검색 응답 속도 개선. 기존 LIKE 검색과 비교했습니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>Next.js · Node.js · MySQL · AWS</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>반려동물 케어 서비스(호텔, 미용, 유치원) 업주들이 겪는 예약관리의 어려움을 해결하기 위한 B2B 플랫폼입니다. 업주들은 본업 외에도 상담, 예약관리, 고객 응대 등 많은 업무를 동시에 처리해야 하고, 이 과정에서 예약 실수나 누락이 빈번하게 발생한다는 문제를 발견했습니다.</p>
+<p>이를 해결하기 위해 <strong>가상번호 기반 통화 녹음 → STT 변환 → AI 분석 → 자동 예약 생성</strong>이라는 파이프라인을 구축했고, 업주의 개인정보 보호와 업무 효율 향상을 동시에 달성했습니다.</p>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>총 9명</strong> (개발자 4명, 기획자 2명, 디자이너 1명, 마케팅 2명)</p>
+<p><strong>내 역할: 개발 팀장 (Full-stack Lead Developer)</strong></p>
 <table>
 <thead>
 <tr>
@@ -35,54 +48,45 @@
 </thead>
 <tbody>
 <tr>
-<td>기술 의사결정</td>
+<td><strong>기술 의사결정</strong></td>
 <td>프로젝트 기술 스택 선정, 아키텍처 설계, 인프라 구축 총괄</td>
 </tr>
 <tr>
-<td>개발 관리</td>
+<td><strong>개발 관리</strong></td>
 <td>애자일 방식의 스프린트 운영, 개발 일정 조율, 업무 분담</td>
 </tr>
 <tr>
-<td>코드 품질 관리</td>
+<td><strong>코드 품질 관리</strong></td>
 <td>코드 리뷰 진행, 개발 컨벤션 수립</td>
 </tr>
 <tr>
-<td>기획 협업</td>
+<td><strong>기획 협업</strong></td>
 <td>기술 검증, 구현 가능성 피드백, 기획 단계부터 참여</td>
 </tr>
 <tr>
-<td>직접 개발</td>
+<td><strong>직접 개발</strong></td>
 <td>인프라 구축, 외부 서비스 연동, 핵심 기능 개발, 유지보수</td>
 </tr>
 </tbody>
 </table>
 <p>프론트엔드 개발자 2명, 백엔드 개발자 2명과 협업하며 전체 개발 프로세스를 총괄했습니다. 특히 기획팀과 긴밀히 소통하며 비즈니스 요구사항을 기술적으로 검증하고, 실현 가능한 형태로 구체화하는 역할을 수행했습니다.</p>
-<h2 id="part-2">주요 구현 과정</h2><h3>배포 환경과 알림 테스트</h3>
-<p>로컬, 개발, 프리뷰, 운영 환경을 나눴습니다. 알림톡에 고정된 링크 때문에 테스트 중에도 운영 화면으로 이동하는 문제가 있었습니다. 프록시 서버에서 환경에 맞는 주소로 연결해 배포 전에 알림 흐름을 검증할 수 있게 했습니다.</p>
-<h3>예약 알림을 처리하는 별도 서버</h3>
-<p>예약 알림과 상태 변경을 웹 서버에서 실행하면 서버 수를 늘릴 때 같은 작업이 여러 번 실행될 수 있었습니다. 주기적으로 실행하는 일은 별도 서버로 옮기고 업무 처리는 메인 서버의 API를 호출하게 했습니다.</p>
-<h3>통화에서 예약 초안까지</h3>
-<p>가상번호로 들어온 통화를 녹음한 뒤 음성 인식으로 텍스트를 얻고 GPT-4로 예약 정보를 추출했습니다. 업주가 초안을 확인하고 수정한 뒤 저장하는 단계를 남겼습니다.</p>
-<h3>고객과 반려동물 검색</h3>
-<p>고객명이나 반려동물명의 일부를 찾는 LIKE 검색은 데이터가 늘수록 느려졌습니다. MySQL 전문 검색 인덱스를 적용해 자동완성 응답을 개선했습니다.</p>
-<h3>배포 전 데이터베이스 비교</h3>
-<p>개발 환경에서 추가한 열과 인덱스를 운영 환경에 반영할 때 빠뜨리는 일이 있었습니다. Drizzle ORM으로 두 환경의 스키마 차이를 찾아 배포 전에 필요한 변경 SQL을 생성했습니다.</p>
-<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
-<pre><code>// Frontend
-Next.js (React Framework)
-TypeScript
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><h3>개발 스택</h3>
+<pre><code class="language-ts"><span class="hljs-comment">// Frontend</span>
+<span class="hljs-title class_">Next</span>.<span class="hljs-property">js</span> (<span class="hljs-title class_">React</span> <span class="hljs-title class_">Framework</span>)
+<span class="hljs-title class_">TypeScript</span>
 
-// Backend
-Node.js
-Elysia.js (High-performance Web Framework)
-Drizzle ORM
+<span class="hljs-comment">// Backend</span>
+<span class="hljs-title class_">Node</span>.<span class="hljs-property">js</span>
+<span class="hljs-title class_">Elysia</span>.<span class="hljs-property">js</span> (<span class="hljs-title class_">High</span>-performance <span class="hljs-title class_">Web</span> <span class="hljs-title class_">Framework</span>)
+<span class="hljs-title class_">Drizzle</span> <span class="hljs-variable constant_">ORM</span>
 
-// Database
-AWS RDS (MySQL)
-Full-Text Search Index
+<span class="hljs-comment">// Database</span>
+<span class="hljs-variable constant_">AWS</span> <span class="hljs-title function_">RDS</span> (<span class="hljs-title class_">MySQL</span>)
+<span class="hljs-title class_">Full</span>-<span class="hljs-title class_">Text</span> <span class="hljs-title class_">Search</span> <span class="hljs-title class_">Index</span>
 </code></pre>
 <h3>인프라 &amp; 배포</h3>
-<pre><code># Frontend Deployment
+<pre><code class="language-bash"># Frontend Deployment
 Vercel (자동 배포, Dev, Preview 환경)
 
 # Backend Deployment
@@ -107,43 +111,175 @@ Cloudflare (DNS, CDN)
 </thead>
 <tbody>
 <tr>
-<td>OpenAI API</td>
+<td><strong>OpenAI API</strong></td>
 <td>STT, 통화 내용 분석</td>
 <td>GPT-4 기반 예약 정보 추출 및 자동 생성 (정확도 95%)</td>
 </tr>
 <tr>
-<td>Callmix</td>
+<td><strong>Callmix</strong></td>
 <td>가상번호 발급</td>
 <td>업주 개인정보 보호, 통화 녹음</td>
 </tr>
 <tr>
-<td>Aligo</td>
+<td><strong>Aligo</strong></td>
 <td>알림톡, SMS</td>
 <td>예약 알림, 마케팅 메시지</td>
 </tr>
 <tr>
-<td>Toss Payments</td>
+<td><strong>Toss Payments</strong></td>
 <td>결제 시스템</td>
 <td>구독 결제, 정기 결제</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-4">기술적 의사결정 과정</h2><h3>Why Elysia.js?</h3>
-<p>Node.js 백엔드 프레임워크로 Express, NestJS, Fastify 등이 있었지만, Elysia.js를 선택했습니다.</p>
-<p>선택 이유:</p>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>1. 아키텍처 설계 및 인프라 구축</h3>
+<p><strong>Multi-stage 배포 환경 구축</strong></p>
+<p>4단계 개발 환경(Local → Dev → Preview → Production)을 구축하여 단계별 테스트를 체계화했습니다.</p>
+<pre><code class="language-bash"># 환경별 분리 전략
+Local        → 로컬 개발
+Development  → 기능 개발 및 통합 테스트
+Preview      → 스테이징, 최종 QA
+Production   → 실서비스
+</code></pre>
+<p>하지만 이 과정에서 문제가 발생했습니다. 알림톡 템플릿에 등록된 URL이 프로덕션 주소로 고정되어 있어, 개발/프리뷰 환경에서 테스트할 때마다 잘못된 주소로 리다이렉트되는 현상이 발생했습니다. 또한 Aligo API는 화이트리스트에 등록된 IP에서만 요청을 허용했기 때문에, 각 개발자의 로컬 환경에서는 알림톡 전송 테스트가 불가능했습니다.</p>
+<p><strong>해결 방법:</strong></p>
+<p>알림톡에 연결한 프록시가 실행 환경을 구분해 해당 화면으로 안내하도록 구성했습니다.</p>
+<p>이를 통해 환경별 주소 문제를 해결했고, 전 구간에서 원활한 테스트가 가능해졌습니다.</p>
+<h3>2. 스케줄링 서버 분리를 통한 성능 최적화</h3>
+<p>예약 알림, 자동 상태 변경 등 다양한 스케줄링 작업이 필요했습니다. 초기에는 메인 서버에 <code>node-cron</code>을 사용하려 했으나, 다음과 같은 문제를 예상했습니다.</p>
+<p><strong>문제점:</strong></p>
 <ul>
-<li>Bun 런타임 최적화: Node.js 대비 3~4배 빠른 성능</li>
-<li>타입 안전성: End-to-end type safety (클라이언트까지)</li>
-<li>직관적인 API: Express보다 간결하고, NestJS보다 가볍습니다</li>
+<li>메인 서버의 리소스를 지속적으로 점유</li>
+<li>스케줄링 작업 실패 시 서버 전체에 영향</li>
+<li>스케일 아웃 시 중복 실행 위험</li>
 </ul>
+<p><strong>해결 방법:</strong></p>
+<p>메인 서버는 실행할 작업을 제공하고, 별도의 스케줄링 서버가 시각에 맞춰 호출하게 했습니다.</p>
+<p>메인 서버의 부담을 최소화하고, 스케줄링 로직만 독립적으로 관리할 수 있게 되었습니다.</p>
+<h3>3. AI 기반 자동 예약 생성 시스템</h3>
+<p>업주들의 가장 큰 pain point는 <strong>전화 상담 중 예약 내용을 놓치거나 잘못 기록하는 것</strong>이었습니다.</p>
+<p><strong>구현 파이프라인:</strong></p>
+<pre><code class="language-ts">// 1. 가상번호로 통화 → Callmix 자동 녹음
+// 2. 녹음 파일 → OpenAI Whisper API (STT)
+const transcript = await openai.audio.transcriptions.create({
+  file: audioFile,
+  model: 'whisper-1',
+  language: 'ko'
+});
+
+// 3. 텍스트 분석 → GPT-4로 구조화된 예약 정보 추출
+const completion = await openai.chat.completions.create({
+  model: 'gpt-4',
+  messages: [{
+    role: 'system',
+    content: `다음 통화 내용에서 예약 정보를 추출하세요.
+    출력 형식: JSON
+    {
+      &quot;customerName&quot;: &quot;고객명&quot;,
+      &quot;petName&quot;: &quot;반려동물 이름&quot;,
+      &quot;serviceType&quot;: &quot;미용/호텔/유치원&quot;,
+      &quot;dateTime&quot;: &quot;YYYY-MM-DD HH:mm&quot;,
+      &quot;specialNote&quot;: &quot;특이사항&quot;
+    }`
+  }, {
+    role: 'user',
+    content: transcript.text
+  }],
+  temperature: 0.3
+});
+
+// 4. 자동 예약 생성 (업주 확인 후 최종 저장)
+const reservation = JSON.parse(completion.choices[0].message.content);
+await createPendingReservation(reservation);
+</code></pre>
+<p><strong>성과:</strong> AI 자동 예약 생성 정확도 <strong>95%</strong> 달성</p>
+<p>업주들은 통화 내용을 다시 듣거나 메모를 확인할 필요 없이, AI가 생성한 예약 초안을 확인하고 버튼 하나로 저장할 수 있게 되었습니다.</p>
+<h3>4. Full-Text Search 도입으로 검색 성능 개선</h3>
+<p>초기에는 고객명/반려동물명 검색에 <code>LIKE '%keyword%'</code> 패턴 매칭을 사용했습니다. 하지만 데이터가 늘어나면서 쿼리 속도가 급격히 저하되었습니다.</p>
+<p><strong>Before:</strong></p>
+<pre><code class="language-sql">SELECT * FROM customers
+WHERE name LIKE '%keyword%' OR pet_name LIKE '%keyword%';
+-- 인덱스 미사용, Full Table Scan
+</code></pre>
+<p><strong>After:</strong></p>
+<pre><code class="language-sql">-- Full-Text Index 생성
+ALTER TABLE customers
+ADD FULLTEXT INDEX ft_search (name, pet_name);
+
+-- Full-Text Search 쿼리
+SELECT * FROM customers
+WHERE MATCH(name, pet_name) AGAINST('keyword' IN NATURAL LANGUAGE MODE);
+-- 10배 이상 속도 향상
+</code></pre>
+<p>연관 검색어 자동완성 기능의 응답 속도가 눈에 띄게 개선되었습니다.</p>
+<h3>5. DB 스키마 동기화 자동화</h3>
+<p>개발 DB와 프로덕션 DB가 분리되어 있어, 배포할 때마다 스키마 변경 사항을 수동으로 반영해야 했습니다. 이 과정에서 휴먼 에러가 자주 발생했습니다.</p>
+<p><strong>문제 상황:</strong></p>
+<ul>
+<li>개발 DB에 컬럼 추가 → 배포 시 프로덕션 DB에 수동 반영 필요</li>
+<li>인덱스, 트리거 등 누락되는 경우 발생</li>
+<li>배포 후 에러가 발생해야 문제를 인지</li>
+</ul>
+<p><strong>해결 방법:</strong></p>
+<p>Drizzle ORM의 introspection 기능을 활용해 DB 스키마 비교 스크립트를 작성했습니다.</p>
+<pre><code class="language-ts">// schema-diff.ts
+import { drizzle } from 'drizzle-orm/mysql2';
+
+const devDB = drizzle(devConnection);
+const prodDB = drizzle(prodConnection);
+
+const devSchema = await devDB.introspect();
+const prodSchema = await prodDB.introspect();
+
+// 테이블, 컬럼, 인덱스, 트리거 비교
+const diff = compareSchemas(devSchema, prodSchema);
+
+if (diff.length &gt; 0) {
+  console.log('⚠️  스키마 차이 발견:');
+  diff.forEach(change =&gt; {
+    console.log(`- ${change.type}: ${change.table}.${change.column}`);
+  });
+
+  // 마이그레이션 SQL 자동 생성
+  const migrationSQL = generateMigrationSQL(diff);
+  console.log('\n실행할 SQL:\n', migrationSQL);
+}
+</code></pre>
+<p>배포 전 자동으로 스키마 차이를 체크하고, 필요한 마이그레이션 SQL을 생성해주어 휴먼 에러를 최소화했습니다.</p>
+</div></details>
+<details id="part-4"><summary>기술적 의사결정 과정</summary><div><h3>Why Elysia.js?</h3>
+<p>Node.js 백엔드 프레임워크로 Express, NestJS, Fastify 등이 있었지만, Elysia.js를 선택했습니다.</p>
+<p><strong>선택 이유:</strong></p>
+<ul>
+<li><strong>Bun 런타임 최적화</strong>: Node.js 대비 3~4배 빠른 성능</li>
+<li><strong>타입 안정성</strong>: End-to-end type safety (클라이언트까지)</li>
+<li><strong>직관적인 API</strong>: Express보다 간결하고, NestJS보다 가볍습니다</li>
+</ul>
+<pre><code class="language-ts">// Elysia의 타입 안정성 예시
+import { Elysia, t } from 'elysia';
+
+const app = new Elysia()
+  .post('/reservation', async ({ body }) =&gt; {
+    // body는 자동으로 타입 추론됨
+    return createReservation(body);
+  }, {
+    body: t.Object({
+      customerName: t.String(),
+      serviceType: t.Union([t.Literal('미용'), t.Literal('호텔')]),
+      dateTime: t.String({ format: 'date-time' })
+    })
+  });
+</code></pre>
 <h3>Why Drizzle ORM?</h3>
 <ul>
-<li>Type-safe SQL: 타입스크립트와 완벽한 통합</li>
-<li>경량: Prisma 대비 번들 사이즈 작음</li>
-<li>Raw SQL 접근성: 복잡한 쿼리도 유연하게 작성 가능</li>
-<li>Introspection: 기존 DB 스키마 자동 분석</li>
+<li><strong>Type-safe SQL</strong>: 타입스크립트와 완벽한 통합</li>
+<li><strong>경량</strong>: Prisma 대비 번들 사이즈 작음</li>
+<li><strong>Raw SQL 접근성</strong>: 복잡한 쿼리도 유연하게 작성 가능</li>
+<li><strong>Introspection</strong>: 기존 DB 스키마 자동 분석</li>
 </ul>
-<h2 id="part-5">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+</div></details>
+<details id="part-5"><summary>프로젝트 성과 및 회고</summary><div><h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>
@@ -153,30 +289,37 @@ Cloudflare (DNS, CDN)
 </thead>
 <tbody>
 <tr>
-<td>AI 예약 생성 정확도</td>
+<td><strong>AI 예약 생성 정확도</strong></td>
 <td>95%</td>
 </tr>
 <tr>
-<td>알림톡 전송 성공률</td>
+<td><strong>알림톡 전송 성공률</strong></td>
 <td>99.2%</td>
 </tr>
 <tr>
-<td>검색 쿼리 응답 속도</td>
+<td><strong>검색 쿼리 응답 속도</strong></td>
 <td>LIKE 대비 10배 개선</td>
 </tr>
 <tr>
-<td>배포 자동화</td>
+<td><strong>배포 자동화</strong></td>
 <td>Preview 환경 자동 배포 100%</td>
 </tr>
 </tbody>
 </table>
 <h3>개인적 성장</h3>
-<p>이 프로젝트는 0에서 1을 만드는 경험이었습니다. 단순히 코드를 작성하는 것을 넘어, 비즈니스 문제를 기술로 해결하는 전 과정에 참여하면서 다음을 배웠습니다.</p>
+<p>이 프로젝트는 <strong>0에서 1을 만드는 경험</strong>이었습니다. 단순히 코드를 작성하는 것을 넘어, 비즈니스 문제를 기술로 해결하는 전 과정에 참여하면서 다음을 배웠습니다.</p>
 <ol>
-<li>기술 선택의 중요성: 초기 기술 스택 결정이 이후 개발 속도와 유지보수성에 큰 영향을 미친다는 것을 체감했습니다.</li>
-<li>확장 가능한 아키텍처: 스케줄링 서버 분리, 프록시 서버 구축 등 초기에 구조를 잘 설계하면 나중에 기능 추가가 훨씬 수월합니다.</li>
-<li>실사용자 관점의 개발: 업주들의 실제 pain point를 해결하는 과정에서, 기술은 수단이지 목적이 아니라는 것을 깨달았습니다. AI 자동 예약 기능이 95% 정확도를 달성했지만, 나머지 5%를 위해 '업주 확인 후 저장' 플로우를 추가한 것처럼, 완벽한 자동화보다 실용적인 자동화가 중요합니다.</li>
-<li>팀 리딩의 어려움과 보람: 개발 일정 조율, 우선순위 결정, 코드 리뷰를 진행하며 팀장으로서의 책임감을 느꼈습니다. 특히 주니어 개발자들에게 기술적 방향을 제시하고, 함께 문제를 해결해 나가는 과정이 값진 경험이었습니다.</li>
+<li><strong>기술 선택의 중요성</strong>: 초기 기술 스택 결정이 이후 개발 속도와 유지보수성에 큰 영향을 미친다는 것을 체감했습니다.</li>
+<li><strong>확장 가능한 아키텍처</strong>: 스케줄링 서버 분리, 프록시 서버 구축 등 초기에 구조를 잘 설계하면 나중에 기능 추가가 훨씬 수월합니다.</li>
+<li><strong>실사용자 관점의 개발</strong>: 업주들의 실제 pain point를 해결하는 과정에서, 기술은 수단이지 목적이 아니라는 것을 깨달았습니다. AI 자동 예약 기능이 95% 정확도를 달성했지만, 나머지 5%를 위해 '업주 확인 후 저장' 플로우를 추가한 것처럼, 완벽한 자동화보다 실용적인 자동화가 중요합니다.</li>
+<li><strong>팀 리딩의 어려움과 보람</strong>: 개발 일정 조율, 우선순위 결정, 코드 리뷰를 진행하며 팀장으로서의 책임감을 느꼈습니다. 특히 주니어 개발자들에게 기술적 방향을 제시하고, 함께 문제를 해결해 나가는 과정이 값진 경험이었습니다.</li>
 </ol>
-</section>
- <a class="next" href="../relay/">다음 프로젝트　Relay ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+<p><strong>링크</strong></p>
+<ul>
+<li>서비스: <a href="https://biz.pawpawnut.com">https://biz.pawpawnut.com</a></li>
+<li>Android: <a href="https://play.google.com/store/apps/details?id=com.ibrdos.pawpawnutbiz">Google Play</a></li>
+<li>iOS: <a href="https://apps.apple.com/pt/app/%ED%8F%AC%ED%8F%AC%EB%84%9B-%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4/id6743143732">App Store</a></li>
+</ul>
+</div></details></section>
+ <a class="next" href="../relay/">다음 프로젝트　Relay ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

@@ -1,30 +1,44 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코이너 · 강두원</title><meta property="og:title" content="코이너 · 강두원"><meta property="og:description" content="로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇"><meta name="description" content="로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코이너 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="코이너 · 강두원"><meta property="og:description" content="로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇"><meta name="description" content="로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 06</div>
- <h1>코이너</h1><h2>로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇</h2>
- <div class="facts">개인　·　2026.02 – 현재<br>백엔드·인프라<br>NestJS · Ollama · MongoDB · Docker</div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>외부 유료 AI API 없이 개인 컴퓨터에서 실행한 언어 모델로 시세를 해석하는 실험입니다. 업비트의 시세를 수집해 지표를 계산하고, 모델이 만든 조건과 실시간 가격을 비교합니다. 텔레그램에서 봇의 동작 상태와 매매 기록을 확인할 수 있습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/coiner/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/0.webp" alt="코이너 대표 이미지"></a><a href="../../media/coiner/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/1.webp" alt="코이너 프로젝트 화면 1"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>여러 시간대의 가격 데이터를 수집하고 지표를 계산해 로컬에서 실행하는 언어 모델로 전달하는 시스템을 만들었습니다.</p><p>거래소 API와 WebSocket을 연결하고 반복 작업은 스케줄러로 실행했습니다. 시세 수집과 모델 호출을 별도 모듈로 나누고 텔레그램으로 처리 결과를 확인할 수 있게 했습니다.</p>
-
- <h2 id="part-1">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
+ <article class="case coiner">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　06 / 18</small></div>
+ <div class="case-top"><div><h1>코이너</h1><p>로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇</p></div>
+ </div>
+ <div class="facts"><b>백엔드·인프라</b><span>개인</span><span>2026.02 – 현재</span></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M40 89h116"/><path fill="var(--paint)" d="M48 68h17v21H48zM76 57h17v32H76zM104 63h17v26h-17zM132 42h17v47h-17z"/></svg>
+      <div><strong>시세 수집</strong><p>여러 시간대의 지표 계산</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="59" y="22" width="82" height="82" rx="9" fill="var(--paint)"/><rect x="77" y="40" width="46" height="46" rx="5"/><path d="M80 11v11m20-11v11m20-11v11M80 104v11m20-11v11m20-11v11M48 43h11m-11 20h11m-11 20h11m82-40h11m-11 20h11m-11 20h11" stroke-width="3"/></svg>
+      <div><strong>로컬 모델</strong><p>거래 조건 생성</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M35 69h28l12-18 14 34 15-41 13 25h46" stroke="var(--ac)" stroke-width="4" fill="none"/></svg>
+      <div><strong>실시간 처리</strong><p>시세가 조건에 닿으면 실행</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/coiner/1.webp" target="_blank" rel="noopener" aria-label="텔레그램 봇 제어 메뉴 원본 보기"><img loading="lazy" src="../../media/coiner/1.webp" alt="코이너 · 텔레그램 봇 제어 메뉴"></a><figcaption>텔레그램 봇 제어 메뉴</figcaption></figure><figure><a href="../../media/coiner/0.webp" target="_blank" rel="noopener" aria-label="코이너 로고 원본 보기"><img loading="lazy" src="../../media/coiner/0.webp" alt="코이너 · 코이너 로고"></a><figcaption>코이너 로고</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>모델이 답하는 동안에도 가격은 움직입니다</h2>
+ <div class="compare"><div><b>이전</b><p>첫 버전에서는 언어 모델의 응답을 최대 60초 기다리는 동안 손절 처리까지 멈췄습니다.</p></div><div><b>개선</b><p>모델은 조건을 만들고, 별도 프로세스가 WebSocket으로 들어오는 시세를 감시하도록 분리했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>독립 실행</dt><dd>새 규칙을 기다리는 동안에도 기존 조건을 확인합니다.</dd></div><div><dt>재시작 복구</dt><dd>서버를 다시 켜도 기존 포지션을 이어서 관리합니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>NestJS · Ollama · MongoDB · Docker</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>Claude Code와의 바이브코딩으로 제작한 <strong>NestJS 기반 코인 자동매매 봇</strong>입니다. 외부 유료 AI API 없이 로컬 LLM(Ollama)만으로 매매 판단을 수행하는 것이 핵심 컨셉입니다.</p>
+<p>업비트 거래소 API와 연동하여 매 5분봉마다 RSI·이동평균선·ATR·김치 프리미엄·공포탐욕 지수 등 다양한 지표를 계산하고 LLM에 전달해 BUY / SELL / HOLD 신호를 받습니다. 텔레그램 봇으로 언제 어디서든 제어할 수 있으며, MongoDB에 모든 매매 기록을 영구 저장합니다.</p>
+<p>v1에서 구조적 한계(최대 60초 손절 지연)를 직접 경험하고, WebSocket 실시간 손절과 3단 아키텍처 분리로 v2를 전면 재설계한 프로젝트입니다. 지속적인 모니터링으로 고도화를 진행중에 있습니다.</p>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>총 1명 — 개인 프로젝트</strong></p>
 <table>
 <thead>
 <tr>
@@ -34,42 +48,30 @@
 </thead>
 <tbody>
 <tr>
-<td>아키텍처 설계</td>
+<td><strong>아키텍처 설계</strong></td>
 <td>NestJS 모듈 구조, 3레이어 분리 설계</td>
 </tr>
 <tr>
-<td>백엔드 개발</td>
+<td><strong>백엔드 개발</strong></td>
 <td>Upbit API 연동, Ollama LLM 연동, Cron/WebSocket 자동화</td>
 </tr>
 <tr>
-<td>인프라 구성</td>
+<td><strong>인프라 구성</strong></td>
 <td>MongoDB Docker 컨테이너, 텔레그램 봇 연동</td>
 </tr>
 <tr>
-<td>프롬프트 엔지니어링</td>
+<td><strong>프롬프트 엔지니어링</strong></td>
 <td>멀티 타임프레임, CoT, 지표 자동 계산 및 전달 설계</td>
 </tr>
 <tr>
-<td>운영 및 개선</td>
+<td><strong>운영 및 개선</strong></td>
 <td>실제 자금 투입 후 손실 원인 분석 → v2 전면 재설계</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-2">수행 내용</h2><h3>1. NestJS 모듈 구조 설계 및 JWT 인증 구현</h3>
-<p>Upbit / Ollama / Trading / Telegram / Database 5개 모듈로 역할을 명확히 분리했습니다. 각 모듈은 단일 책임 원칙에 따라 설계되어 의존성 없이 독립적으로 교체 가능합니다.</p>
-<p>Upbit 주문 API는 JWT 인증이 필요합니다. 쿼리 파라미터를 SHA512로 해시한 뒤 JWT payload에 담아 요청해야 하며, 시장가 매수(원화 금액 기준)와 매도(코인 수량 기준) 파라미터 방식이 다른 점을 파악하고 구현했습니다.</p>
-<h3>2. LLM 프롬프트 엔지니어링</h3>
-<p>캔들 원시 데이터를 그대로 전달하는 대신, RSI·이동평균선·ATR·거래량 지표를 미리 계산하고 사람이 읽기 쉬운 문장으로 변환해서 LLM에 전달합니다. 이를 통해 LLM의 해석 부담을 줄이고 판단 품질을 높였습니다.</p>
-<p>추가로 Chain of Thought 방식을 도입해 지지선/저항선 분석 → 타임프레임 신호 일치 여부 → 시장 심리 → 최종 판단 순서로 단계적으로 분석하도록 프롬프트를 구성했습니다. 응답은 반드시 JSON 포맷으로만 반환하도록 강제해 파싱 안정성을 확보했습니다.</p>
-<h3>3. 텔레그램 인라인 버튼 UI</h3>
-<p>텍스트 명령어 대신 인라인 버튼으로 봇을 제어합니다. 모든 메시지 하단에 버튼이 자동으로 붙으며, 의미 있는 이벤트(매수·매도·손절·목표달성)만 알림이 전송됩니다.</p>
-<h3>4. 서버 재시작 후 포지션 복구</h3>
-<p>코인 보유 중 서버가 재시작될 경우 봇이 포지션을 모르고 중복 매수를 시도하는 문제를 경험했습니다. 서버 시작 시 Upbit 잔고를 직접 조회해 코인이 남아있으면 자동으로 포지션을 복구하고, 텔레그램으로 알림을 발송하도록 구현했습니다.</p>
-<h3>5. v2 — WebSocket 실시간 손절 + 3단 아키텍처</h3>
-<p>v1의 핵심 문제는 LLM 응답 대기(최대 60초) 동안 손절이 멈추는 구조였습니다. 이를 해결하기 위해 역할별로 완전히 분리된 3레이어 아키텍처를 설계했습니다.</p>
-<p>LLM은 이제 &quot;어떤 조건에서 사고 팔지&quot; 규칙만 만들고, 실제 손절/익절 실행은 WebSocket이 담당합니다. LLM이 30초 걸려도 손절 속도에 전혀 영향을 주지 않습니다.</p>
-<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
-<pre><code>// Server Framework
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><h3>개발 스택</h3>
+<pre><code class="language-ts">// Server Framework
 NestJS (Node.js)
 TypeScript
 
@@ -98,32 +100,78 @@ Ollama (로컬 LLM)
 </thead>
 <tbody>
 <tr>
-<td>Upbit REST API</td>
+<td><strong>Upbit REST API</strong></td>
 <td>캔들 조회, 시장가 매수/매도, 잔고 조회</td>
 </tr>
 <tr>
-<td>Upbit WebSocket (WSS)</td>
+<td><strong>Upbit WebSocket (WSS)</strong></td>
 <td>실시간 가격 수신 (v2)</td>
 </tr>
 <tr>
-<td>Telegram Bot API</td>
+<td><strong>Telegram Bot API</strong></td>
 <td>봇 제어 UI (시작/중단/상태/수동 매도)</td>
 </tr>
 <tr>
-<td>Binance API</td>
+<td><strong>Binance API</strong></td>
 <td>해외 BTC 가격 조회 (김치 프리미엄 계산)</td>
 </tr>
 <tr>
-<td><a href="http://alternative.me">alternative.me</a></td>
+<td><a href="http://alternative.me"><strong>alternative.me</strong></a></td>
 <td>공포/탐욕 지수 조회</td>
 </tr>
 <tr>
-<td><a href="http://open.er-api.com">open.er-api.com</a></td>
+<td><a href="http://open.er-api.com"><strong>open.er-api.com</strong></a></td>
 <td>USD/KRW 환율 캐싱</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>1. NestJS 모듈 구조 설계 및 JWT 인증 구현</h3>
+<p>Upbit / Ollama / Trading / Telegram / Database 5개 모듈로 역할을 명확히 분리했습니다. 각 모듈은 단일 책임 원칙에 따라 설계되어 의존성 없이 독립적으로 교체 가능합니다.</p>
+<p>Upbit 주문 API는 JWT 인증이 필요합니다. 쿼리 파라미터를 SHA512로 해시한 뒤 JWT payload에 담아 요청해야 하며, 시장가 매수(원화 금액 기준)와 매도(코인 수량 기준) 파라미터 방식이 다른 점을 파악하고 구현했습니다.</p>
+<h3>2. LLM 프롬프트 엔지니어링</h3>
+<p>캔들 원시 데이터를 그대로 전달하는 대신, RSI·이동평균선·ATR·거래량 지표를 미리 계산하고 사람이 읽기 쉬운 문장으로 변환해서 LLM에 전달합니다. 이를 통해 LLM의 해석 부담을 줄이고 판단 품질을 높였습니다.</p>
+<p>추가로 <strong>Chain of Thought</strong> 방식을 도입해 지지선/저항선 분석 → 타임프레임 신호 일치 여부 → 시장 심리 → 최종 판단 순서로 단계적으로 분석하도록 프롬프트를 구성했습니다. 응답은 반드시 JSON 포맷으로만 반환하도록 강제해 파싱 안정성을 확보했습니다.</p>
+<pre><code class="language-javascript">[1분봉] RSI(14): 28.3 → 과매도 | 골든크로스 | 거래량 급증
+[15분봉] RSI(14): 45.1 → 중립 | MA5 &gt; MA20 | 거래량 보통
+[1시간봉] RSI(14): 62.4 → 중립 | 데드크로스 | 거래량 보통
+시장 공포/탐욕 지수: 42 (공포 — 신중한 매수 고려)
+김치 프리미엄: 1.23% (정상 범위)
+변동성 (ATR 14): 2.31% → 일반 변동성
+</code></pre>
+<h3>3. 텔레그램 인라인 버튼 UI</h3>
+<p>텍스트 명령어 대신 인라인 버튼으로 봇을 제어합니다. 모든 메시지 하단에 버튼이 자동으로 붙으며, 의미 있는 이벤트(매수·매도·손절·목표달성)만 알림이 전송됩니다.</p>
+<pre><code class="language-javascript">[ ▶ 봇 시작 ]  [ ⏹ 봇 중단 ]
+[ 🔁 자동재시작: ON ]
+[ 📊 상태 확인 ]  [ 💰 자산 조회 ]
+[ 📋 매매 내역 ]  [ 📈 수익 통계 ]
+</code></pre>
+<h3>4. 서버 재시작 후 포지션 복구</h3>
+<p>코인 보유 중 서버가 재시작될 경우 봇이 포지션을 모르고 중복 매수를 시도하는 문제를 경험했습니다. 서버 시작 시 Upbit 잔고를 직접 조회해 코인이 남아있으면 자동으로 포지션을 복구하고, 텔레그램으로 알림을 발송하도록 구현했습니다.</p>
+<h3>5. v2 — WebSocket 실시간 손절 + 3단 아키텍처</h3>
+<p>v1의 핵심 문제는 LLM 응답 대기(최대 60초) 동안 손절이 멈추는 구조였습니다. 이를 해결하기 위해 역할별로 완전히 분리된 3레이어 아키텍처를 설계했습니다.</p>
+<pre><code class="language-javascript">레이어 1: WebSocket 실시간 (~수십 ms)
+  Upbit WSS ticker 수신 → 손절 / 최대익절 즉시 실행
+
+레이어 2: 지표 스케줄러 (1분마다)
+  1분봉 갱신 → RSI/MA 진입·청산 조건 체크
+
+레이어 3: LLM 전략 스케줄러 (15분마다)
+  후보 종목 선정 → TradingRule 생성 (진입·청산 조건)
+</code></pre>
+<p>LLM은 이제 &quot;어떤 조건에서 사고 팔지&quot; 규칙만 만들고, 실제 손절/익절 실행은 WebSocket이 담당합니다. LLM이 30초 걸려도 손절 속도에 전혀 영향을 주지 않습니다.</p>
+</div></details>
+<details id="part-4"><summary>기술적 의사결정 과정</summary><div><h3>Why 로컬 LLM (Ollama)?</h3>
+<p>외부 GPT API를 사용하면 비용이 발생하고, 5분마다 반복 호출 시 누적 비용이 상당합니다. Ollama를 통해 로컬에서 LLM을 무료로 운용함으로써 비용 없이 AI 기반 매매 판단을 구현했습니다.</p>
+<p>모델은 llama3.2:3b(v1) → qwen2.5:14b(v2) → qwen3:8b(현재)로 업그레이드했습니다. 3B 모델은 JSON 안정성이 낮아 파싱 실패가 발생했고, qwen2.5:14b는 JSON 신뢰도가 높았으나 모델 크기(8.2GB)가 부담이었습니다. qwen3:8b는 더 가벼우면서도 추론 품질이 개선되어 현재 운용 중인 모델로 전환했습니다.</p>
+<h3>keep_alive 설정으로 타임아웃 해결</h3>
+<p>Ollama는 기본적으로 5분간 요청이 없으면 모델을 메모리에서 언로드합니다. 5분봉 봇이므로 정확히 경계에 걸리는 상황이었고, 재로드 시 15~20초가 소요되어 타임아웃이 발생했습니다. <code>keep_alive: '30m'</code> 설정으로 모델을 메모리에 상주시켜 문제를 해결했습니다.</p>
+<h3>투자금 배분 버그 수정 (v2)</h3>
+<p>v1에서 &quot;남은 KRW × 비율&quot; 방식으로 투자하면 3종목 분산 시 각 종목의 투자금이 크게 차이납니다. 설정값 30%가 실제로는 65.7% 투자로 이어지는 버그였습니다. v2에서는 전체 자본(현금 + 투자 중인 금액) 기준으로 계산 후 maxPositions로 나눠 균등 배분하도록 수정했습니다.</p>
+<h3>MongoDB vs MySQL</h3>
+<p>MySQL + TypeORM도 검토했으나 MongoDB를 선택했습니다. 매매 기록에 LLM 판단 근거·RSI 수치·이동평균 신호 등 중첩 데이터가 포함되는데, MySQL이면 별도 테이블 설계가 필요합니다. MongoDB는 JSON 그대로 저장할 수 있어 스키마 변경 부담이 없고, Docker 컨테이너로 빠르게 세팅할 수 있었습니다.</p>
+</div></details>
+<details id="part-5"><summary>프로젝트 성과 및 회고</summary><div><h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>
@@ -135,36 +183,44 @@ Ollama (로컬 LLM)
 </thead>
 <tbody>
 <tr>
-<td>손절 반응 속도</td>
+<td><strong>손절 반응 속도</strong></td>
 <td>최대 60초</td>
 <td>~수십 ms</td>
 <td>수천 배 개선</td>
 </tr>
 <tr>
-<td>LLM 블로킹 여부</td>
+<td><strong>LLM 블로킹 여부</strong></td>
 <td>매분 블로킹</td>
 <td>백그라운드 분리</td>
 <td>독립 레이어</td>
 </tr>
 <tr>
-<td>투자금 배분</td>
+<td><strong>투자금 배분</strong></td>
 <td>불균등 (버그)</td>
 <td>균등 배분</td>
 <td>설계 수정</td>
 </tr>
 <tr>
-<td>LLM 컨텍스트</td>
+<td><strong>LLM 컨텍스트</strong></td>
 <td>현재 RSI 모름</td>
 <td>실시간 지표 포함</td>
 <td>판단 정확도 향상</td>
 </tr>
 <tr>
-<td>모델 안정성</td>
+<td><strong>모델 안정성</strong></td>
 <td>JSON 파싱 실패 발생</td>
 <td>실패율 대폭 감소</td>
 <td>qwen3:8b로 업그레이드</td>
 </tr>
 </tbody>
 </table>
-</section>
- <a class="next" href="../fuel-log/">다음 프로젝트　주유기록 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+<h3>개인적 성장</h3>
+<ol>
+<li><strong>실전에서 배우는 아키텍처</strong>: v1을 운영하면서, 단순히 동작하는 코드가 아닌 &quot;언제 무엇이 실행되는가&quot;를 명확히 설계하는 것의 중요성을 체득했습니다. 빠른 것과 느린 것을 같은 루프에 섞지 않는다는 원칙을 실패를 통해 깊이 이해했습니다.</li>
+<li><strong>바이브코딩 방식의 가능성과 한계</strong>: Claude Code와 대화하며 NestJS 봇을 처음부터 구축하는 과정에서, AI와 협업하는 개발 방식의 생산성을 직접 경험했습니다. 동시에 AI가 제안하는 코드를 맹목적으로 받아들이지 않고, 비즈니스 로직과 시스템 구조를 직접 이해하고 검증해야 한다는 것도 배웠습니다.</li>
+<li><strong>프롬프트 엔지니어링이 곧 시스템 설계</strong>: LLM에게 원시 데이터를 주느냐, 전처리된 지표를 주느냐, Chain of Thought를 적용하느냐에 따라 매매 판단 품질이 크게 달라졌습니다. &quot;LLM은 시장을 예측하는 게 아니라 지표를 해석해서 판단에 도움을 주는 역할&quot;이라는 사실을 운용을 통해 직접 체감했습니다.</li>
+<li><strong>운영 데이터로 설계를 개선하는 경험</strong>: MongoDB에 매매 기록을 쌓고, 승률·평균 수익을 통계로 뽑아 LLM 프롬프트에 피드백하는 구조를 만들었습니다. 시스템이 스스로 축적한 데이터를 다음 판단에 활용하는 방식을 설계하는 경험이었습니다.</li>
+</ol>
+</div></details></section>
+ <a class="next" href="../fuel-log/">다음 프로젝트　주유기록 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

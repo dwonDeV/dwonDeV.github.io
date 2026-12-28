@@ -1,31 +1,44 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포크 · 강두원</title><meta property="og:title" content="포크 · 강두원"><meta property="og:description" content="짧은 광고 영상을 시청하고 보상을 받는 모바일 앱"><meta name="description" content="짧은 광고 영상을 시청하고 보상을 받는 모바일 앱"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포크 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="포크 · 강두원"><meta property="og:description" content="짧은 광고 영상을 시청하고 보상을 받는 모바일 앱"><meta name="description" content="짧은 광고 영상을 시청하고 보상을 받는 모바일 앱"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 13</div>
- <h1>포크</h1><h2>짧은 광고 영상을 시청하고 보상을 받는 모바일 앱</h2>
- <div class="facts">IBRDOS　·　2023.12 – 2024.03<br>앱 프론트엔드 개발<br>React Native · Expo · AWS Cognito</div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>포크는 짧은 광고 영상을 넘겨 보며 포인트를 모으고, 모은 포인트로 상품을 구매하는 앱입니다. 보상을 받기까지 얼마나 더 시청해야 하는지 화면에서 바로 확인할 수 있고, 다음 영상으로 넘어가도 재생이 자연스럽게 이어지도록 설계했습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">주요 구현 과정</a><a href="#part-3">사용 기술</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 5</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/pokke/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/0.webp" alt="포크 대표 이미지"></a><a href="../../media/pokke/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/1.webp" alt="포크 프로젝트 화면 1"></a><a href="../../media/pokke/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/2.webp" alt="포크 프로젝트 화면 2"></a><a href="../../media/pokke/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/3.webp" alt="포크 프로젝트 화면 3"></a><a href="../../media/pokke/4.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/4.webp" alt="포크 프로젝트 화면 4"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>소셜 로그인부터 영상 재생과 보상 확인까지 이어지는 앱 화면을 구현했습니다. 여러 로그인 방식은 AWS Cognito로 통합했습니다.</p><p>영상을 넘길 때마다 다음 파일을 기다리는 시간을 줄이기 위해 영상 다섯 개를 미리 불러오는 방식을 적용했습니다.</p>
-
- <h2 id="part-1">인원 및 역할</h2><p>총 4명 (기획 1명 + 디자이너 1명 + 앱 개발 2명)</p>
-<p>내 역할: 앱 프론트엔드 개발자</p>
+ <article class="case pokke">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　13 / 18</small></div>
+ <div class="case-top"><div><h1>포크</h1><p>짧은 광고 영상을 시청하고 보상을 받는 모바일 앱</p></div>
+ </div>
+ <div class="facts"><b>앱 프론트엔드 개발</b><span>IBRDOS</span><span>2023.12 – 2024.03</span></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M89 45v32l28-16Z" fill="var(--paint)"/><path d="M36 89h128M36 89h47" fill="none"/><circle cx="83" cy="89" r="5" fill="var(--ac)"/></svg>
+      <div><strong>광고 시청</strong><p>짧은 영상을 넘겨 보기</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M34 94a66 66 0 1 1 132 0z" fill="var(--paint)"/><path d="M47 86h8m8-35 6 6m31-18v10m36 2-6 6m15 29h8" stroke-width="3"/><path d="M96 78l28-16-20 25Z" fill="var(--ac)"/><circle cx="100" cy="83" r="7"/></svg>
+      <div><strong>시청 시간</strong><p>다음 보상까지 진행률 표시</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M29 22h19l19 68h80" fill="none"/><path d="M52 35h120l-17 42H64z" fill="var(--paint)"/><path d="M60 55h103M83 35l6 42m21-42v42m28-42-6 42"/><circle cx="77" cy="102" r="9"/><circle cx="140" cy="102" r="9"/></svg>
+      <div><strong>포인트 사용</strong><p>모은 포인트로 상품 구매</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/pokke/2.webp" target="_blank" rel="noopener" aria-label="숏폼 영상 재생 원본 보기"><img loading="lazy" src="../../media/pokke/2.webp" alt="포크 · 숏폼 영상 재생"></a><figcaption>숏폼 영상 재생</figcaption></figure><figure><a href="../../media/pokke/1.webp" target="_blank" rel="noopener" aria-label="시청 보상 소개 원본 보기"><img loading="lazy" src="../../media/pokke/1.webp" alt="포크 · 시청 보상 소개"></a><figcaption>시청 보상 소개</figcaption></figure><figure><a href="../../media/pokke/3.webp" target="_blank" rel="noopener" aria-label="포인트 이용 안내 원본 보기"><img loading="lazy" src="../../media/pokke/3.webp" alt="포크 · 포인트 이용 안내"></a><figcaption>포인트 이용 안내</figcaption></figure><figure><a href="../../media/pokke/4.webp" target="_blank" rel="noopener" aria-label="리워드 상품 목록 원본 보기"><img loading="lazy" src="../../media/pokke/4.webp" alt="포크 · 리워드 상품 목록"></a><figcaption>리워드 상품 목록</figcaption></figure><figure><a href="../../media/pokke/0.webp" target="_blank" rel="noopener" aria-label="포크 로고 원본 보기"><img loading="lazy" src="../../media/pokke/0.webp" alt="포크 · 포크 로고"></a><figcaption>포크 로고</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>다음 영상을 기다리지 않으려면?</h2>
+ <div class="compare"><div><b>이전</b><p>한 편씩 읽으면 다음 영상에서 기다려야 하고, 모두 불러오면 메모리를 많이 씁니다.</p></div><div><b>개선</b><p>현재 영상과 앞뒤 두 편씩만 준비하고, 멀어진 영상은 메모리에서 해제했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>5편</dt><dd>한 번에 준비하는 영상 범위를 제한했습니다.</dd></div><div><dt>보상 진행률</dt><dd>포인트 지급까지 남은 시간을 애니메이션으로 보여줍니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>React Native · Expo · AWS Cognito</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>포크는 <strong>숏폼 광고를 시청하고 리워드 포인트를 획등하여 상품을 구매할 수 있는 광고보상형 플랫폼</strong>입니다. 사용자는 틱톡과 같은 숏폼 형식의 광고를 스와이프하며 시청하고, 일정 시간 시청 완료 시 포인트를 획등합니다.</p>
+<p>본 프로젝트는 <strong>민간 외주 사업</strong>으로, 클라이언트 업체의 백엔드와 연동하여 전체 앱 프론트엔드를 개발했습니다. 특히 <strong>AWS Cognito를 통한 간소화된 인증 시스템</strong>, <strong>끊김없는 숏폼 영상 재생을 위한 5개 프리로딩 전략</strong>, <strong>게스트 계정 데이터 지속성</strong> 등의 기술적 과제를 해결했습니다.</p>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>총 4명</strong> (기획 1명 + 디자이너 1명 + 앱 개발 2명)</p>
+<p><strong>내 역할: 앱 프론트엔드 개발자</strong></p>
 <table>
 <thead>
 <tr>
@@ -35,65 +48,507 @@
 </thead>
 <tbody>
 <tr>
-<td>전체 개발</td>
+<td><strong>전체 개발</strong></td>
 <td>React Native로 앱 전체 개발</td>
 </tr>
 <tr>
-<td>AWS Cognito 연동</td>
+<td><strong>AWS Cognito 연동</strong></td>
 <td>소셜 로그인 통합 인증</td>
 </tr>
 <tr>
-<td>숏폼 영상 로직</td>
+<td><strong>숏폼 영상 로직</strong></td>
 <td>5개 프리로딩 전략 구현</td>
 </tr>
 <tr>
-<td>리워드 UI</td>
+<td><strong>리워드 UI</strong></td>
 <td>영상 재생 진행률 애니메이션</td>
 </tr>
 <tr>
-<td>기획 피드백</td>
+<td><strong>기획 피드백</strong></td>
 <td>게스트 로직 필요성 제안</td>
 </tr>
 <tr>
-<td>백엔드 연동</td>
+<td><strong>백엔드 연동</strong></td>
 <td>클라이언트 API 연동</td>
 </tr>
 </tbody>
 </table>
-<p>협업 구조:</p>
+<p><strong>협업 구조:</strong></p>
 <ul>
 <li>클라이언트 업체: 백엔드 개발 및 API 제공</li>
 <li>IBRDOS 팀: 앱 프론트엔드 개발</li>
 <li>소통 방식: 수시 채팅 + 정기 미팅</li>
 </ul>
-<h2 id="part-2">주요 구현 과정</h2><h3>소셜 로그인 통합</h3>
-<p>AWS Cognito로 여러 로그인 경로를 연결하고 인증 상태와 토큰 갱신을 한 곳에서 관리했습니다.</p>
-<h3>영상 다섯 개만 준비하기</h3>
-<p>현재 영상의 앞뒤로 두 개씩 준비하고 범위를 벗어난 영상은 메모리에서 해제했습니다. 전체 영상을 불러올 때와 한 편씩 불러올 때의 차이를 비교해 정한 방식입니다.</p>
-<h3>시청 시간과 보상</h3>
-<p>시청이 진행될 때 다음 보상까지 얼마나 남았는지 애니메이션으로 보여주고 보상이 지급되는 순간을 구분했습니다.</p>
-<h3>게스트 계정</h3>
-<p>로그인하지 않고 앱을 닫았다가 돌아와도 이어서 쓸 수 있도록 기기에 게스트 계정 정보를 보관했습니다.</p>
-<h2 id="part-3">사용 기술</h2><pre><code>// Frontend
-React Native + TypeScript
-Expo (Cross-platform build &amp; deployment)
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><pre><code class="language-ts"><span class="hljs-comment">// Frontend</span>
+<span class="hljs-title class_">React</span> <span class="hljs-title class_">Native</span> + <span class="hljs-title class_">TypeScript</span>
+<span class="hljs-title class_">Expo</span> (<span class="hljs-title class_">Cross</span>-platform build &amp; deployment)
 
-// Authentication
-AWS Cognito
-Social Login Integration
+<span class="hljs-comment">// Authentication</span>
+<span class="hljs-variable constant_">AWS</span> <span class="hljs-title class_">Cognito</span>
+<span class="hljs-title class_">Social</span> <span class="hljs-title class_">Login</span> <span class="hljs-title class_">Integration</span>
 
-// Animation
+<span class="hljs-comment">// Animation</span>
 react-native-reanimated
 
-// Video
-React Native Video (Native Module)
-Custom Preloading Strategy
+<span class="hljs-comment">// Video</span>
+<span class="hljs-title class_">React</span> <span class="hljs-title class_">Native</span> <span class="hljs-title class_">Video</span> (<span class="hljs-title class_">Native</span> <span class="hljs-title class_">Module</span>)
+<span class="hljs-title class_">Custom</span> <span class="hljs-title class_">Preloading</span> <span class="hljs-title class_">Strategy</span>
 
-// State Management
-React Context API
-AsyncStorage (Guest data persistence)
+<span class="hljs-comment">// State Management</span>
+<span class="hljs-title class_">React</span> <span class="hljs-title class_">Context</span> <span class="hljs-variable constant_">API</span>
+<span class="hljs-title class_">AsyncStorage</span> (<span class="hljs-title class_">Guest</span> data persistence)
 </code></pre>
-<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>1. AWS Cognito 통합 인증 시스템</h3>
+<p>클라이언트 요구사항에 따라 <strong>AWS Cognito</strong>를 활용하여 소셜 로그인을 통합 관리하는 인증 시스템을 구축했습니다.</p>
+<p><strong>Cognito 선택의 장점:</strong></p>
+<ol>
+<li><strong>통합 관리</strong>: 구글, 애플, 카카오 등 여러 소셜 로그인을 한 곳에서 관리</li>
+<li><strong>보안</strong>: AWS의 엔터프라이즈급 보안 기능</li>
+<li><strong>토큰 관리</strong>: JWT 토큰 자동 발급 및 갱신</li>
+<li><strong>빠른 구현</strong>: 복잡한 인증 로직을 직접 구현하지 않아도 됨</li>
+</ol>
+<p><strong>구현 방법:</strong></p>
+<p>소셜 로그인 요청을 Cognito로 전달하고 같은 화면에서 인증 결과를 처리했습니다.</p>
+<p><strong>토큰 관리:</strong></p>
+<p>서버 요청을 보내는 공통 모듈이 인증 상태를 확인하고 필요한 경우 토큰을 갱신합니다.</p>
+<p><strong>효과:</strong></p>
+<ul>
+<li>복잡한 인증 로직을 AWS에 위임하여 개발 시간 단축</li>
+<li>소셜 로그인 통합 관리로 사용자 편의성 향상</li>
+<li>토큰 자동 갱신으로 안정적인 인증 상태 유지</li>
+</ul>
+<h3>2. 끊김없는 숏폼 영상 재생</h3>
+<p>가장 큰 기술적 과제는 <strong>틱톡처럼 끊김없이 영상을 재생</strong>하는 것이었습니다.</p>
+<p><strong>초기 문제:</strong></p>
+<ul>
+<li>모든 영상을 미리 로딩 → 메모리 부족 및 앱 충돌</li>
+<li>현재 영상만 로딩 → 스와이프 시 로딩 대기 시간 발생</li>
+</ul>
+<p><strong>해결: 5개 프리로딩 전략</strong></p>
+<p>현재 영상 기준 위아래 2개씩 총 5개만 로딩하고, 나머지는 초기화하여 메모리를 관리합니다.</p>
+<pre><code class="language-ts"><span class="hljs-keyword">interface</span> <span class="hljs-title class_">Video</span> {
+  <span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">url</span>: <span class="hljs-built_in">string</span>;
+  <span class="hljs-attr">duration</span>: <span class="hljs-built_in">number</span>;
+  <span class="hljs-attr">rewardPoint</span>: <span class="hljs-built_in">number</span>;
+}
+
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">ShortFormPlayer</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">const</span> [videos, setVideos] = useState&lt;<span class="hljs-title class_">Video</span>[]&gt;([]);
+  <span class="hljs-keyword">const</span> [currentIndex, setCurrentIndex] = <span class="hljs-title function_">useState</span>(<span class="hljs-number">0</span>);
+  <span class="hljs-keyword">const</span> videoRefs = useRef&lt;{ [<span class="hljs-attr">key</span>: <span class="hljs-built_in">number</span>]: <span class="hljs-title class_">VideoRef</span> }&gt;({});
+
+  <span class="hljs-comment">// 5개 프리로딩 로직</span>
+  <span class="hljs-keyword">const</span> preloadVideos = <span class="hljs-title function_">useCallback</span>(<span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">centerIndex</span>: <span class="hljs-built_in">number</span></span>) =&gt;</span> {
+    <span class="hljs-keyword">const</span> indicesToLoad = [
+      centerIndex - <span class="hljs-number">2</span>,
+      centerIndex - <span class="hljs-number">1</span>,
+      centerIndex,
+      centerIndex + <span class="hljs-number">1</span>,
+      centerIndex + <span class="hljs-number">2</span>,
+    ].<span class="hljs-title function_">filter</span>(<span class="hljs-function">(<span class="hljs-params">i</span>) =&gt;</span> i &gt;= <span class="hljs-number">0</span> &amp;&amp; i &lt; videos.<span class="hljs-property">length</span>);
+
+    <span class="hljs-comment">// 현재 범위에 있는 영상만 로드</span>
+    indicesToLoad.<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">index</span>) =&gt;</span> {
+      <span class="hljs-keyword">const</span> video = videoRefs.<span class="hljs-property">current</span>[index];
+      <span class="hljs-keyword">if</span> (video) {
+        video.<span class="hljs-title function_">load</span>();
+      }
+    });
+
+    <span class="hljs-comment">// 범위 밖 영상은 언로드 (메모리 해제)</span>
+    <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(videoRefs.<span class="hljs-property">current</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function">(<span class="hljs-params">key</span>) =&gt;</span> {
+      <span class="hljs-keyword">const</span> index = <span class="hljs-built_in">parseInt</span>(key);
+      <span class="hljs-keyword">if</span> (!indicesToLoad.<span class="hljs-title function_">includes</span>(index)) {
+        <span class="hljs-keyword">const</span> video = videoRefs.<span class="hljs-property">current</span>[index];
+        <span class="hljs-keyword">if</span> (video) {
+          video.<span class="hljs-title function_">unload</span>();
+        }
+      }
+    });
+  }, [videos]);
+
+  <span class="hljs-comment">// 스와이프 이벤트</span>
+  <span class="hljs-keyword">const</span> <span class="hljs-title function_">handleSwipe</span> = (<span class="hljs-params"><span class="hljs-attr">direction</span>: <span class="hljs-string">&#x27;up&#x27;</span> | <span class="hljs-string">&#x27;down&#x27;</span></span>) =&gt; {
+    <span class="hljs-keyword">let</span> newIndex = currentIndex;
+
+    <span class="hljs-keyword">if</span> (direction === <span class="hljs-string">&#x27;up&#x27;</span> &amp;&amp; currentIndex &lt; videos.<span class="hljs-property">length</span> - <span class="hljs-number">1</span>) {
+      newIndex = currentIndex + <span class="hljs-number">1</span>;
+    } <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (direction === <span class="hljs-string">&#x27;down&#x27;</span> &amp;&amp; currentIndex &gt; <span class="hljs-number">0</span>) {
+      newIndex = currentIndex - <span class="hljs-number">1</span>;
+    }
+
+    <span class="hljs-title function_">setCurrentIndex</span>(newIndex);
+    <span class="hljs-title function_">preloadVideos</span>(newIndex);
+
+    <span class="hljs-comment">// 새 영상 재생</span>
+    videoRefs.<span class="hljs-property">current</span>[newIndex]?.<span class="hljs-title function_">play</span>();
+
+    <span class="hljs-comment">// 이전 영상 정지</span>
+    videoRefs.<span class="hljs-property">current</span>[currentIndex]?.<span class="hljs-title function_">pause</span>();
+  };
+
+  <span class="hljs-comment">// 초기 로딩</span>
+  <span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">preloadVideos</span>(<span class="hljs-number">0</span>);
+  }, [videos]);
+
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">FlatList</span>
+      <span class="hljs-attr">data</span>=<span class="hljs-string">{videos}</span>
+      <span class="hljs-attr">renderItem</span>=<span class="hljs-string">{({</span> <span class="hljs-attr">item</span>, <span class="hljs-attr">index</span> }) =&gt;</span> (
+        <span class="hljs-tag">&lt;<span class="hljs-name">VideoPlayer</span>
+          <span class="hljs-attr">ref</span>=<span class="hljs-string">{(ref)</span> =&gt;</span> (videoRefs.current[index] = ref)}
+          video={item}
+          isActive={index === currentIndex}
+          onSwipe={handleSwipe}
+        /&gt;
+      )}
+      pagingEnabled
+      vertical
+      showsVerticalScrollIndicator={false}
+    /&gt;</span>
+  );
+};
+</code></pre>
+<p><strong>메모리 관리:</strong></p>
+<pre><code class="language-ts"><span class="hljs-comment">// Native Module을 활용한 영상 언로드</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">VideoRef</span> {
+  <span class="hljs-keyword">private</span> <span class="hljs-attr">player</span>: <span class="hljs-built_in">any</span>;
+
+  <span class="hljs-title function_">load</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// 영상 프리로드</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">player</span>.<span class="hljs-title function_">load</span>();
+  }
+
+  <span class="hljs-title function_">unload</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// 메모리 해제</span>
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">player</span>.<span class="hljs-title function_">pause</span>();
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">player</span>.<span class="hljs-title function_">unload</span>();
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">player</span> = <span class="hljs-literal">null</span>;
+  }
+
+  <span class="hljs-title function_">play</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">player</span>?.<span class="hljs-title function_">play</span>();
+  }
+
+  <span class="hljs-title function_">pause</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">this</span>.<span class="hljs-property">player</span>?.<span class="hljs-title function_">pause</span>();
+  }
+}
+
+<span class="hljs-comment">// 메모리 모니터링</span>
+<span class="hljs-title function_">useEffect</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">const</span> interval = <span class="hljs-built_in">setInterval</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-comment">// 메모리 사용량 확인</span>
+    <span class="hljs-keyword">if</span> (__DEV__) {
+      <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;Loaded videos:&#x27;</span>, <span class="hljs-title class_">Object</span>.<span class="hljs-title function_">keys</span>(videoRefs.<span class="hljs-property">current</span>).<span class="hljs-property">length</span>);
+    }
+  }, <span class="hljs-number">5000</span>);
+
+  <span class="hljs-keyword">return</span> <span class="hljs-function">() =&gt;</span> <span class="hljs-built_in">clearInterval</span>(interval);
+}, []);
+</code></pre>
+<p><strong>효과:</strong></p>
+<ul>
+<li>스와이프 시 즉각적인 재생 (로딩 대기 시간 0초)</li>
+<li>메모리 사용량 안정적 유지 (앱 충돌 방지)</li>
+<li>부드러운 사용자 경험</li>
+</ul>
+<h3>3. 리워드 진행률 애니메이션</h3>
+<p>영상 재생 길이에 맞춰 <strong>센터 하단 버튼의 게이지가 차는 커스텀 로딩바</strong>를 구현했습니다.</p>
+<pre><code class="language-ts">import Animated, {
+  useSharedValue,
+  useAnimatedStyle,
+  withTiming,
+} from 'react-native-reanimated';
+
+const RewardButton = ({ videoDuration, onComplete }: Props) =&gt; {
+  const progress = useSharedValue(0);
+  const [watchedTime, setWatchedTime] = useState(0);
+  const [rewardEarned, setRewardEarned] = useState(false);
+
+  // 영상 재생 시간에 따른 진행률 업데이트
+  useEffect(() =&gt; {
+    const interval = setInterval(() =&gt; {
+      setWatchedTime((prev) =&gt; {
+        const newTime = prev + 0.1;
+        const percentage = (newTime / videoDuration) * 100;
+
+        // 진행률 애니메이션
+        progress.value = withTiming(percentage, {
+          duration: 100,
+        });
+
+        // 100% 시청 시 리워드 획듹
+        if (percentage &gt;= 100 &amp;&amp; !rewardEarned) {
+          setRewardEarned(true);
+          onComplete();
+        }
+
+        return newTime;
+      });
+    }, 100);
+
+    return () =&gt; clearInterval(interval);
+  }, [videoDuration, rewardEarned]);
+
+  // 진행률 스타일
+  const progressStyle = useAnimatedStyle(() =&gt; ({
+    width: `${progress.value}%`,
+  }));
+
+  return (
+    &lt;View style={styles.container}&gt;
+      {/* 배경 바 */}
+      &lt;View style={styles.background} /&gt;
+
+      {/* 진행률 바 */}
+      &lt;Animated.View style={[styles.progress, progressStyle]} /&gt;
+
+      {/* 리워드 완료 표시 */}
+      {rewardEarned &amp;&amp; (
+        &lt;Animated.View
+          entering={FadeIn.duration(300)}
+          exiting={FadeOut.duration(300)}
+          style={styles.rewardComplete}
+        &gt;
+          &lt;Image source={require('./check.png')} style={styles.checkIcon} /&gt;
+          &lt;Text style={styles.rewardText}&gt;+{rewardPoint} 포인트&lt;/Text&gt;
+        &lt;/Animated.View&gt;
+      )}
+    &lt;/View&gt;
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    position: 'absolute',
+    bottom: 100,
+    alignSelf: 'center',
+    width: 200,
+    height: 60,
+    borderRadius: 30,
+    overflow: 'hidden',
+  },
+  background: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    backgroundColor: 'rgba(0, 0, 0, 0.3)',
+  },
+  progress: {
+    position: 'absolute',
+    height: '100%',
+    backgroundColor: '#FF6B6B',
+    borderRadius: 30,
+  },
+  rewardComplete: {
+    position: 'absolute',
+    width: '100%',
+    height: '100%',
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: '#4CAF50',
+  },
+});
+</code></pre>
+<p><strong>체크포인트 애니메이션:</strong></p>
+<pre><code class="language-ts"><span class="hljs-comment">// 리워드 획듹 시 애니메이션</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">showRewardAnimation</span> = (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-comment">// 1. 막대 사라짐</span>
+  <span class="hljs-title class_">Animated</span>.<span class="hljs-title function_">timing</span>(progressOpacity, {
+    <span class="hljs-attr">toValue</span>: <span class="hljs-number">0</span>,
+    <span class="hljs-attr">duration</span>: <span class="hljs-number">300</span>,
+    <span class="hljs-attr">useNativeDriver</span>: <span class="hljs-literal">true</span>,
+  }).<span class="hljs-title function_">start</span>();
+
+  <span class="hljs-comment">// 2. 체크 아이콘 + 텍스트 표시</span>
+  <span class="hljs-title class_">Animated</span>.<span class="hljs-title function_">parallel</span>([
+    <span class="hljs-title class_">Animated</span>.<span class="hljs-title function_">spring</span>(checkScale, {
+      <span class="hljs-attr">toValue</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-attr">friction</span>: <span class="hljs-number">4</span>,
+      <span class="hljs-attr">useNativeDriver</span>: <span class="hljs-literal">true</span>,
+    }),
+    <span class="hljs-title class_">Animated</span>.<span class="hljs-title function_">timing</span>(checkOpacity, {
+      <span class="hljs-attr">toValue</span>: <span class="hljs-number">1</span>,
+      <span class="hljs-attr">duration</span>: <span class="hljs-number">300</span>,
+      <span class="hljs-attr">useNativeDriver</span>: <span class="hljs-literal">true</span>,
+    }),
+  ]).<span class="hljs-title function_">start</span>();
+
+  <span class="hljs-comment">// 3. 2초 후 사라짐</span>
+  <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title class_">Animated</span>.<span class="hljs-title function_">timing</span>(checkOpacity, {
+      <span class="hljs-attr">toValue</span>: <span class="hljs-number">0</span>,
+      <span class="hljs-attr">duration</span>: <span class="hljs-number">300</span>,
+      <span class="hljs-attr">useNativeDriver</span>: <span class="hljs-literal">true</span>,
+    }).<span class="hljs-title function_">start</span>();
+  }, <span class="hljs-number">2000</span>);
+};
+</code></pre>
+<h3>4. 게스트 계정 데이터 지속성</h3>
+<p>기획 피드백을 통해 <strong>게스트 로직의 필요성</strong>을 제안했고, 게스트로 시청한 데이터가 로그인 후에도 지속되도록 구현했습니다.</p>
+<p><strong>기획 피드백:</strong></p>
+<p>&quot;로그인 없이도 광고를 볼 수 있어야 진입 장벽이 낮아집니다. 그러나 나중에 로그인하면 그 데이터가 사라지면 사용자 경험이 나빠지 않을까요?&quot;</p>
+<p><strong>구현 전략:</strong></p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> <span class="hljs-title class_">AsyncStorage</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@react-native-async-storage/async-storage&#x27;</span>;
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">GuestData</span> {
+  <span class="hljs-attr">watchedVideos</span>: <span class="hljs-built_in">string</span>[];  <span class="hljs-comment">// 시청한 영상 ID 목록</span>
+  <span class="hljs-attr">earnedPoints</span>: <span class="hljs-built_in">number</span>;     <span class="hljs-comment">// 획듹한 포인트</span>
+  <span class="hljs-attr">guestId</span>: <span class="hljs-built_in">string</span>;          <span class="hljs-comment">// 게스트 고유 ID</span>
+}
+
+<span class="hljs-comment">// 게스트 데이터 관리</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">GuestDataManager</span> {
+  <span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-variable constant_">GUEST_DATA_KEY</span> = <span class="hljs-string">&#x27;@pokke_guest_data&#x27;</span>;
+
+  <span class="hljs-comment">// 게스트 ID 생성</span>
+  <span class="hljs-keyword">static</span> <span class="hljs-keyword">async</span> <span class="hljs-title function_">getOrCreateGuestId</span>(): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">string</span>&gt; {
+    <span class="hljs-keyword">let</span> guestId = <span class="hljs-keyword">await</span> <span class="hljs-title class_">AsyncStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&#x27;@guest_id&#x27;</span>);
+
+    <span class="hljs-keyword">if</span> (!guestId) {
+      guestId = <span class="hljs-string">`guest_<span class="hljs-subst">${<span class="hljs-built_in">Date</span>.now()}</span>_<span class="hljs-subst">${<span class="hljs-built_in">Math</span>.random()}</span>`</span>;
+      <span class="hljs-keyword">await</span> <span class="hljs-title class_">AsyncStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&#x27;@guest_id&#x27;</span>, guestId);
+    }
+
+    <span class="hljs-keyword">return</span> guestId;
+  }
+
+  <span class="hljs-comment">// 게스트 데이터 저장</span>
+  <span class="hljs-keyword">static</span> <span class="hljs-keyword">async</span> <span class="hljs-title function_">saveGuestData</span>(<span class="hljs-attr">data</span>: <span class="hljs-title class_">GuestData</span>): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; {
+    <span class="hljs-keyword">await</span> <span class="hljs-title class_">AsyncStorage</span>.<span class="hljs-title function_">setItem</span>(
+      <span class="hljs-variable language_">this</span>.<span class="hljs-property">GUEST_DATA_KEY</span>,
+      <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(data)
+    );
+  }
+
+  <span class="hljs-comment">// 게스트 데이터 불러오기</span>
+  <span class="hljs-keyword">static</span> <span class="hljs-keyword">async</span> <span class="hljs-title function_">getGuestData</span>(): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-title class_">GuestData</span> | <span class="hljs-literal">null</span>&gt; {
+    <span class="hljs-keyword">const</span> data = <span class="hljs-keyword">await</span> <span class="hljs-title class_">AsyncStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">GUEST_DATA_KEY</span>);
+    <span class="hljs-keyword">return</span> data ? <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(data) : <span class="hljs-literal">null</span>;
+  }
+
+  <span class="hljs-comment">// 로그인 시 게스트 데이터 서버로 전송</span>
+  <span class="hljs-keyword">static</span> <span class="hljs-keyword">async</span> <span class="hljs-title function_">syncGuestDataToServer</span>(
+    <span class="hljs-attr">userId</span>: <span class="hljs-built_in">string</span>
+  ): <span class="hljs-title class_">Promise</span>&lt;<span class="hljs-built_in">void</span>&gt; {
+    <span class="hljs-keyword">const</span> guestData = <span class="hljs-keyword">await</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getGuestData</span>();
+
+    <span class="hljs-keyword">if</span> (!guestData) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">try</span> {
+      <span class="hljs-comment">// 서버로 데이터 전송</span>
+      <span class="hljs-keyword">await</span> apiClient.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/user/sync-guest-data&#x27;</span>, {
+        userId,
+        <span class="hljs-attr">guestId</span>: guestData.<span class="hljs-property">guestId</span>,
+        <span class="hljs-attr">watchedVideos</span>: guestData.<span class="hljs-property">watchedVideos</span>,
+        <span class="hljs-attr">earnedPoints</span>: guestData.<span class="hljs-property">earnedPoints</span>,
+      });
+
+      <span class="hljs-comment">// 동기화 성공 후 게스트 데이터 삭제</span>
+      <span class="hljs-keyword">await</span> <span class="hljs-title class_">AsyncStorage</span>.<span class="hljs-title function_">removeItem</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">GUEST_DATA_KEY</span>);
+      <span class="hljs-keyword">await</span> <span class="hljs-title class_">AsyncStorage</span>.<span class="hljs-title function_">removeItem</span>(<span class="hljs-string">&#x27;@guest_id&#x27;</span>);
+    } <span class="hljs-keyword">catch</span> (error) {
+      <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&#x27;Guest data sync failed:&#x27;</span>, error);
+      <span class="hljs-comment">// 실패 시 데이터 보존 (재시도 가능)</span>
+    }
+  }
+}
+
+<span class="hljs-comment">// 사용 예시</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">handleVideoComplete</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params"><span class="hljs-attr">videoId</span>: <span class="hljs-built_in">string</span>, <span class="hljs-attr">points</span>: <span class="hljs-built_in">number</span></span>) =&gt; {
+  <span class="hljs-keyword">const</span> isGuest = !(<span class="hljs-keyword">await</span> <span class="hljs-title class_">Auth</span>.<span class="hljs-title function_">currentAuthenticatedUser</span>().<span class="hljs-title function_">catch</span>(<span class="hljs-function">() =&gt;</span> <span class="hljs-literal">null</span>));
+
+  <span class="hljs-keyword">if</span> (isGuest) {
+    <span class="hljs-comment">// 게스트: 로컬 저장</span>
+    <span class="hljs-keyword">const</span> guestId = <span class="hljs-keyword">await</span> <span class="hljs-title class_">GuestDataManager</span>.<span class="hljs-title function_">getOrCreateGuestId</span>();
+    <span class="hljs-keyword">const</span> currentData = <span class="hljs-keyword">await</span> <span class="hljs-title class_">GuestDataManager</span>.<span class="hljs-title function_">getGuestData</span>() || {
+      <span class="hljs-attr">watchedVideos</span>: [],
+      <span class="hljs-attr">earnedPoints</span>: <span class="hljs-number">0</span>,
+      guestId,
+    };
+
+    <span class="hljs-keyword">await</span> <span class="hljs-title class_">GuestDataManager</span>.<span class="hljs-title function_">saveGuestData</span>({
+      ...currentData,
+      <span class="hljs-attr">watchedVideos</span>: [...currentData.<span class="hljs-property">watchedVideos</span>, videoId],
+      <span class="hljs-attr">earnedPoints</span>: currentData.<span class="hljs-property">earnedPoints</span> + points,
+    });
+  } <span class="hljs-keyword">else</span> {
+    <span class="hljs-comment">// 로그인 사용자: 서버 저장</span>
+    <span class="hljs-keyword">await</span> apiClient.<span class="hljs-title function_">post</span>(<span class="hljs-string">&#x27;/video/complete&#x27;</span>, { videoId, points });
+  }
+};
+
+<span class="hljs-comment">// 로그인 시 동기화</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title function_">handleSignIn</span> = <span class="hljs-keyword">async</span> (<span class="hljs-params"></span>) =&gt; {
+  <span class="hljs-keyword">await</span> <span class="hljs-title function_">signInWithGoogle</span>();
+
+  <span class="hljs-keyword">const</span> user = <span class="hljs-keyword">await</span> <span class="hljs-title function_">getCurrentUser</span>();
+  <span class="hljs-keyword">if</span> (user) {
+    <span class="hljs-comment">// 게스트 데이터 서버로 전송</span>
+    <span class="hljs-keyword">await</span> <span class="hljs-title class_">GuestDataManager</span>.<span class="hljs-title function_">syncGuestDataToServer</span>(user.<span class="hljs-property">id</span>);
+  }
+};
+</code></pre>
+<p><strong>효과:</strong></p>
+<ul>
+<li>게스트 사용자도 로그인 없이 광고 시청 가능</li>
+<li>로그인 시 게스트 데이터 자동 동기화</li>
+<li>낮은 진입 장벽으로 사용자 유입 증가</li>
+</ul>
+</div></details>
+<details id="part-4"><summary>외주 프로젝트 경험</summary><div><h3>협업 방식</h3>
+<p><strong>커뮤니케이션:</strong></p>
+<ul>
+<li>수시 채팅: 개발 진행 상황 공유</li>
+<li>주간 미팅: 주 1회 정기 미팅</li>
+<li>빠른 피드백: 문제 발생 시 즉각 논의</li>
+</ul>
+<p><strong>역할 분담:</strong></p>
+<ul>
+<li>클라이언트: 백엔드 API 제공, 비즈니스 로직</li>
+<li>IBRDOS: 앱 프론트엔드 전체 개발</li>
+<li>명확한 역할 분담으로 효율적인 협업</li>
+</ul>
+<p><strong>요구사항 관리:</strong></p>
+<ul>
+<li>초기 요구사항 명확히 정의</li>
+<li>변경 사항 최소화</li>
+<li>안정적인 개발 진행</li>
+</ul>
+</div></details>
+<details id="part-5"><summary>프로젝트 성과 및 회고</summary><div><h3>프로젝트 현황</h3>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>개발 기간</strong></td>
+<td>2개월</td>
+</tr>
+<tr>
+<td><strong>프로젝트 타입</strong></td>
+<td>민간 외주</td>
+</tr>
+<tr>
+<td><strong>플랫폼</strong></td>
+<td>iOS + Android (크로스플랫폼)</td>
+</tr>
+<tr>
+<td><strong>개발 상태</strong></td>
+<td>개발 완료</td>
+</tr>
+</tbody>
+</table>
+<h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>
@@ -104,27 +559,27 @@ AsyncStorage (Guest data persistence)
 </thead>
 <tbody>
 <tr>
-<td>숏폼 영상 끊김</td>
+<td><strong>숏폼 영상 끊김</strong></td>
 <td>5개 프리로딩 전략</td>
 <td>끊김없는 재생</td>
 </tr>
 <tr>
-<td>메모리 관리</td>
+<td><strong>메모리 관리</strong></td>
 <td>범위 밖 영상 언로드</td>
 <td>앱 안정성</td>
 </tr>
 <tr>
-<td>게스트 데이터</td>
+<td><strong>게스트 데이터</strong></td>
 <td>AsyncStorage + 서버 동기화</td>
 <td>데이터 지속성</td>
 </tr>
 <tr>
-<td>인증 시스템</td>
+<td><strong>인증 시스템</strong></td>
 <td>AWS Cognito 통합</td>
 <td>간편한 소셜 로그인</td>
 </tr>
 <tr>
-<td>리워드 UI</td>
+<td><strong>리워드 UI</strong></td>
 <td>react-native-reanimated</td>
 <td>부드러운 애니메이션</td>
 </tr>
@@ -132,11 +587,12 @@ AsyncStorage (Guest data persistence)
 </table>
 <h3>개인적 성장</h3>
 <ol>
-<li>성능 최적화 전략: 초기에는 모든 영상을 로딩하거나 현재 영상만 로딩하는 극단적인 방법을 시도했지만, 5개 프리로딩 전략으로 사용자 경험과 메모리 효율의 최적 균형점을 찾았습니다. 이를 통해 성능 문제는 트레이드오프라는 것을 배웠습니다.</li>
-<li>AWS Cognito 활용: 처음으로 AWS 서비스를 사용하며 관리형 서비스의 강력함을 경험했습니다. 복잡한 인증 로직을 직접 구현하지 않고도 엔터프라이즈급 보안과 편의성을 동시에 얻을 수 있었습니다.</li>
-<li>기획 기여: 개발자로서 기술적 관점에서 게스트 로직의 필요성을 제안하고 반영되는 경험을 통해, 제품 기획에 기여하는 개발자의 역할을 배웠습니다.</li>
-<li>외주 프로젝트 경험: 처음으로 외주 프로젝트를 진행하며 클라이언트와의 효율적인 커뮤니케이션 방법을 배웠습니다. 명확한 역할 분담과 정기적인 진행 상황 공유가 프로젝트 성공의 핵심임을 체감했습니다.</li>
-<li>React Native 심화: Expo를 활용하여 2개월 만에 iOS/Android 크로스플랫폼 앱을 완성하며, 크로스플랫폼 개발의 효율성을 경험했습니다. 특히 Native Module을 활용한 영상 최적화를 통해 React Native의 한계를 극복하는 법을 배웠습니다.</li>
+<li><strong>성능 최적화 전략</strong>: 초기에는 모든 영상을 로딩하거나 현재 영상만 로딩하는 극단적인 방법을 시도했지만, <strong>5개 프리로딩 전략</strong>으로 사용자 경험과 메모리 효율의 최적 균형점을 찾았습니다. 이를 통해 <strong>성능 문제는 트레이드오프</strong>라는 것을 배웠습니다.</li>
+<li><strong>AWS Cognito 활용</strong>: 처음으로 AWS 서비스를 사용하며 <strong>관리형 서비스의 강력함</strong>을 경험했습니다. 복잡한 인증 로직을 직접 구현하지 않고도 엔터프라이즈급 보안과 편의성을 동시에 얻을 수 있었습니다.</li>
+<li><strong>기획 기여</strong>: 개발자로서 기술적 관점에서 게스트 로직의 필요성을 제안하고 반영되는 경험을 통해, <strong>제품 기획에 기여하는 개발자</strong>의 역할을 배웠습니다.</li>
+<li><strong>외주 프로젝트 경험</strong>: 처음으로 외주 프로젝트를 진행하며 클라이언트와의 효율적인 커뮤니케이션 방법을 배웠습니다. 명확한 역할 분담과 정기적인 진행 상황 공유가 프로젝트 성공의 핵심임을 체감했습니다.</li>
+<li><strong>React Native 심화</strong>: Expo를 활용하여 2개월 만에 iOS/Android 크로스플랫폼 앱을 완성하며, <strong>크로스플랫폼 개발의 효율성</strong>을 경험했습니다. 특히 Native Module을 활용한 영상 최적화를 통해 React Native의 한계를 극복하는 법을 배웠습니다.</li>
 </ol>
-</section>
- <a class="next" href="../cabinet/">다음 프로젝트　캐비넷 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+</div></details></section>
+ <a class="next" href="../cabinet/">다음 프로젝트　캐비넷 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

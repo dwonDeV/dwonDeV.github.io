@@ -1,31 +1,44 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포포넛 · 강두원</title><meta property="og:title" content="포포넛 · 강두원"><meta property="og:description" content="반려동물 보호자가 매장 정보와 예약 내역을 확인하는 앱"><meta name="description" content="반려동물 보호자가 매장 정보와 예약 내역을 확인하는 앱"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포포넛 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="포포넛 · 강두원"><meta property="og:description" content="반려동물 보호자가 매장 정보와 예약 내역을 확인하는 앱"><meta name="description" content="반려동물 보호자가 매장 정보와 예약 내역을 확인하는 앱"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 08</div>
- <h1>포포넛</h1><h2>반려동물 보호자가 매장 정보와 예약 내역을 확인하는 앱</h2>
- <div class="facts">IBRDOS　·　2025.08 – 2025.11<br>모바일 개발 팀장<br>React Native · Expo · TypeScript · AWS</div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>포포넛은 반려동물 보호자가 호텔, 미용실, 유치원 정보를 찾고 예약하기 위한 모바일 앱입니다. 보호자가 이용할 매장을 탐색하고 리뷰를 참고하는 과정과 업주가 예약을 관리하는 과정을 같은 서비스 안에서 연결하도록 설계했습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">주요 구현 과정</a><a href="#part-3">사용 기술</a><a href="#part-4">기술적 의사결정 과정</a><a href="#part-5">프로젝트 회고</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 4</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/pawpawnut/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut/0.webp" alt="포포넛 대표 이미지"></a><a href="../../media/pawpawnut/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut/1.webp" alt="포포넛 프로젝트 화면 1"></a><a href="../../media/pawpawnut/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut/2.webp" alt="포포넛 프로젝트 화면 2"></a><a href="../../media/pawpawnut/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pawpawnut/3.webp" alt="포포넛 프로젝트 화면 3"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>포포넛 비즈니스에 등록한 매장과 예약 정보를 보호자도 모바일에서 이용할 수 있도록 고객용 앱을 설계했습니다.</p><p>기존 비즈니스 서버와 앱이 함께 사용할 데이터 구조를 정리했습니다. 모바일 화면과 기존 웹 화면을 연결하는 웹뷰 전략을 정하고 개발 일정과 코드 리뷰를 관리했습니다.</p>
-
- <h2 id="part-1">인원 및 역할</h2><p>총 9명 (개발자 4명, 기획자 2명, 디자이너 1명, 마케팅 2명)</p>
-<p>내 역할: 개발 팀장 (Mobile Full-stack Lead Developer)</p>
+ <article class="case pawpawnut">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　08 / 18</small></div>
+ <div class="case-top"><div><h1>포포넛</h1><p>반려동물 보호자가 매장 정보와 예약 내역을 확인하는 앱</p></div>
+ </div>
+ <div class="facts"><b>모바일 개발 팀장</b><span>IBRDOS</span><span>2025.08 – 2025.11</span></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M42 40h116v68H42zM89 108V68H57v40M102 69h41v24h-41z"/><path d="M44 18h112l13 32H31z" fill="var(--paint)"/><path d="M31 50q11 24 23 0 12 24 23 0 11 24 23 0 11 24 23 0 11 24 23 0 11 24 23 0M54 50l8-32m15 32 5-32m18 32V18m23 32-5-32m28 32-8-32"/></svg>
+      <div><strong>매장 탐색</strong><p>위치별 매장 정보 확인</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="35" y="20" width="130" height="87" rx="6"/><path d="M35 43h130m-104-23v87m26-87v87m26-87v87m26-87v87M35 64h130M35 86h130" stroke="var(--border)"/><path d="M35 42V20h130v22z" fill="var(--paint)"/><path d="M58 14v13m84-13v13" stroke-width="4"/><rect x="89" y="66" width="48" height="18" rx="3" fill="var(--ac)" stroke="none"/><use href="#dwn-ok" x="153" y="90"/></svg>
+      <div><strong>예약</strong><p>매장의 기존 예약 정보와 연결</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><rect x="67" y="7" width="66" height="112" rx="11"/><rect x="73" y="24" width="54" height="77" rx="2" fill="var(--paint)"/><path d="M94 15h12M94 110h12M82 78h36M82 87h23"/><use href="#dwn-ok" x="100" y="51"/></svg>
+      <div><strong>보호자 앱</strong><p>내 예약 내역 확인</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/pawpawnut/2.webp" target="_blank" rel="noopener" aria-label="보호자용 앱 홈 원본 보기"><img loading="lazy" src="../../media/pawpawnut/2.webp" alt="포포넛 · 보호자용 앱 홈"></a><figcaption>보호자용 앱 홈</figcaption></figure><figure><a href="../../media/pawpawnut/1.webp" target="_blank" rel="noopener" aria-label="보호자 서비스 소개 원본 보기"><img loading="lazy" src="../../media/pawpawnut/1.webp" alt="포포넛 · 보호자 서비스 소개"></a><figcaption>보호자 서비스 소개</figcaption></figure><figure><a href="../../media/pawpawnut/3.webp" target="_blank" rel="noopener" aria-label="로그인 안내 원본 보기"><img loading="lazy" src="../../media/pawpawnut/3.webp" alt="포포넛 · 로그인 안내"></a><figcaption>로그인 안내</figcaption></figure><figure><a href="../../media/pawpawnut/0.webp" target="_blank" rel="noopener" aria-label="포포넛 앱 아이콘 원본 보기"><img loading="lazy" src="../../media/pawpawnut/0.webp" alt="포포넛 · 포포넛 앱 아이콘"></a><figcaption>포포넛 앱 아이콘</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>업주도 반려동물 보호자라면?</h2>
+ <div class="compare"><div><b>이전</b><p>업주와 보호자 서비스를 모두 쓰는 사람의 계정 정보가 두 곳에 나뉘어 있었습니다.</p></div><div><b>개선</b><p>본인인증 결과로 계정을 연결하고, 예약 데이터는 기존 매장용 API를 함께 쓰도록 설계했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>계정 연결</dt><dd>한 사람이 두 역할로 서비스를 이용할 수 있습니다.</dd></div><div><dt>공통 화면 재사용</dt><dd>웹뷰로 매장과 보호자 화면에 같은 변경을 반영합니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>React Native · Expo · TypeScript · AWS</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>포포넛 비즈니스에서 축적된 데이터와 인프라를 기반으로, 반려동물 보호자들을 위한 고객용 모바일 애플리케이션입니다. 반려동물 케어 서비스(호텔, 미용, 유치원) 예약, 검색, 리뷰, 커뮤니티 기능을 한곳에 모으는 것을 목표로 했습니다.</p>
+<p>포포넛 비즈니스(B2B)와 포포넛(B2C)를 연결하여, 반려동물 케어 산업의 양방향 플랫폼을 구축하는 것이 목표입니다. 업주는 비즈니스 앱으로 예약을 관리하고, 고객은 포포넛 앱으로 예약하고 리뷰를 남기는 구조를 기획했습니다.</p>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>총 9명</strong> (개발자 4명, 기획자 2명, 디자이너 1명, 마케팅 2명)</p>
+<p><strong>내 역할: 개발 팀장 (Mobile Full-stack Lead Developer)</strong></p>
 <table>
 <thead>
 <tr>
@@ -35,60 +48,55 @@
 </thead>
 <tbody>
 <tr>
-<td>기술 의사결정</td>
+<td><strong>기술 의사결정</strong></td>
 <td>모바일 프레임워크 선정, 인프라 설계</td>
 </tr>
 <tr>
-<td>아키텍처 설계</td>
+<td><strong>아키텍처 설계</strong></td>
 <td>비즈니스 서버와의 통합 구조 설계, 웹뷰 하이브리드 전략</td>
 </tr>
 <tr>
-<td>개발 관리</td>
+<td><strong>개발 관리</strong></td>
 <td>애자일 스프린트 운영, 코드 리뷰, 개발 일정 관리</td>
 </tr>
 <tr>
-<td>기획 협업</td>
+<td><strong>기획 협업</strong></td>
 <td>모바일 UX 검증, 기술 피드백</td>
 </tr>
 <tr>
-<td>직접 개발</td>
+<td><strong>직접 개발</strong></td>
 <td>핵심 기능 개발, 비즈니스 API 연동, 외부 서비스 통합</td>
 </tr>
 </tbody>
 </table>
 <p>포포넛 비즈니스의 경험을 바탕으로, 모바일 환경에 맞는 기술 스택과 아키텍처를 설계했습니다. 특히 기존 인프라를 활용하면서도 모바일 특성을 고려한 최적화 작업을 주도했습니다.</p>
-<h2 id="part-2">주요 구현 과정</h2><h3>네이티브 화면과 웹뷰</h3>
-<p>업주 서비스와 동시에 바뀌어야 하는 화면은 웹뷰에서 재사용하고, 부드러운 전환과 기기 기능이 필요한 화면은 React Native로 개발했습니다.</p>
-<h3>두 서비스의 계정 연결</h3>
-<p>업주가 동시에 반려동물 보호자인 경우 같은 사람의 정보가 양쪽에 나뉘었습니다. 본인인증 결과를 바탕으로 두 서비스의 계정을 연결했습니다.</p>
-<h3>공용 서버와 앱 전용 기능</h3>
-<p>기존 예약 API와 저장소를 함께 쓰면서 푸시 알림 같은 모바일 기능은 Expo를 통해 추가했습니다.</p>
-<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
-<pre><code>// Mobile Frontend
-React Native (Expo)
-TypeScript
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><h3>개발 스택</h3>
+<pre><code class="language-ts"><span class="hljs-comment">// Mobile Frontend</span>
+<span class="hljs-title class_">React</span> <span class="hljs-title class_">Native</span> (<span class="hljs-title class_">Expo</span>)
+<span class="hljs-title class_">TypeScript</span>
 
-// Backend (Shared with Business)
-Node.js
-Elysia.js
-Drizzle ORM
+<span class="hljs-comment">// Backend (Shared with Business)</span>
+<span class="hljs-title class_">Node</span>.<span class="hljs-property">js</span>
+<span class="hljs-title class_">Elysia</span>.<span class="hljs-property">js</span>
+<span class="hljs-title class_">Drizzle</span> <span class="hljs-variable constant_">ORM</span>
 
-// Database (Shared with Business)
-AWS RDS (MySQL)
+<span class="hljs-comment">// Database (Shared with Business)</span>
+<span class="hljs-variable constant_">AWS</span> <span class="hljs-title function_">RDS</span> (<span class="hljs-title class_">MySQL</span>)
 </code></pre>
 <h3>인프라 &amp; 배포</h3>
-<pre><code># Mobile App Build &amp; Deployment
+<pre><code class="language-bash"><span class="hljs-comment"># Mobile App Build &amp; Deployment</span>
 Expo EAS Build (iOS/Android)
 Expo OTA Updates
 
-# Backend Deployment (Shared)
+<span class="hljs-comment"># Backend Deployment (Shared)</span>
 AWS Elastic Beanstalk
 
-# Additional Servers (Shared)
+<span class="hljs-comment"># Additional Servers (Shared)</span>
 AWS EC2 - Scheduling Worker
 AWS EC2 - Proxy Server
 
-# Storage (Shared)
+<span class="hljs-comment"># Storage (Shared)</span>
 AWS S3
 Cloudflare
 </code></pre>
@@ -103,30 +111,149 @@ Cloudflare
 </thead>
 <tbody>
 <tr>
-<td>OpenAI API</td>
+<td><strong>OpenAI API</strong></td>
 <td>추천 시스템, 검색 최적화</td>
 <td>사용자 행동 기반 개인화</td>
 </tr>
 <tr>
-<td>Aligo</td>
+<td><strong>Aligo</strong></td>
 <td>예약 확정 알림</td>
 <td>비즈니스와 동일 시스템</td>
 </tr>
 <tr>
-<td>Toss Payments</td>
+<td><strong>Toss Payments</strong></td>
 <td>결제 시스템</td>
 <td>예약 선결제, 포인트 충전</td>
 </tr>
 <tr>
-<td>NICE 본인인증</td>
+<td><strong>NICE 본인인증</strong></td>
 <td>회원가입, 결제</td>
 <td>CI 기반 사용자 통합</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-4">기술적 의사결정 과정</h2><h3>Why React Native + Expo?</h3>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>1. 웹뷰 하이브리드 아키텍처 설계</h3>
+<p>포포넛 비즈니스의 특정 기능들은 비즈니스 패널의 업데이트와 실시간 동기화가 필요했습니다. 예를 들어 <strong>업소 상세 정보, 예약 가능 시간, 가격 정책</strong> 같은 경우 비즈니스 쪽에서 수시로 변경되며, 이를 매번 앱 업데이트로 반영하기에는 비효율적이었습니다.</p>
+<p><strong>문제 상황:</strong></p>
+<ul>
+<li>비즈니스 패널 업데이트 시 앱 스토어 심사 대기 (iOS 2~3일)</li>
+<li>동일한 로직을 네이티브로 중복 개발해야 하는 비효율</li>
+<li>비즈니스와 고객용 화면의 로직 불일치 위험</li>
+</ul>
+<p><strong>해결 방법: 선택적 웹뷰 하이브리드</strong></p>
+<pre><code class="language-ts"><span class="hljs-comment">// 비즈니스와 동기화 필요한 화면: 웹뷰</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">WebViewScreens</span> = [
+  <span class="hljs-string">&#x27;/shop/:id&#x27;</span>,        <span class="hljs-comment">// 업소 상세</span>
+  <span class="hljs-string">&#x27;/booking/:id&#x27;</span>,     <span class="hljs-comment">// 예약 페이지</span>
+  <span class="hljs-string">&#x27;/mypage/bookings&#x27;</span>, <span class="hljs-comment">// 내 예약 관리</span>
+];
+
+<span class="hljs-comment">// 모바일 최적화 필요한 화면: 네이티브</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">NativeScreens</span> = [
+  <span class="hljs-string">&#x27;/home&#x27;</span>,            <span class="hljs-comment">// 홈 피드</span>
+  <span class="hljs-string">&#x27;/search&#x27;</span>,          <span class="hljs-comment">// 검색 (복잡한 필터)</span>
+  <span class="hljs-string">&#x27;/chat&#x27;</span>,            <span class="hljs-comment">// 채팅 (실시간 통신)</span>
+];
+
+<span class="hljs-comment">// 웹뷰 컴포넌트</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">HybridWebView</span>(<span class="hljs-params">{ route }: { route: <span class="hljs-built_in">string</span> }</span>) {
+  <span class="hljs-keyword">return</span> (
+    <span class="language-xml"><span class="hljs-tag">&lt;<span class="hljs-name">WebView</span>
+      <span class="hljs-attr">source</span>=<span class="hljs-string">{{</span> <span class="hljs-attr">uri:</span> `<span class="hljs-attr">https:</span>//<span class="hljs-attr">biz.pawpawnut.com</span>/<span class="hljs-attr">mobile</span>${<span class="hljs-attr">route</span>}` }}
+      // <span class="hljs-attr">네이티브와</span> <span class="hljs-attr">웹</span> <span class="hljs-attr">간</span> <span class="hljs-attr">통신</span>
+      <span class="hljs-attr">onMessage</span>=<span class="hljs-string">{(event)</span> =&gt;</span> {
+        const message = JSON.parse(event.nativeEvent.data);
+        if (message.type === &#x27;BOOKING_COMPLETE&#x27;) {
+          // 예약 완료 시 네이티브 화면으로 이동
+          navigation.navigate(&#x27;BookingSuccess&#x27;);
+        }
+      }}
+      injectedJavaScript={`
+        // 모바일 환경 감지
+        window.isNativeApp = true;
+        window.postMessage = (data) =&gt; {
+          window.ReactNativeWebView.postMessage(JSON.stringify(data));
+        };
+      `}
+    /&gt;</span>
+  );
+}
+</code></pre>
+<p><strong>얻은 이점:</strong></p>
+<table>
+<thead>
+<tr>
+<th>이점</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>실시간 동기화</strong></td>
+<td>비즈니스 패널 업데이트가 즉시 고객용 앱에 반영</td>
+</tr>
+<tr>
+<td><strong>유지보수성 향상</strong></td>
+<td>하나의 코드베이스로 양쪽 관리</td>
+</tr>
+<tr>
+<td><strong>사용자 접근성</strong></td>
+<td>앱 없이도 웹에서 동일한 페이지 접근 가능</td>
+</tr>
+<tr>
+<td><strong>개발 속도</strong></td>
+<td>네이티브 중복 개발 불필요</td>
+</tr>
+</tbody>
+</table>
+<p>단, 모바일 네이티브의 장점(부드러운 애니메이션, 번들 사이즈 최적화)이 중요한 화면은 네이티브로 개발하여 사용자 경험을 해치지 않도록 했습니다.</p>
+<h3>2. CI 기반 사용자 통합 시스템</h3>
+<p>포포넛 비즈니스를 사용하던 기존 업주들이 고객으로 포포넛 앱을 사용하는 경우가 있었습니다. 이때 동일인이지만 별도 계정으로 관리되면 데이터 분산과 사용자 경험 저하가 발생했습니다.</p>
+<p><strong>해결 방법: NICE 본인인증 CI 활용</strong></p>
+<p>본인인증 결과를 두 서비스의 계정과 대조해 같은 사람의 계정을 연결했습니다.</p>
+<p><strong>CI(Connecting Information)란?</strong></p>
+<p>NICE 본인인증에서 제공하는 개인별 고유 식별값으로, 동일인에 대해 항상 같은 값을 반환하는 <strong>암호화된 문자열</strong>입니다. 주민등록번호와 달리 CI는 사이트마다 다르지 않아, 다양한 서비스에서 동일인 판별에 활용할 수 있습니다.</p>
+<p>이를 통해 비즈니스 계정과 고객 계정을 매끄럽게 통합하여, 사용자 데이터를 일관되게 관리할 수 있게 되었습니다.</p>
+<h3>3. 기존 인프라 활용 및 확장</h3>
+<p>포포넛 비즈니스에서 구축한 인프라를 최대한 활용하면서, 모바일 환경에 필요한 추가 기능만 구현했습니다.</p>
+<p><strong>공유하는 인프라:</strong></p>
+<p>기존 매장 서비스와 예약 API, 데이터베이스, 파일 저장소를 함께 사용했습니다.</p>
+<p><strong>모바일 전용 기능:</strong></p>
+<pre><code class="language-ts"><span class="hljs-comment">// Push 알림 (Expo Notifications)</span>
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Notifications</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-notifications&#x27;</span>;
+
+<span class="hljs-title class_">Notifications</span>.<span class="hljs-title function_">setNotificationHandler</span>({
+  <span class="hljs-attr">handleNotification</span>: <span class="hljs-title function_">async</span> () =&gt; ({
+    <span class="hljs-attr">shouldShowAlert</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">shouldPlaySound</span>: <span class="hljs-literal">true</span>,
+    <span class="hljs-attr">shouldSetBadge</span>: <span class="hljs-literal">true</span>,
+  }),
+});
+
+<span class="hljs-comment">// 위치 기반 서비스 (Expo Location)</span>
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">Location</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-location&#x27;</span>;
+
+<span class="hljs-keyword">const</span> location = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Location</span>.<span class="hljs-title function_">getCurrentPositionAsync</span>({});
+<span class="hljs-keyword">const</span> nearbyShops = <span class="hljs-keyword">await</span> <span class="hljs-title function_">searchShopsByLocation</span>({
+  <span class="hljs-attr">lat</span>: location.<span class="hljs-property">coords</span>.<span class="hljs-property">latitude</span>,
+  <span class="hljs-attr">lng</span>: location.<span class="hljs-property">coords</span>.<span class="hljs-property">longitude</span>,
+  <span class="hljs-attr">radius</span>: <span class="hljs-number">5000</span> <span class="hljs-comment">// 5km</span>
+});
+
+<span class="hljs-comment">// 사진 업로드 (Expo ImagePicker)</span>
+<span class="hljs-keyword">import</span> * <span class="hljs-keyword">as</span> <span class="hljs-title class_">ImagePicker</span> <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;expo-image-picker&#x27;</span>;
+
+<span class="hljs-keyword">const</span> result = <span class="hljs-keyword">await</span> <span class="hljs-title class_">ImagePicker</span>.<span class="hljs-title function_">launchCameraAsync</span>({
+  <span class="hljs-attr">mediaTypes</span>: <span class="hljs-title class_">ImagePicker</span>.<span class="hljs-property">MediaTypeOptions</span>.<span class="hljs-property">Images</span>,
+  <span class="hljs-attr">quality</span>: <span class="hljs-number">0.8</span>,
+});
+</code></pre>
+<p>기존 인프라를 활용하면서 모바일 특화 기능만 추가하여, 개발 기간을 단축하고 예산을 절감했습니다.</p>
+</div></details>
+<details id="part-4"><summary>기술적 의사결정 과정</summary><div><h3>Why React Native + Expo?</h3>
 <p>모바일 앱 개발 방식으로 Flutter, React Native, 네이티브 개발 등을 검토했습니다.</p>
-<p>선택 이유:</p>
+<p><strong>선택 이유:</strong></p>
 <table>
 <thead>
 <tr>
@@ -136,30 +263,30 @@ Cloudflare
 </thead>
 <tbody>
 <tr>
-<td>기존 코드 재사용</td>
+<td><strong>기존 코드 재사용</strong></td>
 <td>Next.js(비즈니스)와 동일한 React + TypeScript</td>
 </tr>
 <tr>
-<td>개발자 학습 곡선</td>
+<td><strong>개발자 학습 곡선</strong></td>
 <td>프론트엔드 팀이 기존 React 경험 활용 가능</td>
 </tr>
 <tr>
-<td>OTA 업데이트</td>
+<td><strong>OTA 업데이트</strong></td>
 <td>스토어 심사 없이 로직/UI 수정 가능</td>
 </tr>
 <tr>
-<td>개발 속도</td>
+<td><strong>개발 속도</strong></td>
 <td>Expo의 풍부한 SDK로 빠른 프로토타입</td>
 </tr>
 <tr>
-<td>크로스 플랫폼</td>
+<td><strong>크로스 플랫폼</strong></td>
 <td>단일 코드베이스로 iOS/Android 동시 지원</td>
 </tr>
 </tbody>
 </table>
 <p>Flutter는 성능이 뛰어나지만, Dart 언어를 새로 배워야 하고 기존 Next.js 코드를 재사용할 수 없어 비효율적이라고 판단했습니다.</p>
 <h3>Why Hybrid (Native + WebView)?</h3>
-<p>전체 웹뷰 vs 전체 네이티브 vs 하이브리드</p>
+<p><strong>전체 웹뷰 vs 전체 네이티브 vs 하이브리드</strong></p>
 <table>
 <thead>
 <tr>
@@ -170,30 +297,47 @@ Cloudflare
 </thead>
 <tbody>
 <tr>
-<td>전체 웹뷰</td>
+<td><strong>전체 웹뷰</strong></td>
 <td>유지보수 쉬움</td>
 <td>모바일 UX 부족, 성능 저하</td>
 </tr>
 <tr>
-<td>전체 네이티브</td>
+<td><strong>전체 네이티브</strong></td>
 <td>최고의 UX</td>
 <td>개발 비용 높음, 비즈니스와 로직 불일치</td>
 </tr>
 <tr>
-<td>하이브리드</td>
+<td><strong>하이브리드</strong></td>
 <td>적재적소, 유지보수성 + UX 균형</td>
 <td>설계 복잡도</td>
 </tr>
 </tbody>
 </table>
-<p>하이브리드 방식을 선택하여, 비즈니스와 동기화가 필요한 화면은 웹뷰, 모바일 특화 기능은 네이티브로 구현하며 각각의 장점을 취했습니다.</p>
-<h2 id="part-5">프로젝트 회고</h2><h3>개인적 성장</h3>
+<p>하이브리드 방식을 선택하여, <strong>비즈니스와 동기화가 필요한 화면은 웹뷰</strong>, <strong>모바일 특화 기능은 네이티브</strong>로 구현하며 각각의 장점을 취했습니다.</p>
+</div></details>
+<details id="part-5"><summary>프로젝트 회고</summary><div><h3>개발 당시 진행 상황</h3>
+<p>당시에는 검색과 예약, 리뷰 기능을 개발하는 단계였습니다.</p>
+<pre><code class="language-ts">// 현재 완료된 기능
+✅ 회원가입 / 로그인 (CI 기반 통합)
+✅ 업소 검색 (위치 기반)
+✅ 업소 상세 (웹뷰 하이브리드)
+✅ 예약 페이지 (웹뷰)
+✅ 내 예약 관리 (웹뷰)
+
+// 개발 예정 기능
+🚧 리뷰 작성 및 관리
+🚧 커뮤니티 기능
+🚧 AI 추천 시스템
+🚧 Push 알림 최적화
+</code></pre>
+<h3>개인적 성장</h3>
 <p>포포넛 비즈니스의 경험을 바탕으로 모바일 프로젝트를 주도하며 다음을 배웠습니다.</p>
 <ol>
-<li>플랫폼 간 아키텍처 설계: 웹과 모바일의 특성을 이해하고, 각각의 장점을 활용하는 하이브리드 전략을 수립했습니다.</li>
-<li>기존 자산 활용: 모든 것을 처음부터 만들 필요는 없습니다. 기존 인프라와 코드를 최대한 활용하면서, 새로운 플랫폼에 필요한 기능만 추가하는 점진적 접근법이 효율적입니다.</li>
-<li>사용자 데이터 통합: CI를 활용한 사용자 통합은 단순한 기술 구현을 넘어, 사용자 경험을 크게 개선하는 비즈니스 가치를 창출했습니다.</li>
-<li>B2B와 B2C의 연결: 비즈니스(B2B)와 고객용(B2C) 앱을 모두 경험하며, 양쪽을 유기적으로 연결하는 플랫폼 구축의 중요성을 체감했습니다.</li>
+<li><strong>플랫폼 간 아키텍처 설계</strong>: 웹과 모바일의 특성을 이해하고, 각각의 장점을 활용하는 하이브리드 전략을 수립했습니다.</li>
+<li><strong>기존 자산 활용</strong>: 모든 것을 처음부터 만들 필요는 없습니다. 기존 인프라와 코드를 최대한 활용하면서, 새로운 플랫폼에 필요한 기능만 추가하는 점진적 접근법이 효율적입니다.</li>
+<li><strong>사용자 데이터 통합</strong>: CI를 활용한 사용자 통합은 단순한 기술 구현을 넘어, 사용자 경험을 크게 개선하는 비즈니스 가치를 창출했습니다.</li>
+<li><strong>B2B와 B2C의 연결</strong>: 비즈니스(B2B)와 고객용(B2C) 앱을 모두 경험하며, 양쪽을 유기적으로 연결하는 플랫폼 구축의 중요성을 체감했습니다.</li>
 </ol>
-</section>
- <a class="next" href="../insurance/">다음 프로젝트　보험설계사 플랫폼 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+</div></details></section>
+ <a class="next" href="../insurance/">다음 프로젝트　보험설계사 플랫폼 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

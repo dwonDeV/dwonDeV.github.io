@@ -1,30 +1,50 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay · 강두원</title><meta property="og:title" content="Relay · 강두원"><meta property="og:description" content="Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱"><meta name="description" content="Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="Relay · 강두원"><meta property="og:description" content="Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱"><meta name="description" content="Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 03</div>
- <h1>Relay</h1><h2>Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱</h2>
- <div class="facts">개인　·　2026.12 – 현재<br>기획·디자인·개발<br>Electron · Node.js · Swift · macOS</div><div class="contribution"><strong>나의 기여</strong><p>스티커에서 할 일을 누르면 원래 대화로 작업이 전달되도록 구현하고 공개 베타를 배포했습니다.</p></div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>처음 제 Mac에서 불러온 Codex 대화는 48개였습니다. 답변이 도착했다는 표시만으로는 한 대화에 맡긴 여러 일 중 무엇이 끝났는지 알기 어려웠습니다. Relay는 대화를 스티커 한 장으로 보여줍니다. 다른 앱에서 일하는 중에도 남은 일을 확인하고, 원래 대화에 다음 작업을 보낼 수 있습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술</a><a href="#part-4">기술적 의사결정 과정</a><a href="#part-5">프로젝트 성과 및 회고</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 10</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/relay/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/0.webp" alt="Relay 대표 이미지"></a><a href="../../media/relay/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/1.webp" alt="Relay 프로젝트 화면 1"></a><a href="../../media/relay/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/2.webp" alt="Relay 프로젝트 화면 2"></a><a href="../../media/relay/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/3.webp" alt="Relay 프로젝트 화면 3"></a><a href="../../media/relay/4.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/4.webp" alt="Relay 프로젝트 화면 4"></a><a href="../../media/relay/5.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/5.webp" alt="Relay 프로젝트 화면 5"></a><a href="../../media/relay/6.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/6.webp" alt="Relay 프로젝트 화면 6"></a><a href="../../media/relay/7.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/7.webp" alt="Relay 프로젝트 화면 7"></a><a href="../../media/relay/8.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/8.webp" alt="Relay 프로젝트 화면 8"></a><a href="../../media/relay/9.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/9.webp" alt="Relay 프로젝트 화면 9"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>여러 대화에 작업을 맡기면 어떤 대화에서 무엇을 기다리고 있었는지 놓치기 쉽습니다. 대화마다 할 일을 스티커로 붙이고 데스크톱에서 진행 상황을 볼 수 있도록 만들었습니다.</p><p>스티커를 떼어 별도 창으로 옮기거나 다시 합칠 수 있습니다. 대화별로 Markdown 파일을 관리하고, 할 일을 실행하면 원래 대화에 전달한 뒤 돌아온 응답을 해당 항목과 연결합니다.</p>
-<a class="out" href="https://github.com/dwonDeV/relay">GitHub에서 보기 ↗</a>
- <h2 id="part-1">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
+ <article class="case relay">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　03 / 18</small></div>
+ <div class="case-top"><div><h1>Relay</h1><p>Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱</p></div>
+ </div>
+ <div class="facts"><b>기획·디자인·개발</b><span>개인</span><span>2026.12 – 현재</span><a class="out" href="https://github.com/dwonDeV/relay">GitHub에서 보기 ↗</a></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen" transform="translate(-12 -4) scale(.9)"/><use href="#dwn-screen" transform="translate(25 17) scale(.9)"/><path d="M60 60h62m-62 8h42m-42 22h82" stroke-width="3"/><path d="M120 78h50" stroke="var(--ac)" stroke-width="6"/></svg>
+      <div><strong>여러 대화</strong><p>Codex와 Claude Code</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M50 14h103v77l-20 20H50z" fill="var(--paint)"/><path d="M133 111V91h20"/><path d="M64 30h44m-24 18h47m-47 20h47m-47 20h32" stroke-width="3"/><path d="M63 43h10v10H63zM63 63h10v10H63zM63 83h10v10H63z"/><path d="M56 59h83v18H56z" fill="none" stroke="var(--ac)" stroke-width="2"/><path d="M120 67l8 26 5-10 12-3z" fill="var(--foreground)"/></svg>
+      <div><strong>대화별 스티커</strong><p>남은 일을 고르고 실행</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><use href="#dwn-screen"/><path d="M93 43h69v16H93z" fill="var(--paint)" stroke="var(--ac)"/><path d="M39 71h74M39 80h50M39 89h63" stroke-width="3"/><use href="#dwn-ok" x="151" y="90"/></svg>
+      <div><strong>원래 대화</strong><p>해당 작업에 응답을 연결</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/relay/5.webp" target="_blank" rel="noopener" aria-label="항목별 완료 표시 원본 보기"><img loading="lazy" src="../../media/relay/5.webp" alt="Relay · 항목별 완료 표시"></a><figcaption>항목별 완료 표시</figcaption></figure><figure><a href="../../media/relay/0.webp" target="_blank" rel="noopener" aria-label="대화별 스티커 모음 원본 보기"><img loading="lazy" src="../../media/relay/0.webp" alt="Relay · 대화별 스티커 모음"></a><figcaption>대화별 스티커 모음</figcaption></figure><figure><a href="../../media/relay/1.webp" target="_blank" rel="noopener" aria-label="대화 선택 원본 보기"><img loading="lazy" src="../../media/relay/1.webp" alt="Relay · 대화 선택"></a><figcaption>대화 선택</figcaption></figure><figure><a href="../../media/relay/2.webp" target="_blank" rel="noopener" aria-label="스티커별 진행 상태 원본 보기"><img loading="lazy" src="../../media/relay/2.webp" alt="Relay · 스티커별 진행 상태"></a><figcaption>스티커별 진행 상태</figcaption></figure><figure><a href="../../media/relay/3.webp" target="_blank" rel="noopener" aria-label="할 일 입력 원본 보기"><img loading="lazy" src="../../media/relay/3.webp" alt="Relay · 할 일 입력"></a><figcaption>할 일 입력</figcaption></figure><figure><a href="../../media/relay/4.webp" target="_blank" rel="noopener" aria-label="작업 목록 원본 보기"><img loading="lazy" src="../../media/relay/4.webp" alt="Relay · 작업 목록"></a><figcaption>작업 목록</figcaption></figure><figure><a href="../../media/relay/6.webp" target="_blank" rel="noopener" aria-label="다크 모드와 라이트 모드 원본 보기"><img loading="lazy" src="../../media/relay/6.webp" alt="Relay · 다크 모드와 라이트 모드"></a><figcaption>다크 모드와 라이트 모드</figcaption></figure><figure><a href="../../media/relay/7.webp" target="_blank" rel="noopener" aria-label="스티커 창 원본 보기"><img loading="lazy" src="../../media/relay/7.webp" alt="Relay · 스티커 창"></a><figcaption>스티커 창</figcaption></figure><figure><a href="../../media/relay/8.webp" target="_blank" rel="noopener" aria-label="분리한 스티커 원본 보기"><img loading="lazy" src="../../media/relay/8.webp" alt="Relay · 분리한 스티커"></a><figcaption>분리한 스티커</figcaption></figure><figure><a href="../../media/relay/9.webp" target="_blank" rel="noopener" aria-label="작업 전달 방식 선택 원본 보기"><img loading="lazy" src="../../media/relay/9.webp" alt="Relay · 작업 전달 방식 선택"></a><figcaption>작업 전달 방식 선택</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>답변이 왔다면 일이 끝난 걸까?</h2>
+ <div class="compare"><div><b>이전</b><p>제 Mac에서 처음 불러온 Codex 대화는 48개였습니다. 답변 알림만으로는 대화마다 어떤 일이 남았는지 알기 어려웠습니다.</p></div><div><b>개선</b><p>대화별로 할 일을 나누고, 각 항목을 누르면 처리 내역과 완료 근거가 보이게 했습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>공개 베타</dt><dd>기획부터 디자인, macOS 앱 개발과 배포까지 혼자 맡았습니다.</dd></div><div><dt>291개</dt><dd>v0.4.14에서 통과한 자동 테스트 수입니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>Electron · Node.js · Swift · macOS</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>여러 AI 에이전트에게 일을 맡기다 보니, 한쪽에서 답변을 읽는 동안 다른 쪽에 뭘 부탁했는지 잊곤 했습니다. 처음 제 Mac에서 불러온 Codex 대화만 48개였습니다. 목록에는 ‘완료’라고 표시돼도 그 대화에서 부탁한 일 중 어디까지 끝났는지 알려면 다시 원문을 읽어야 했습니다.</p>
+<p><strong>Relay</strong>는 대화 하나를 스티커 한 장으로, 그 안에서 사용자가 확인할 결과를 할 일 한 줄로 보여줍니다. 스티커 이름을 누르면 원래 대화가 열리고, 할 일 제목을 누르면 그 항목의 처리 내역과 완료 근거를 확인할 수 있습니다.</p>
+<p><strong>핵심 특징</strong></p>
+<ul>
+<li><strong>대화별 스티커</strong>　Codex와 Claude Code 세션을 한 화면에서 관리하고 필요한 한 장만 따로 띄울 수 있습니다.</li>
+<li><strong>순차 실행</strong>　스티커의 이중 화살표를 누르면 위에서부터 한 건씩 원래 대화에 전달합니다.</li>
+<li><strong>할 일 재확인</strong>　대화 기록과 목록을 대조해 중복된 요청과 완료 표시가 빠진 항목을 정리합니다.</li>
+</ul>
+<p>화면은 모두 예시 데이터로 촬영했습니다. 개발 초기 화면에는 별도로 표시했습니다.</p>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>총 1명 — 개인 프로젝트</strong></p>
 <table>
 <thead>
 <tr>
@@ -34,50 +54,30 @@
 </thead>
 <tbody>
 <tr>
-<td>기획·디자인</td>
+<td><strong>기획·디자인</strong></td>
 <td>대화와 할 일의 관계 정의, 스티커 배치와 단축키 설계</td>
 </tr>
 <tr>
-<td>데스크톱 앱</td>
+<td><strong>데스크톱 앱</strong></td>
 <td>투명 창, 드래그 분리·복귀, 크기 조절, 진행 상태와 보관함 구현</td>
 </tr>
 <tr>
-<td>에이전트 연동</td>
+<td><strong>에이전트 연동</strong></td>
 <td>Codex·Claude Code 세션 탐색, 원래 대화에 작업 전달, 응답과 항목 연결</td>
 </tr>
 <tr>
-<td>데이터 관리</td>
+<td><strong>데이터 관리</strong></td>
 <td>대화별 Markdown 저장 형식과 에이전트용 CLI 설계, 동시 수정 충돌 처리</td>
 </tr>
 <tr>
-<td>테스트·배포</td>
+<td><strong>테스트·배포</strong></td>
 <td>실제 사용 중 발견한 문제를 테스트로 재현하고 Mac 앱 패키징과 GitHub 배포까지 담당</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-2">수행 내용</h2><h3>버전별 히스토리</h3>
-<ul>
-<li>v0.3.23　Codex 대화별 스티커와 개별 실행을 담은 첫 공개 베타</li>
-<li>v0.4.0 – v0.4.2　Claude Code 및 터미널 대화 연결, 스티커별 AI 자동 생성</li>
-<li>v0.4.3 – v0.4.8　원문 이동, 작업 중 재확인, 일괄 보관, 화면 밖 진행 표시</li>
-<li>v0.4.9 – v0.4.14　여덟 방향 크기 조절, 창 복구, 완료 표시 가독성 개선</li>
-</ul>
-<h3>1. 전체 대시보드에서 스티커 한 장으로</h3>
-<p>처음에는 에이전트 15~20개의 상태, 최근 대화, 제가 답할 일을 한 화면에 넣었습니다. 오른쪽에 채팅창까지 두었더니 다른 작업을 할 때마다 넓은 창을 뒤로 보내야 했습니다. 결국 다른 앱을 쓰는 동안에도 남겨 둘 정보를 골랐습니다.</p>
-<p>지금은 포인터가 벗어나면 스티커만 남습니다. 자주 보는 스티커는 창 밖으로 끌어 원하는 곳에 놓고, 다시 본체 위로 끌어오면 원래 자리로 돌아갑니다.</p>
-<h3>2. 앱과 에이전트가 같은 할 일 목록을 읽도록 설계</h3>
-<p>스티커에 할 일을 적어 놓고도 원래 대화에 다시 설명해야 하는 문제가 있었습니다. 대화마다 <code>~/Relay/tasks/</code> 아래에 Markdown 파일을 두고, 앱과 <code>relay-todo</code> 명령이 같은 파일을 읽고 쓰도록 만들었습니다.</p>
-<p>TODO → 완료 → 보관으로 단계를 나눴습니다. 작업을 마쳐도 사용자가 보관하기 전까지 스티커에 남고, 모두 보관해도 빈 스티커는 원래 위치를 지킵니다. 제목을 정정할 때도 항목 ID와 등록일, 완료 근거를 유지합니다.</p>
-<h3>3. 답변이 끝난 시점과 실제 완료를 구분</h3>
-<p>다른 대화를 보고 돌아오면 이미 끝난 작업의 스피너가 계속 도는 경우가 있었습니다. 진행 표시를 해당 실행에 연결하고, 작업을 보낼 때마다 고유한 표식을 붙였습니다.</p>
-<p>응답의 표식이 일치하고 완료 근거가 있어야 다음 항목으로 넘어갑니다. 권한이나 정보가 부족하다는 응답이 오면 순차 실행을 멈춥니다. 사용자는 제목을 눌러 에이전트가 남긴 확인 결과를 읽을 수 있습니다.</p>
-<h3>4. 대화에서 사용자가 확인할 결과만 추출</h3>
-<p>배포를 뜻하는 팀 내 표현을 다른 의미로 해석하거나, 목록의 이름을 바꿔 달라는 요청 자체를 할 일로 등록하는 경우가 있었습니다.</p>
-<p>AI 자동 생성은 스티커별로 켤 수 있게 하고, 대화에서 합의한 미완료 결과를 기준으로 삼았습니다. 답변 형식과 목록 관리 지시는 제외하고, 분명하지 않으면 등록을 보류합니다. 이미 만들어진 목록은 원래 세션에 재확인을 요청할 수 있습니다.</p>
-<h3>5. 창이 멈췄을 때 작업을 이어갈 수 있도록 개선</h3>
-<p>초기 배포 후 창 위에서 무지개 커서가 계속 돈다는 제보를 받았습니다. 당시 멈춘 지점은 특정하지 못했습니다. 이후 첫 화면 로딩에 실패하면 한 번 더 시도하고, 응답이 없는 창만 다시 열 수 있게 했습니다. 복구 과정에서 저장된 할 일과 대기열이 그대로 남는지도 테스트했습니다.</p>
-<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
-<pre><code>Desktop      Electron · JavaScript · HTML · CSS
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><h3>개발 스택</h3>
+<pre><code class="language-txt">Desktop      Electron · JavaScript · HTML · CSS
 Runtime      Node.js · Electron IPC
 AI           Swift · Apple Foundation Models
 Storage      Markdown · JSON
@@ -95,37 +95,62 @@ Release      GitHub Releases
 </thead>
 <tbody>
 <tr>
-<td>Codex</td>
+<td><strong>Codex</strong></td>
 <td>앱과 터미널의 대화 탐색, 작업 시작, 대기열 및 실행 상태 확인</td>
 </tr>
 <tr>
-<td>Claude Code</td>
+<td><strong>Claude Code</strong></td>
 <td>로컬 대화 기록 조회, CLI로 기존 세션 재개 및 작업 전달</td>
 </tr>
 <tr>
-<td>Apple Intelligence</td>
+<td><strong>Apple Intelligence</strong></td>
 <td>지원 환경에서 기기 내 모델로 할 일 후보와 중복 여부 검토</td>
 </tr>
 <tr>
-<td>GitHub Releases</td>
+<td><strong>GitHub Releases</strong></td>
 <td>Apple Silicon용 ZIP과 체크섬 배포, 최신 버전 및 패치노트 확인</td>
 </tr>
 </tbody>
 </table>
 <p><a href="https://github.com/stablyai/orca">Orca</a>의 Codex 대화 상태 판별 코드 일부와 아이콘을 활용했습니다. <a href="https://github.com/dwonDeV/relay/blob/v0.4.14/ORCA-LICENSE">사용 범위와 라이선스</a></p>
-<h2 id="part-4">기술적 의사결정 과정</h2><h3>왜 Markdown으로 저장했을까?</h3>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>버전별 히스토리</h3>
+<ul>
+<li><strong>v0.3.23</strong>　Codex 대화별 스티커와 개별 실행을 담은 첫 공개 베타</li>
+<li><strong>v0.4.0 – v0.4.2</strong>　Claude Code 및 터미널 대화 연결, 스티커별 AI 자동 생성</li>
+<li><strong>v0.4.3 – v0.4.8</strong>　원문 이동, 작업 중 재확인, 일괄 보관, 화면 밖 진행 표시</li>
+<li><strong>v0.4.9 – v0.4.14</strong>　여덟 방향 크기 조절, 창 복구, 완료 표시 가독성 개선</li>
+</ul>
+<h3>1. 전체 대시보드에서 스티커 한 장으로</h3>
+<p>처음에는 에이전트 15~20개의 상태, 최근 대화, 제가 답할 일을 한 화면에 넣었습니다. 오른쪽에 채팅창까지 두었더니 다른 작업을 할 때마다 넓은 창을 뒤로 보내야 했습니다. 결국 다른 앱을 쓰는 동안에도 남겨 둘 정보를 골랐습니다.</p>
+<p>지금은 포인터가 벗어나면 스티커만 남습니다. 자주 보는 스티커는 창 밖으로 끌어 원하는 곳에 놓고, 다시 본체 위로 끌어오면 원래 자리로 돌아갑니다.</p>
+<h3>2. 앱과 에이전트가 같은 할 일 목록을 읽도록 설계</h3>
+<p>스티커에 할 일을 적어 놓고도 원래 대화에 다시 설명해야 하는 문제가 있었습니다. 대화마다 <code>~/Relay/tasks/</code> 아래에 Markdown 파일을 두고, 앱과 <code>relay-todo</code> 명령이 같은 파일을 읽고 쓰도록 만들었습니다.</p>
+<p><strong>TODO → 완료 → 보관</strong>으로 단계를 나눴습니다. 작업을 마쳐도 사용자가 보관하기 전까지 스티커에 남고, 모두 보관해도 빈 스티커는 원래 위치를 지킵니다. 제목을 정정할 때도 항목 ID와 등록일, 완료 근거를 유지합니다.</p>
+<h3>3. 답변이 끝난 시점과 실제 완료를 구분</h3>
+<p>다른 대화를 보고 돌아오면 이미 끝난 작업의 스피너가 계속 도는 경우가 있었습니다. 진행 표시를 해당 실행에 연결하고, 작업을 보낼 때마다 고유한 표식을 붙였습니다.</p>
+<p>응답의 표식이 일치하고 완료 근거가 있어야 다음 항목으로 넘어갑니다. 권한이나 정보가 부족하다는 응답이 오면 순차 실행을 멈춥니다. 사용자는 제목을 눌러 에이전트가 남긴 확인 결과를 읽을 수 있습니다.</p>
+<h3>4. 대화에서 사용자가 확인할 결과만 추출</h3>
+<p>“미커밋 다 커밋하고 데브 ㄱㄱ”라는 요청에 “개발자에게 요청하기”가 등록된 적이 있었습니다. 이 대화에서 ‘데브’는 개발 환경에 배포하라는 의미였습니다. “릴레이태스크명 수정해”라는 요청 자체가 새 할 일이 되기도 했습니다.</p>
+<p>AI 자동 생성은 스티커별로 켤 수 있게 하고, 대화에서 합의한 미완료 결과를 기준으로 삼았습니다. 답변 형식과 목록 관리 지시는 제외하고, 분명하지 않으면 등록을 보류합니다. 이미 만들어진 목록은 원래 세션에 재확인을 요청할 수 있습니다.</p>
+<h3>5. 창이 멈췄을 때 작업을 이어갈 수 있도록 개선</h3>
+<p>초기 배포 후 창 위에서 무지개 커서가 계속 돈다는 제보를 받았습니다. 당시 멈춘 지점은 특정하지 못했습니다. 이후 첫 화면 로딩에 실패하면 한 번 더 시도하고, 응답이 없는 창만 다시 열 수 있게 했습니다. 복구 과정에서 저장된 할 일과 대기열이 그대로 남는지도 테스트했습니다.</p>
+</div></details>
+<details id="part-4"><summary>기술적 의사결정 과정</summary><div><h3>왜 Markdown으로 저장했을까?</h3>
 <p>스티커를 닫아도 터미널의 에이전트가 같은 할 일을 읽을 수 있어야 했습니다. 사용자는 일반 편집기로 파일을 열 수 있고 에이전트는 자기 세션의 목록만 조회합니다. 앱과 CLI가 동시에 수정할 때는 저장 직전에 잠금을 잡고 원본이 달라졌는지 확인합니다.</p>
 <h3>새로 발견한 할 일은 언제 실행해야 할까?</h3>
-<p>실행 중에 사용자가 직접 추가한 항목은 Enter로 맨 뒤에, ⌘ Enter로 현재 작업 바로 다음에 넣습니다. 대화에서 AI가 찾아낸 항목은 목록에만 추가합니다. 실행을 시작할 때 사용자가 정한 범위를 지키기 위해서입니다.</p>
+<p>실행 중에 사용자가 직접 추가한 항목은 <strong>Enter</strong>로 맨 뒤에, <strong>⌘ Enter</strong>로 현재 작업 바로 다음에 넣습니다. 대화에서 AI가 찾아낸 항목은 목록에만 추가합니다. 실행을 시작할 때 사용자가 정한 범위를 지키기 위해서입니다.</p>
 <h3>대기열과 현재 작업 조정을 왜 나눴을까?</h3>
 <p>같은 “이것도 해줘”라도 다음에 할 일과 지금 작업에 필요한 수정은 다릅니다. 기본값은 대기열이고 설정에서 현재 작업 조정으로 바꿀 수 있습니다. 실제 실행 중인 세션에 바로 전달할 수 있는지도 확인합니다.</p>
-<h2 id="part-5">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+</div></details>
+<details id="part-5"><summary>프로젝트 성과 및 회고</summary><div><h3>기술적 성과</h3>
 <ul>
-<li>배포　GitHub에 소스와 Apple Silicon용 앱을 공개하고, 이전 공개 버전에서 v0.4.14 업데이트를 감지하는 것까지 확인했습니다.</li>
-<li>검증　v0.4.14에서 자동 테스트 291개를 통과했습니다. Electron 화면 테스트로 스티커 분리와 복귀, 순차 실행, 보관과 복원, 창 복구를 확인했습니다.</li>
-<li>완료 표시　스티커 색상 7종을 라이트·다크 모드로 확인하고, 한 줄과 두 줄 제목 모두 글자색은 유지한 채 취소선에만 불투명도 70%를 적용했습니다.</li>
+<li><strong>배포</strong>　GitHub에 소스와 Apple Silicon용 앱을 공개하고, 이전 공개 버전에서 v0.4.14 업데이트를 감지하는 것까지 확인했습니다.</li>
+<li><strong>검증</strong>　v0.4.14에서 자동 테스트 291개를 통과했습니다. Electron 화면 테스트로 스티커 분리와 복귀, 순차 실행, 보관과 복원, 창 복구를 확인했습니다.</li>
+<li><strong>완료 표시</strong>　스티커 색상 7종을 라이트·다크 모드로 확인하고, 한 줄과 두 줄 제목 모두 글자색은 유지한 채 취소선에만 불투명도 70%를 적용했습니다.</li>
 </ul>
 <h3>개인적 성장</h3>
 <p>처음에는 한 화면에 에이전트를 몇 개까지 보여줄 수 있을지 고민했습니다. 직접 써보니 더 중요한 질문은 “잠깐 다른 일을 하고 돌아왔을 때, 이 한 줄만 보고 이어서 일할 수 있을까?”였습니다. 제목에는 어떤 화면에서 무엇이 달라지는지 적고, 그 제목을 눌러 완료 근거까지 읽을 수 있게 했습니다.</p>
-</section>
- <a class="next" href="../supplmarket/">다음 프로젝트　슈플마켓 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+</div></details></section>
+ <a class="next" href="../supplmarket/">다음 프로젝트　슈플마켓 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

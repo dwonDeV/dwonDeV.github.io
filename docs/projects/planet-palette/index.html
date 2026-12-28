@@ -1,30 +1,48 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>플래닛팔레트 · 강두원</title><meta property="og:title" content="플래닛팔레트 · 강두원"><meta property="og:description" content="여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스"><meta name="description" content="여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스"><link rel="stylesheet" href="../../style.css?v=572d8a137a"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>플래닛팔레트 · 강두원</title><link rel="icon" href="../../favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png"><meta property="og:title" content="플래닛팔레트 · 강두원"><meta property="og:description" content="여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스"><meta name="description" content="여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스"><link rel="stylesheet" href="../../style.css?v=ca52e7301e"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 05</div>
- <h1>플래닛팔레트</h1><h2>여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스</h2>
- <div class="facts">개인　·　2026.05 – 현재<br>기획·디자인·개발<br>Next.js · TypeScript · Supabase · Vercel</div>
- <section>
- <h2 class="overview">프로젝트 소개</h2><p>사진 한 장은 행성이 되고, 여러 장은 태양계가 됩니다. 사진 속에서 대표 색을 찾고 그 색이 모여 행성이 되는 과정을 화면에서 볼 수 있습니다. 가입 없이 바로 만들어 보고, 로그인하면 내 태양계를 저장하거나 링크로 공유할 수 있습니다. 움직이는 배경화면으로 간직하고 싶을 때는 영상으로 내보낼 수도 있습니다.</p>
-
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술</a></nav>
- <div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/planet-palette/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/planet-palette/0.webp" alt="플래닛팔레트 대표 이미지"></a><a href="../../media/planet-palette/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/planet-palette/1.webp" alt="플래닛팔레트 프로젝트 화면 1"></a></div>
- <script>
- const gallery=document.querySelector('.gallery')
- const slides=Array.from(gallery.children)
- const browse=document.querySelector('.browse')
- if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
- document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
-   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
-   const step=Number(button.dataset.step)
-   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
-   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
-   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
- })
- </script><p>여행지에서 찍은 사진마다 고유한 색이 있습니다. 그 색을 행성으로 바꾸고, 사진이 쌓이면 하나의 태양계가 되도록 기획했습니다.</p><p>행성과 궤도의 움직임을 디자인하고 브라우저에서 오디오와 영상을 만드는 기능을 구현했습니다. Supabase에서 사용자 인증과 사진 저장을 처리하고 사용자별 데이터 접근 권한을 설정했습니다.</p>
-<a class="out" href="https://planetpalette.vercel.app/">서비스에서 보기 ↗</a>
- <h2 id="part-1">인원 및 역할</h2><p>1인 프로젝트 — 기획·디자인·개발·배포·마케팅 전부 담당</p>
+ <article class="case planet-palette">
+ <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　05 / 18</small></div>
+ <div class="case-top"><div><h1>플래닛팔레트</h1><p>여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스</p></div>
+ </div>
+ <div class="facts"><b>기획·디자인·개발</b><span>개인</span><span>2026.05 – 현재</span><a class="out" href="https://planetpalette.vercel.app/">서비스에서 보기 ↗</a></div>
+ <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<g id="dwn-depot">
+<path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
+<path d="M17 45 100 9l83 36-3 7-80-35-80 35z" fill="var(--paint)"/>
+<path d="M45 105V53h110v52M45 59h110M45 65h110"/>
+<path d="M89 32h22v10H89z" fill="var(--ac)" stroke="none"/>
+<path d="M12 106h176"/>
+</g>
+<g id="dwn-box" stroke="var(--ac)"><rect width="38" height="30" rx="2" fill="var(--paint)"/><path d="M14 0v10h10V0M6 24h9"/></g>
+<g id="dwn-ok"><circle r="15" fill="var(--ok)" stroke="none"/><path d="M-7 0l5 5L7-6" fill="none" stroke="var(--background)" stroke-width="3"/></g>
+<g id="dwn-screen">
+<rect x="20" y="18" width="155" height="88" rx="8" fill="var(--face)"/>
+<rect x="23" y="15" width="155" height="88" rx="8"/>
+<path d="M23 32h155M33 24h1m6 0h1m6 0h1" stroke-width="2"/>
+</g>
+</defs></svg>
+    <ol class="flow" aria-label="서비스 이용 흐름"><li><svg viewBox="0 0 200 126" aria-hidden="true"><g transform="rotate(-7 100 63)"><rect x="36" y="15" width="128" height="96" rx="4"/><rect x="44" y="23" width="112" height="70" fill="var(--paint)"/><circle cx="126" cy="41" r="10" fill="#ffcf44"/><path d="M44 78 79 44l36 39 18-18 23 21v7H44Z" fill="#a6ebda"/></g></svg>
+      <div><strong>여행 사진</strong><p>사진 한 장 선택</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><g transform="rotate(-12 100 63)"><rect x="30" y="32" width="140" height="62" rx="6"/><path fill="#ffcf44" d="M40 42h24v42H40z"/><path fill="#ff946b" d="M72 42h24v42H72z"/><path fill="#a6ebda" d="M104 42h24v42h-24z"/><path fill="#aec5ff" d="M136 42h24v42h-24z"/></g></svg>
+      <div><strong>색 추출</strong><p>사진 속 대표 색 찾기</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><g transform="rotate(-21 100 63)"><circle cx="100" cy="63" r="45" fill="var(--paint)"/><path d="M56 52q45 16 88 0M60 82q42 17 80 0M59 44q50-16 78-6" fill="none"/><path d="M58 53C-60 74 246 94 142 53" fill="none" stroke="var(--ac)" stroke-width="4"/><circle cx="32" cy="43" r="8" fill="#ffcf44"/></g></svg>
+      <div><strong>나만의 태양계</strong><p>사진마다 행성 하나씩 추가</p></div></li></ol>
+<div class="showcase">
+   <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
+   <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0"><figure><a href="../../media/planet-palette/0.webp" target="_blank" rel="noopener" aria-label="사진을 선택하는 첫 화면 원본 보기"><img loading="lazy" src="../../media/planet-palette/0.webp" alt="플래닛팔레트 · 사진을 선택하는 첫 화면"></a><figcaption>사진을 선택하는 첫 화면</figcaption></figure><figure><a href="../../media/planet-palette/1.webp" target="_blank" rel="noopener" aria-label="여행 사진으로 만든 태양계 원본 보기"><img loading="lazy" src="../../media/planet-palette/1.webp" alt="플래닛팔레트 · 여행 사진으로 만든 태양계"></a><figcaption>여행 사진으로 만든 태양계</figcaption></figure></div>
+ </div>
+ <div class="change"><h2>사진과 행성의 관계를 어떻게 보여줄까?</h2>
+ <div class="compare"><div><b>이전</b><p>완성된 행성만 보이면 여행 사진의 어느 부분이 어떤 색으로 이어졌는지 알기 어렵습니다.</p></div><div><b>개선</b><p>사진에서 대표 색에 가까운 지점을 찾아 색이 모이고 행성이 되는 과정을 애니메이션으로 만들었습니다.</p></div></div></div>
+ <div class="results"><h2>주요 성과</h2><dl><div><dt>가입 전 체험</dt><dd>사진을 선택하면 바로 행성을 만들 수 있습니다.</dd></div><div><dt>공유와 저장</dt><dd>완성한 태양계를 링크로 공유하거나 영상으로 내보낼 수 있습니다.</dd></div></dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>Next.js · TypeScript · Supabase · Vercel</p>
+ <details id="part-0"><summary>프로젝트 소개</summary><div><p>여행 사진을 올리면 사진 속 <strong>대표 색과 팔레트를 분석해 하나의 행성</strong>으로 만들고, 여러 장이 모이면 <strong>나만의 태양계</strong>, 태양계가 모이면 나만의 우주(성간 공간)가 되는 서비스입니다. 회원가입 없이 즉시 사용할 수 있고, 로그인하면 내 태양계를 저장·공유할 수 있습니다.</p>
+<p><strong>핵심 특징</strong></p>
+<ul>
+<li>색 추출 → 행성 생성의 <strong>전 과정을 애니메이션으로 시각화</strong></li>
+<li>공전하는 태양계를 이미지·영상(MP4, 사운드 포함)으로 저장</li>
+<li>직접 합성한 <strong>우주 배경음악</strong>, 9개 언어 지원</li>
+</ul>
+</div></details>
+<details id="part-1"><summary>인원 및 역할</summary><div><p><strong>1인 프로젝트 — 기획·디자인·개발·배포·마케팅 전부 담당</strong></p>
 <table>
 <thead>
 <tr>
@@ -34,55 +52,30 @@
 </thead>
 <tbody>
 <tr>
-<td>기획</td>
+<td><strong>기획</strong></td>
 <td>서비스 컨셉·기능 정의, UX 플로우 설계</td>
 </tr>
 <tr>
-<td>디자인</td>
+<td><strong>디자인</strong></td>
 <td>디자인 시스템, 행성/우주 비주얼, Figma</td>
 </tr>
 <tr>
-<td>프론트엔드</td>
+<td><strong>프론트엔드</strong></td>
 <td>Next.js 전체 UI, 궤도 애니메이션, 오디오/영상 생성</td>
 </tr>
 <tr>
-<td>백엔드/인프라</td>
+<td><strong>백엔드/인프라</strong></td>
 <td>Supabase 스키마·RLS, 인증, 스토리지, Vercel 배포</td>
 </tr>
 <tr>
-<td>마케팅</td>
+<td><strong>마케팅</strong></td>
 <td>SNS(쓰레드·인스타) 콘텐츠, 블로그 기술 아티클</td>
 </tr>
 </tbody>
 </table>
-<h2 id="part-2">수행 내용</h2><h3>버전별 히스토리</h3>
-<p>v1 (2026.05) - 출시</p>
-<ul>
-<li>사진 색 분석 → 행성 → 태양계 생성</li>
-<li>이미지 / MP4 배경화면 저장</li>
-</ul>
-<p>v2 (2026.06) - 백엔드 &amp; 확장</p>
-<ul>
-<li>Supabase 백엔드, 구글 로그인, 링크 공유, 내 기록</li>
-<li>3단계 줌(태양계 → 성단 → 성간 공간) 뷰</li>
-</ul>
-<p>v3 (2026.06~) - 몰입 강화</p>
-<ul>
-<li>직접 합성한 우주 배경음악(BGM) + 영상 사운드</li>
-<li>사진→행성 변환 과정 시각화, 동적 OG 이미지</li>
-</ul>
-<h3>1. 페이지를 넘나들어도 끊기지 않는 BGM</h3>
-<p>오디오 파일 없이 Web Audio API로 우주 앰비언트를 합성했는데, 페이지 이동 시 음악이 끊기는 문제가 있었습니다.</p>
-<p>원인: 컴포넌트 안에서 오디오를 시작하면 페이지 이탈 시 <code>AudioContext</code>가 파괴됨. 또 곳곳의 <code>window.location</code> 하드 네비게이션이 문서를 통째로 리로드.</p>
-<p>해결: AudioContext를 루트 레이아웃의 Provider로 올려 유지하고, 모든 내부 이동을 <code>router.push</code>(클라이언트 네비)로 전환.</p>
-<h3>2. &quot;사진이 행성이 되는 과정&quot; 시각화</h3>
-<p>이미지를 40×40으로 샘플링해 각 팔레트 색과 RGB 거리가 최소인 픽셀 위치를 찾고, 그 지점에서 색 광자가 출발해 팔레트를 채운 뒤 행성으로 뭉치는 애니메이션을 Web Animations API로 구현(실제 DOM 좌표 측정 → 반응형·재생 가능).</p>
-<h3>3. 저장 영상에 사운드 입히기</h3>
-<p><code>OfflineAudioContext</code>로 오디오 렌더링 → WebCodecs <code>AudioEncoder</code>(AAC) 인코딩 → <code>mp4-muxer</code>로 영상 트랙과 합쳐 MP4에 배경음악을 담았습니다.</p>
-<h3>4. 렌더러 이원화, 진실의 출처는 하나</h3>
-<p>화면은 SVG, 저장물은 Canvas로 렌더러가 나뉘지만, 링 반지름·색 순서 상수를 <code>planetGenerator</code> 한 곳으로 통합해 화면과 저장 결과가 항상 일치하도록 했습니다.</p>
-<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
-<pre><code>// Frontend
+</div></details>
+<details id="part-2"><summary>사용 기술</summary><div><h3>개발 스택</h3>
+<pre><code class="language-ts">// Frontend
 Next.js 15 (App Router) + React + TypeScript
 Tailwind CSS v4
 
@@ -96,5 +89,33 @@ WebCodecs       // MP4 영상·오디오 인코딩
 Canvas 2D / SVG // 행성 렌더링 (화면·저장 공용)
 color-thief     // median-cut 색 추출
 </code></pre>
-</section>
- <a class="next" href="../coiner/">다음 프로젝트　코이너 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+</div></details>
+<details id="part-3"><summary>수행 내용</summary><div><h3>버전별 히스토리</h3>
+<p><strong>v1 (2026.05)</strong> - 출시</p>
+<ul>
+<li>사진 색 분석 → 행성 → 태양계 생성</li>
+<li>이미지 / MP4 배경화면 저장</li>
+</ul>
+<p><strong>v2 (2026.06)</strong> - 백엔드 &amp; 확장</p>
+<ul>
+<li>Supabase 백엔드, 구글 로그인, 링크 공유, 내 기록</li>
+<li>3단계 줌(태양계 → 성단 → 성간 공간) 뷰</li>
+</ul>
+<p><strong>v3 (2026.06~)</strong> - 몰입 강화</p>
+<ul>
+<li>직접 합성한 우주 배경음악(BGM) + 영상 사운드</li>
+<li>사진→행성 변환 과정 시각화, 동적 OG 이미지</li>
+</ul>
+<h3>1. 페이지를 넘나들어도 끊기지 않는 BGM</h3>
+<p>오디오 파일 없이 Web Audio API로 우주 앰비언트를 합성했는데, 페이지 이동 시 음악이 끊기는 문제가 있었습니다.</p>
+<p><strong>원인:</strong> 컴포넌트 안에서 오디오를 시작하면 페이지 이탈 시 <code>AudioContext</code>가 파괴됨. 또 곳곳의 <code>window.location</code> 하드 네비게이션이 문서를 통째로 리로드.</p>
+<p><strong>해결:</strong> AudioContext를 <strong>루트 레이아웃의 Provider</strong>로 올려 유지하고, 모든 내부 이동을 <code>router.push</code>(클라이언트 네비)로 전환.</p>
+<h3>2. &quot;사진이 행성이 되는 과정&quot; 시각화</h3>
+<p>이미지를 40×40으로 샘플링해 <strong>각 팔레트 색과 RGB 거리가 최소인 픽셀 위치</strong>를 찾고, 그 지점에서 색 광자가 출발해 팔레트를 채운 뒤 행성으로 뭉치는 애니메이션을 <strong>Web Animations API</strong>로 구현(실제 DOM 좌표 측정 → 반응형·재생 가능).</p>
+<h3>3. 저장 영상에 사운드 입히기</h3>
+<p><code>OfflineAudioContext</code>로 오디오 렌더링 → <strong>WebCodecs <code>AudioEncoder</code>(AAC)</strong> 인코딩 → <code>mp4-muxer</code>로 영상 트랙과 합쳐 MP4에 배경음악을 담았습니다.</p>
+<h3>4. 렌더러 이원화, 진실의 출처는 하나</h3>
+<p>화면은 SVG, 저장물은 Canvas로 렌더러가 나뉘지만, 링 반지름·색 순서 상수를 <code>planetGenerator</code> 한 곳으로 통합해 <strong>화면과 저장 결과가 항상 일치</strong>하도록 했습니다.</p>
+</div></details></section>
+ <a class="next" href="../coiner/">다음 프로젝트　코이너 ↗</a></article>
+ <script src="../../project.js" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
