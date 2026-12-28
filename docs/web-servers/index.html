@@ -1,7 +1,7 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기 · Dwon</title><meta name="description" content="프로세스와 스레드, 이벤트 루프로 이해하는 동시 요청 처리"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../code.css">
-<header><a href="../"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기</title><meta property="og:title" content="NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기"><meta property="og:description" content="프로세스와 스레드, 이벤트 루프로 이해하는 동시 요청 처리"><meta name="description" content="프로세스와 스레드, 이벤트 루프로 이해하는 동시 요청 처리"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../code.css">
+<header><a href="../"><span>✳</span> Dwon</a><div class="links"><a href="../#projects">프로젝트</a><a href="../notes/">개발 노트</a><a href="../#contact">연락처</a></div></header>
 <main>
- <article><a href="../">← 전체 글</a><div class="label">Theory / 02</div><h1>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기</h1>
+ <article><a href="../notes/">← 전체 글</a><div class="label">Theory / 02</div><h1>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기</h1>
  <section><p><img src="../diagram.svg" alt="웹 서버 동작 구조"></p>
 <h2>시작하며</h2>
 <p>나는 컴퓨터공학을 전공하지 않았다. 그래서 CS 지식이 부족한 편인데, 이번 기회에 웹 서버 어플리케이션의 작동 방식을 제대로 정리해보기로 했다. 특히 내가 주로 사용하는 NestJS와, 많은 기업에서 사용하는 Spring Boot의 차이를 깊이 이해하고 싶었다.</p>
@@ -462,4 +462,4 @@ I/O 작업만 시작하고 넘김
 <p>특히 &quot;왜 Node.js는 싱글 스레드인데 동시에 여러 요청을 처리할 수 있는가?&quot;라는 의문이 이벤트 루프와 Non-blocking I/O 개념으로 명확하게 해결됐다.</p>
 <p>앞으로 프레임워크를 선택할 때는 단순히 &quot;익숙함&quot;이 아니라, **서비스의 특성(I/O Bound vs CPU Bound)**​을 고려해서 결정해야겠다는 생각이 들었다.</p>
 <p>CS 지식이 부족하다고 생각했는데, 이렇게 하나씩 정리하다 보니 실무 경험과 연결되면서 이해가 훨씬 잘 됐다. 앞으로도 궁금한 개념들을 이렇게 정리해 나가야겠다.</p>
-</section><a class="next" href="../hashmap/">다음 글 ↗　HashMap의 내부 동작 원리와 시간 복잡도</a></article></main><footer><a href="../">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>
+</section><a class="next" href="../hashmap/">다음 글 ↗　HashMap의 내부 동작 원리와 시간 복잡도</a></article></main><footer><a href="../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

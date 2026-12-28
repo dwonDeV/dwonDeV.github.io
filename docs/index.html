@@ -1,16 +1,44 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>개발 노트 · Dwon</title><meta name="description" content="Dwon의 개발 학습 기록"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="code.css">
-<header><a href="./"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>일을 쉽게 만드는 개발자</title><meta property="og:title" content="일을 쉽게 만드는 개발자"><meta property="og:description" content="강두원의 포트폴리오와 개발 노트"><meta name="description" content="강두원의 포트폴리오와 개발 노트"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="code.css">
+<header><a href="./"><span>✳</span> Dwon</a><div class="links"><a href="./#projects">프로젝트</a><a href="notes/">개발 노트</a><a href="./#contact">연락처</a></div></header>
 <main>
-<div class="hero"><div><div class="label">DWON / DEV NOTES</div><h1>개발 노트</h1><p>직접 만들고, 궁금한 원리를 파고든 기록.</p></div><svg viewBox="0 0 300 200" aria-hidden="true"><g transform="rotate(-22 150 100)" fill="none" stroke="#193e36">
-<circle cx="150" cy="100" r="68" fill="#b3ed96"/>
-<ellipse cx="150" cy="100" rx="14" ry="68"/><ellipse cx="150" cy="100" rx="31" ry="68"/><ellipse cx="150" cy="100" rx="50" ry="68"/>
-<path d="M82 100h136M94 62h112M94 138h112"/>
-<ellipse cx="150" cy="100" rx="138" ry="29"/><circle cx="37" cy="117" r="8" fill="#ff8156"/></g><path fill="#183d35" d="M242 12l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z"/></svg></div>
-<nav><button aria-pressed="true" data-kind="">전체 6</button><button aria-pressed="false" data-kind="Theory">이론 3</button><button aria-pressed="false" data-kind="Technique">기술 3</button></nav>
-<a class="row" href="bst/" data-kind="Theory"><small>01</small><div><strong>이진 탐색 트리(BST)와 균형 이진 탐색 트리</strong><p>트리의 기본 구조부터 AVL 트리의 회전과 균형 유지까지</p></div><em>Theory</em><b>↗</b></a><a class="row" href="web-servers/" data-kind="Theory"><small>02</small><div><strong>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기</strong><p>프로세스와 스레드, 이벤트 루프로 이해하는 동시 요청 처리</p></div><em>Theory</em><b>↗</b></a><a class="row" href="hashmap/" data-kind="Theory"><small>03</small><div><strong>HashMap의 내부 동작 원리와 시간 복잡도</strong><p>전화번호부 예제로 살펴본 해시 충돌과 검색 비용</p></div><em>Theory</em><b>↗</b></a><a class="row" href="gradle/" data-kind="Technique"><small>04</small><div><strong>Gradle</strong><p>Spring Boot 프로젝트의 빌드와 의존성 관리</p></div><em>Technique</em><b>↗</b></a><a class="row" href="nest-typeorm/" data-kind="Technique"><small>05</small><div><strong>NestJS와 TypeORM 연결</strong><p>환경 변수 설정부터 엔티티 정의와 테스트까지</p></div><em>Technique</em><b>↗</b></a><a class="row" href="kotlin/" data-kind="Technique"><small>06</small><div><strong>Kotlin</strong><p>Spring Boot로 게시판을 만들며 배운 코틀린 문법과 CRUD</p></div><em>Technique</em><b>↗</b></a>
-<script>
-document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
- document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
- document.querySelectorAll('.row').forEach(a=>a.hidden=!!btn.dataset.kind&&a.dataset.kind!==btn.dataset.kind)
-})
-</script></main><footer><a href="./">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>
+<div class="intro"><div><div class="label">DWON / BACKEND DEVELOPER</div>
+<h1>일을 쉽게 만드는 개발자</h1>
+<h2>강두원</h2>
+<p>예약 전화 내용을 자동으로 정리하고, 주유 기록에 필요한 입력을 세 개에서 두 개로 줄였습니다. 사람들이 매일 반복하는 일을 더 간단하게 만듭니다.</p>
+<div class="links actions"><a href="#projects">프로젝트 보기 ↓</a><a href="notes/">개발 노트 ↗</a></div></div>
+<div class="portrait"><img src="profile.jpg" alt="강두원" width="596" height="840"><span aria-hidden="true">✳</span></div></div>
+<div class="block" id="projects"><div class="label">SELECTED WORK</div><h2>대표 프로젝트</h2>
+<div class="featured"><a class="work" href="projects/pawpawnut-biz/"><small>2025.02 – 2025.11</small><strong>포포넛 비즈니스</strong>
+ <p>통화로 받은 예약을 자동으로 등록하는 반려동물 매장용 서비스</p><div>개발 팀장　↗</div></a><a class="work" href="projects/supplmarket/"><small>2024.03 – 2025.11</small><strong>슈플마켓</strong>
+ <p>공동구매 판매 통계의 로딩 시간을 5초에서 1초로 단축</p><div>개발 팀장　↗</div></a><a class="work" href="projects/fuel-log/"><small>2024.03 – 현재</small><strong>주유기록</strong>
+ <p>주유 한 번을 기록하는 시간을 30초에서 10초로 단축</p><div>앱·백엔드 개발　↗</div></a></div>
+<h2>다른 프로젝트 <small>14</small></h2>
+<div class="archive"><a class="work" href="projects/relay/"><small>2026.12 – 현재</small><strong>Relay</strong>
+ <p>Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱</p><div>기획·디자인·개발　↗</div></a><a class="work" href="projects/planet-palette/"><small>2026.05 – 현재</small><strong>플래닛팔레트</strong>
+ <p>여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스</p><div>기획·디자인·개발　↗</div></a><a class="work" href="projects/coiner/"><small>2026.02 – 현재</small><strong>코이너</strong>
+ <p>로컬 언어 모델과 실시간 시세를 연결한 자동매매 실험</p><div>백엔드·인프라　↗</div></a><a class="work" href="projects/pawpawnut/"><small>2025.08 – 2025.11</small><strong>포포넛</strong>
+ <p>매장 예약 시스템과 연결되는 반려동물 보호자용 앱</p><div>모바일 개발 팀장　↗</div></a><a class="work" href="projects/insurance/"><small>2024.08 – 2025.01</small><strong>보험설계사 플랫폼</strong>
+ <p>보험설계사 지원부터 교육과 조직 관리까지 연결하는 업무 시스템</p><div>백엔드 개발　↗</div></a><a class="work" href="projects/wellnew/"><small>2024.05 – 2024.12</small><strong>웰뉴</strong>
+ <p>가구 브랜드를 소개하는 반응형 웹사이트</p><div>프론트엔드 개발　↗</div></a><a class="work" href="projects/ddib/"><small>2024.04 – 2024.05</small><strong>띱</strong>
+ <p>가까운 이웃을 지도에서 만나는 무료 나눔 앱</p><div>개발 총괄　↗</div></a><a class="work" href="projects/atflee/"><small>2024.03 – 2024.12</small><strong>앳플리 에어스트링</strong>
+ <p>스마트 침대를 제어하고 수면 분석을 확인하는 앱</p><div>앱 프론트엔드 개발　↗</div></a><a class="work" href="projects/pokke/"><small>2023.12 – 2024.03</small><strong>포크</strong>
+ <p>짧은 광고 영상을 시청하고 보상을 받는 모바일 앱</p><div>앱 프론트엔드 개발　↗</div></a><a class="work" href="projects/cabinet/"><small>2023.05 – 2023.07</small><strong>캐비넷</strong>
+ <p>헬스장 회원과 수업 예약을 관리하는 앱</p><div>모바일 앱 개발　↗</div></a><a class="work" href="projects/vision/"><small>2022.03 – 2023.02</small><strong>스마트 HACCP 비전 센서</strong>
+ <p>제한된 하드웨어에서 물체와 문자를 읽는 IoT 센서</p><div>비전 알고리즘 개발　↗</div></a><a class="work" href="projects/public-systems/"><small>2022년 착수</small><strong>공공기관 통합 정보 시스템</strong>
+ <p>여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템</p><div>백엔드 개발　↗</div></a><a class="work" href="projects/xportal/"><small>2021.04 – 2022.06</small><strong>엑스포탈</strong>
+ <p>흩어진 사내 일정과 전자결재를 통합한 업무 시스템</p><div>백엔드·인프라　↗</div></a><a class="work" href="projects/ymath/"><small>2021.02 – 2021.03</small><strong>양샘수학</strong>
+ <p>강사로 일하며 직접 만든 학원 운영 플랫폼</p><div>기획·디자인·개발　↗</div></a></div></div>
+<div class="block bio"><div><h2>경력</h2>
+<h3>IBRDOS · 개발 팀장</h3><small>2023.05 – 2025.11</small>
+<p>공동구매 쇼핑몰과 반려동물 예약 서비스를 기획하고 개발팀을 이끌었습니다. 웹과 앱 개발부터 배포 자동화까지 맡았습니다.</p>
+<h3>엑스코어시스템 · 책임 개발자</h3><small>2021.04 – 2023.02</small>
+<p>사내 업무 시스템과 공공기관 서비스를 개발하고, 현장 장비에 들어가는 비전 센서 두 종류를 만들었습니다.</p></div>
+<div><h2>사용해 본 기술</h2>
+<h3>언어와 프레임워크</h3><p>Java, JavaScript, TypeScript, Python, Spring, Node.js, NestJS, React, React Native, Next.js, Expo</p>
+<h3>데이터베이스</h3><p>MySQL, MariaDB, Oracle, MongoDB, Redis, SQLite</p>
+<h3>인프라와 도구</h3><p>AWS, GCP, Jenkins, Docker, Vercel, Cloudflare, OpenCV</p></div></div>
+<div class="block" id="contact"><h2>연락처와 채널</h2><div class="links socials">
+<a href="mailto:dowon.kang95@gmail.com">dowon.kang95@gmail.com ↗</a>
+<a href="https://github.com/dwonDeV">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
+<a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div></div></main><footer><a href="./">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

@@ -1,3 +1,4 @@
+import { projects } from './projects.mjs'
 import fs from 'node:fs'
 import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js'
@@ -45,30 +46,30 @@ const md=new MarkdownIt({highlight(code,lang){
  return ''
 }})
 const dir='docs/'
-fs.mkdirSync(dir,{recursive:true})
+fs.mkdirSync(dir+'notes',{recursive:true})
 fs.writeFileSync(dir+'.nojekyll','')
-for(const f of ['diagram.svg','style.css'])fs.copyFileSync(f,dir+f)
+for(const f of ['diagram.svg','style.css','profile.jpg'])fs.copyFileSync(f,dir+f)
 fs.copyFileSync('node_modules/highlight.js/styles/github-dark.min.css',dir+'code.css')
 function page(title,desc,html,prefix=''){
-return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} · Dwon</title><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}code.css">
-<header><a href="${prefix||'./'}"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
-<main>${html}</main><footer><a href="${prefix||'./'}">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>`
+return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}code.css">
+<header><a href="${prefix||'./'}"><span>✳</span> Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix}notes/">개발 노트</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
+<main>${html}</main><footer><a href="${prefix||'./'}">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>`
 }
 const rows=posts.map(([slug,title,cat],i)=>{
  const body=md.render(fs.readFileSync('posts/'+slug+'.md','utf8'))
  const next=posts[(i+1)%posts.length]
  fs.mkdirSync(dir+slug,{recursive:true})
  fs.writeFileSync(dir+slug+'/index.html',page(title,descriptions[i],`
- <article><a href="../">← 전체 글</a><div class="label">${cat} / 0${i+1}</div><h1>${title}</h1>
+ <article><a href="../notes/">← 전체 글</a><div class="label">${cat} / 0${i+1}</div><h1>${title}</h1>
  <section>${body}</section><a class="next" href="../${next[0]}/">다음 글 ↗　${next[1]}</a></article>`,'../'))
- return `<a class="row" href="${slug}/" data-kind="${cat}"><small>0${i+1}</small><div><strong>${title}</strong><p>${descriptions[i]}</p></div><em>${cat}</em><b>↗</b></a>`
+ return `<a class="row" href="../${slug}/" data-kind="${cat}"><small>0${i+1}</small><div><strong>${title}</strong><p>${descriptions[i]}</p></div><em>${cat}</em><b>↗</b></a>`
 })
 const orbit=`<svg viewBox="0 0 300 200" aria-hidden="true"><g transform="rotate(-22 150 100)" fill="none" stroke="#193e36">
 <circle cx="150" cy="100" r="68" fill="#b3ed96"/>
 ${[14,31,50].map(r=>`<ellipse cx="150" cy="100" rx="${r}" ry="68"/>`).join('')}
 <path d="M82 100h136M94 62h112M94 138h112"/>
 <ellipse cx="150" cy="100" rx="138" ry="29"/><circle cx="37" cy="117" r="8" fill="#ff8156"/></g><path fill="#183d35" d="M242 12l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z"/></svg>`
-fs.writeFileSync(dir+'index.html',page('개발 노트','Dwon의 개발 학습 기록',`
+fs.writeFileSync(dir+'notes/index.html',page('개발 노트 · 강두원','Dwon의 개발 학습 기록',`
 <div class="hero"><div><div class="label">DWON / DEV NOTES</div><h1>개발 노트</h1><p>직접 만들고, 궁금한 원리를 파고든 기록.</p></div>${orbit}</div>
 <nav>${['전체','Theory','Technique'].map((c,i)=>`<button aria-pressed="${!i}" data-kind="${i?c:''}">${['전체','이론','기술'][i]} ${i?posts.filter(p=>p[2]===c).length:posts.length}</button>`).join('')}</nav>
 ${rows.join('')}
@@ -77,4 +78,47 @@ document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
  document.querySelectorAll('.row').forEach(a=>a.hidden=!!btn.dataset.kind&&a.dataset.kind!==btn.dataset.kind)
 })
-</script>`))
+</script>`,'../'))
+
+const title='일을 쉽게 만드는 개발자'
+const contacts=`<div class="links socials">
+<a href="mailto:dowon.kang95@gmail.com">dowon.kang95@gmail.com ↗</a>
+<a href="https://github.com/dwonDeV">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
+<a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
+const work=projects.map(([slug,name,date,org,role,stack,summary,problem,solution,url],i)=>{
+ const next=projects[(i+1)%projects.length]
+ const path='projects/'+slug+'/'
+ fs.mkdirSync(dir+path,{recursive:true})
+ fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',summary,`
+ <article><a href="../../#projects">← 프로젝트 목록</a>
+ <div class="label">PROJECT / ${String(i+1).padStart(2,'0')}</div>
+ <h1>${name}</h1><h2>${summary}</h2>
+ <div class="facts">${org}　·　${date}<br>${role}<br>${stack}</div>
+ <section><p>${problem}</p><p>${solution}</p>
+ ${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':slug==='fuel-log'?'App Store':'서비스'}에서 보기 ↗</a>`:''}</section>
+ <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>`,'../../'))
+ return `<a class="work" href="${path}"><small>${date}</small><strong>${name}</strong>
+ <p>${summary}</p><div>${role}　↗</div></a>`
+})
+fs.writeFileSync(dir+'index.html',page(title,'강두원의 포트폴리오와 개발 노트',`
+<div class="intro"><div><div class="label">DWON / BACKEND DEVELOPER</div>
+<h1>일을 쉽게 만드는 개발자</h1>
+<h2>강두원</h2>
+<p>예약 전화 내용을 자동으로 정리하고, 주유 기록에 필요한 입력을 세 개에서 두 개로 줄였습니다. 사람들이 매일 반복하는 일을 더 간단하게 만듭니다.</p>
+<div class="links actions"><a href="#projects">프로젝트 보기 ↓</a><a href="notes/">개발 노트 ↗</a></div></div>
+<div class="portrait"><img src="profile.jpg" alt="강두원" width="596" height="840"><span aria-hidden="true">✳</span></div></div>
+<div class="block" id="projects"><div class="label">SELECTED WORK</div><h2>대표 프로젝트</h2>
+<div class="featured">${work.slice(0,3).join('')}</div>
+<h2>다른 프로젝트 <small>${work.length-3}</small></h2>
+<div class="archive">${work.slice(3).join('')}</div></div>
+<div class="block bio"><div><h2>경력</h2>
+<h3>IBRDOS · 개발 팀장</h3><small>2023.05 – 2025.11</small>
+<p>공동구매 쇼핑몰과 반려동물 예약 서비스를 기획하고 개발팀을 이끌었습니다. 웹과 앱 개발부터 배포 자동화까지 맡았습니다.</p>
+<h3>엑스코어시스템 · 책임 개발자</h3><small>2021.04 – 2023.02</small>
+<p>사내 업무 시스템과 공공기관 서비스를 개발하고, 현장 장비에 들어가는 비전 센서 두 종류를 만들었습니다.</p></div>
+<div><h2>사용해 본 기술</h2>
+<h3>언어와 프레임워크</h3><p>Java, JavaScript, TypeScript, Python, Spring, Node.js, NestJS, React, React Native, Next.js, Expo</p>
+<h3>데이터베이스</h3><p>MySQL, MariaDB, Oracle, MongoDB, Redis, SQLite</p>
+<h3>인프라와 도구</h3><p>AWS, GCP, Jenkins, Docker, Vercel, Cloudflare, OpenCV</p></div></div>
+<div class="block" id="contact"><h2>연락처와 채널</h2>${contacts}</div>`))
