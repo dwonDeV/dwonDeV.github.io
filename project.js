@@ -43,16 +43,24 @@ reflectState()
 
 const demo = document.querySelector('.demo')
 if (demo) {
+  const steps = [
+    ['바이어가 상품 10개를 발주했습니다. 아직 판매할 수 있는 재고는 없습니다.', [10,0,0,0], '운송 시작 →'],
+    ['SCM이 출고를 기록했습니다. 상품 10개가 창고로 이동 중입니다.', [0,10,0,0], '입고 확인 →'],
+    ['SCM이 입고를 확인했습니다. 창고에 10개가 있어 판매할 수 있습니다.', [0,0,10,0], '3개 판매 →'],
+    ['세일즈가 고객에게 3개를 판매했습니다. 창고에는 7개가 남았습니다.', [0,0,7,3], '판매 반영 완료 ✓']
+  ]
   let stage = 0
   const [reset, advance] = demo.querySelectorAll('button')
   const render = () => {
+    const [message,counts,action] = steps[stage]
+    demo.querySelector('.stage').textContent = message
     demo.querySelectorAll('.stock div').forEach((node,i)=>{
-      node.classList.toggle('active', stage === i)
-      node.querySelector('b').textContent = (stage === i ? 10 : 0) + '개'
+      node.classList.toggle('active', counts[i] > 0)
+      node.querySelector('b').textContent = counts[i] + '개'
     })
     reset.disabled = stage === 0
-    advance.disabled = stage === 2
-    advance.textContent = ['출고 처리 →','입고 확인 →','입고 완료 ✓'][stage]
+    advance.disabled = stage === steps.length - 1
+    advance.textContent = action
   }
   advance.onclick = () => {stage++; render()}
   reset.onclick = () => {stage=0; render()}

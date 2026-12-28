@@ -54,7 +54,9 @@ fs.mkdirSync(dir+'notes',{recursive:true})
 fs.writeFileSync(dir+'.nojekyll','')
 for(const f of ['favicon.svg','favicon.ico','apple-touch-icon.png','diagram.svg','style.css','profile.jpg','project.js'])fs.copyFileSync(f,dir+f)
 fs.copyFileSync('node_modules/highlight.js/styles/github-dark.min.css',dir+'code.css')
-const styleVersion=createHash('sha256').update(fs.readFileSync('style.css')).digest('hex').slice(0,10)
+const assetVersion=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,10)
+const styleVersion=assetVersion('style.css')
+const scriptVersion=assetVersion('project.js')
 function page(title,desc,html,prefix=''){
 return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css?v=${styleVersion}"><link rel="stylesheet" href="${prefix}code.css">
 <header><a href="${prefix||'./'}">${mark}Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix||'./'}#how-i-work" lang="en">How I Work</a><a href="${prefix||'./'}#career">경력</a><a href="${prefix}notes/">Dwon’s Log</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
@@ -87,7 +89,7 @@ document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
 
 const title='일을 쉽게 만드는 체계화 전문가'
 const highlights={
- eppo:{result:'입출고 내역으로 재고를 갱신하고, 엑셀과 PDF에서 유통기한을 자동으로 읽어 오도록 했습니다.'},
+ eppo:{result:'바이어의 발주부터 SCM의 운송, 세일즈의 판매까지 이어지는 업무를 재고와 연결합니다.'},
  'pawpawnut-biz':{role:'개발 팀장 · 개발자 4명',result:'AI가 통화 내용을 예약 초안으로 정리하고 업주가 확인해 확정하는 기능을 출시했습니다.'},
  relay:{role:'1인 기획·디자인·개발',result:'스티커에서 할 일을 누르면 원래 대화로 작업이 전달되도록 구현하고 공개 베타를 배포했습니다.'}
 }
@@ -97,11 +99,12 @@ const contacts=`<div class="links socials">
 <a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
 <a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
 const inventoryExample=`<div class="demo" hidden>
- <div class="demo-top"><h2>창고 간 이동 예시</h2><small>상품 10개 기준</small></div>
+ <div class="demo-top"><h2>발주부터 판매까지</h2><small>예시 · 상품 10개</small></div>
  <div class="stock" aria-live="polite">
- ${['출발 창고','이동 중','도착 창고'].map(label=>`<div><span>${label}</span><b></b></div>`).join('')}
+ <p class="stage"></p>
+ ${['출고 전','운송 중','창고 재고','판매 완료'].map(label=>`<div><span>${label}</span><b></b></div>`).join('')}
  </div>
- <div class="demo-controls"><button>처음부터</button><button>출고 처리 →</button></div>
+ <div class="demo-controls"><button>처음부터</button><button>운송 시작 →</button></div>
 </div>`
 function media(slug,name,files,images){
  if(files.length!==images.length)throw Error('Review new images for '+slug)
@@ -146,7 +149,7 @@ ${media(slug,name,files,images)}
  <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>${stack}</p>
  ${chapters.join('\n')}</section>
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>
- <script src="../../project.js" defer></script>`,'../../'))
+ <script src="../../project.js?v=${scriptVersion}" defer></script>`,'../../'))
  if(highlights[slug]){
   const {role:position=role,result}=highlights[slug]
   return `<a class="work ${slug}" href="${path}">
@@ -161,11 +164,11 @@ ${media(slug,name,files,images)}
 const featuredCount=Object.keys(highlights).length
 const archive=work.slice(featuredCount)
 const previewCount=5
-fs.writeFileSync(dir+'index.html',page(title,'소프트웨어 엔지니어 강두원의 포트폴리오. 재고 관리 시스템 EPPO, AI 예약 서비스 포포넛 비즈니스, Mac 앱 Relay를 소개합니다.',`
+fs.writeFileSync(dir+'index.html',page(title,'소프트웨어 엔지니어 강두원의 포트폴리오. 발주부터 판매까지 연결하는 EPPO, AI 예약 서비스 포포넛 비즈니스, Mac 앱 Relay를 소개합니다.',`
 <div class="intro"><div class="lead"><div class="label">강두원　/　SOFTWARE ENGINEER</div>
 <h1>일을 <span>쉽게</span> 만드는 <b>체계화 전문가</b></h1>
 <div class="about"><p>복잡한 문제를 구조화하고, 누구나 쉽게 쓸 수 있는 제품을 만듭니다.</p>
-<p>모바일 앱을 기획하고 이커머스 개발팀을 이끌었습니다. 지금은 이공이공에서 재고 관리 시스템 EPPO를 개발하고 사내 AI 교육을 주도합니다.</p></div>
+<p>모바일 앱을 기획하고 이커머스 개발팀을 이끌었습니다. 지금은 이공이공에서 발주부터 운송, 판매까지 연결하는 EPPO를 개발하고 사내 AI 교육을 주도합니다.</p></div>
 <div class="links actions"><a href="#projects">대표 프로젝트 <b>↓</b></a><a href="#how-i-work">How I Work ↓</a></div></div>
 ${portrait}</div>
 <div class="block" id="projects"><div class="heading"><h2>Dwon’s Projects</h2><a href="#archive">다른 프로젝트 ${archive.length}개 ↓</a></div>
@@ -177,7 +180,7 @@ ${portrait}</div>
 <p>운전자들이 주행거리 칸을 자주 비워 두는 걸 보고, 이전 기록으로 계산한 예상값을 먼저 보여줬습니다. 업데이트 전후 각 20일 동안 누락 건수는 157건에서 105건으로 줄었습니다.</p>
 <a href="projects/fuel-log/">주유기록 ↗</a></li>
 <li><h3>반복을 줄입니다.</h3>
-<p>물류 담당자가 입고 때마다 문서에서 유통기한을 찾아 옮겨 적고 있었습니다. 이제 엑셀이나 PDF를 올리면 EPPO가 날짜를 채우고, 담당자는 원본과 대조해 확인합니다.</p>
+<p>SCM 담당자가 입고 때마다 문서에서 유통기한을 찾아 옮겨 적고 있었습니다. 이제 엑셀이나 PDF를 올리면 EPPO가 날짜를 채우고, 담당자는 원본과 대조해 확인합니다.</p>
 <a href="projects/eppo/">EPPO ↗</a></li>
 <li><h3>단순하게 만듭니다.</h3>
 <p>여행 사진으로 나만의 행성을 만들 때 사용자가 할 일은 사진 한 장을 고르는 것뿐입니다. 사진 속 색이 모여 행성이 되는 과정까지 화면에서 볼 수 있습니다.</p>
@@ -192,7 +195,7 @@ ${portrait}</div>
 
 <div class="block" id="career"><div class="heading"><h2>경력</h2></div>
 <div class="position"><div><h3>이공이공 · Software Engineer</h3><small>2026.07 - 현재</small></div>
-<div><p><a class="out" href="projects/eppo/">EPPO</a>는 ‘업무만 하면 재고가 알아서 관리되는 시스템’입니다. 물류 담당자와 함께 입출고 절차를 살피고, 상품별 이동 이력과 유통기한별 출고 가능 수량을 확인하는 기능을 개발합니다.</p>
+<div><p><a class="out" href="projects/eppo/">EPPO</a>는 ‘업무만 하면 재고가 알아서 관리되는 시스템’입니다. 바이어, SCM, 세일즈가 발주부터 판매까지 전 과정을 EPPO에서 처리합니다. 저는 발주·출고·운송 화면과 상품의 이동 이력, 재고 수량을 관리하는 기능을 개발합니다.</p>
 <p><strong>사내 AI 전환(AX)</strong>을 주도합니다. 비개발자가 조사·기획·검토 과정에서 AI에 맡길 일과 직접 판단할 일을 구분하고, 반복 업무의 절차와 예외를 팀에 남길 수 있도록 교육을 설계합니다.</p></div></div>
 <div class="position"><div><h3>IBRDOS · 개발 팀장</h3><small>2023.05 – 2025.11</small></div>
 <p>공동구매 쇼핑몰 <a class="out" href="projects/supplmarket/">슈플마켓</a>과 반려동물 매장용 <a class="out" href="projects/pawpawnut-biz/">포포넛 비즈니스</a>의 개발팀을 이끌었습니다. 제품 기획, 웹과 앱 개발, 인프라 구축과 배포 자동화를 맡았습니다.</p></div>

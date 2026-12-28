@@ -224,7 +224,8 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
 .deep-head button,.demo-controls button{flex:none;font-size:14px;padding:9px 14px}
 .deep-head button:hover,.demo-controls button:enabled:hover{color:var(--blue)}
 .demo{margin-top:46px}
-.stock{display:grid;grid-template-columns:repeat(3,1fr);margin:19px 0 13px;gap:12px}
+.stock{display:grid;grid-template-columns:repeat(4,1fr);margin:19px 0 13px;gap:12px}
+.stock .stage{grid-column:1/-1;text-wrap:pretty;color:var(--ink)}
 .stock div{background:#f1f2f3;border-radius:12px;padding:17px;text-align:center;color:var(--muted)}
 .stock .active{background:var(--paint);color:var(--ink)}
 .stock b{display:block;font-size:26px}
@@ -233,6 +234,6 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
 @media(max-width:560px){
  .deep-head button{font-size:13px;padding:8px 10px}
  .deep-head h2{font-size:20px}
- .stock{gap:6px}.stock div{font-size:14px;padding:11px 2px}
+ .stock{gap:6px}.stock div{font-size:13px;padding:11px 2px}.stock .stage{min-height:4.95em}
  .demo{margin-top:34px}
 }
