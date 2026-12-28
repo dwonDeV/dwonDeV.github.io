@@ -76,7 +76,7 @@ function publish(slug, source) {
     return part.replace(/ \{color="[^"]+"\}/g,'')
   }).join('').trim()
   // EPPO's private notes stay in Notion. Only reviewed public sections are exported.
-  const eppoSections = ['프로젝트 소개','인원 및 역할','용어사전과 AI 에이전트 비프리','사용 기술']
+  const eppoSections = ['프로젝트 소개','인원 및 역할','용어사전과 AI 에이전트 비프리','사용 기술','기술적 의사결정 과정']
   const chapters=md.split(/^## /m).slice(1).filter(s=>!s.startsWith('서비스 화면')).map(s=>s.trim())
     .filter(s=>slug!=='eppo'||eppoSections.includes(s.split('\n')[0]))
   if(chapters.length<4||!chapters[0].startsWith('프로젝트 소개'))throw Error(slug+' missing sections')

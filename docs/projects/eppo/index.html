@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPPO · 강두원</title><link rel="icon" href="../../favicon.ico?v=f656267aa7" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg?v=f656267aa7" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=f656267aa7"><meta property="og:title" content="EPPO · 강두원"><meta property="og:description" content="업무만 하면 재고가 알아서 관리되는 시스템. 발주부터 판매까지 업무와 재고를 연결하는 EPPO. 팀마다 다르게 부르는 개념을 용어사전에 정리하고, AI 에이전트 비프리가 답변의 근거를 찾는 과정을 소개합니다."><meta name="description" content="업무만 하면 재고가 알아서 관리되는 시스템. 발주부터 판매까지 업무와 재고를 연결하는 EPPO. 팀마다 다르게 부르는 개념을 용어사전에 정리하고, AI 에이전트 비프리가 답변의 근거를 찾는 과정을 소개합니다."><link rel="stylesheet" href="../../style.css?v=c6551f355c"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPPO · 강두원</title><link rel="icon" href="../../favicon.ico?v=f656267aa7" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg?v=f656267aa7" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=f656267aa7"><meta property="og:title" content="EPPO · 강두원"><meta property="og:description" content="업무만 하면 재고가 알아서 관리되는 시스템. 같은 상품을 두 대의 차에 나눠 실으면 재고도 나눠야 할까요? 재고와 업무를 나누는 기준을 정하고, 동료와 AI 에이전트 비프리가 함께 쓰는 용어사전을 만들었습니다."><meta name="description" content="업무만 하면 재고가 알아서 관리되는 시스템. 같은 상품을 두 대의 차에 나눠 실으면 재고도 나눠야 할까요? 재고와 업무를 나누는 기준을 정하고, 동료와 AI 에이전트 비프리가 함께 쓰는 용어사전을 만들었습니다."><link rel="stylesheet" href="../../style.css?v=0159309211"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
  <article class="case eppo">
@@ -6,7 +6,11 @@
  <div class="case-top"><div><h1>EPPO</h1><p>업무만 하면 재고가 알아서 관리되는 시스템</p></div>
  <a class="identity" target="_blank" rel="noopener" href="../../media/eppo/0.png"><img src="../../media/eppo/0.png" alt="EPPO 로고"></a></div>
  <div class="facts"><b>Software Engineer · 3인 팀</b><span>이공이공</span><span>2026.07 - 현재</span></div>
-<p class="eppo-intro">발주부터 판매까지 한곳에서 처리합니다. 회사의 사업 개념과 업무 지식은 용어사전에 정리해 구성원과 AI 에이전트 비프리가 함께 활용합니다.</p>
+ <div class="story">
+  <h2>같은 상품인데 왜 재고를 둘로 나눴을까?</h2>
+  <div><p>상품 10개를 두 대의 차에 나눠 실었습니다. 화면에는 ‘운송 중 10개’라고만 적혀 있습니다. 한 대가 먼저 도착했을 때, 이 기록만 보고 몇 개가 들어왔는지 알 수 있을까요?</p><p>따로 도착할 수 있는 물량은 출발할 때부터 별개의 ‘로트’로 관리하도록 설계했습니다. 먼저 도착한 4개를 입고하면 EPPO가 그만큼만 재고에 반영합니다. 나머지 6개는 여전히 운송 중입니다.</p>
+  <a class="out" href="#design">로트와 워크벤치 설계 과정 읽기 ↓</a></div>
+ </div>
  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <g id="dwn-depot">
 <path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
@@ -28,7 +32,7 @@
       <div><strong>SCM · 운송</strong><p>상품의 이동을 관리합니다</p></div></li><li><svg viewBox="0 0 200 126" aria-hidden="true"><path d="M29 22h19l19 68h80" fill="none"/><path d="M52 35h120l-17 42H64z" fill="var(--paint)"/><path d="M60 55h103M83 35l6 42m21-42v42m28-42-6 42"/><circle cx="77" cy="102" r="9"/><circle cx="140" cy="102" r="9"/></svg>
       <div><strong>세일즈 · 판매</strong><p>고객에게 판매합니다</p></div></li></ol>
 <div class="demo" hidden>
- <div class="demo-top"><h2>발주부터 판매까지</h2><small>예시 · 10개</small></div>
+ <div class="demo-top"><h2>발주부터 판매까지</h2><small>가상 예시 · 10개</small></div>
  <div class="stock" aria-live="polite">
  <p class="stage"></p>
  <div><span>출고 전</span><b></b></div><div><span>운송 중</span><b></b></div><div><span>창고 재고</span><b></b></div><div><span>판매 완료</span><b></b></div>
@@ -62,9 +66,7 @@
  </div>
 </div>
 
- <div class="change"><h2>팀이 달라도 같은 뜻으로 이해하려면?</h2>
- <div class="compare"><div><b>이전</b><p>업무 지식이 문서와 대화에 흩어져 있으면 낯선 약어를 만날 때마다 그 말을 쓴 사람에게 물어봐야 합니다.</p></div><div><b>개선</b><p>구성원이 용어의 뜻과 관련 개념을 한곳에서 함께 정리합니다. 비프리는 뜻이 여러 개인 표현을 만나면 어떤 의미인지 먼저 되묻습니다.</p></div></div></div>
- <div class="results"><h2>주요 성과</h2><dl><div><dt>재고 자동 반영</dt><dd>각 팀의 업무 기록을 바탕으로 재고를 갱신합니다.</dd></div><div><dt>답변 출처 확인</dt><dd>비프리의 답변에서 바로 용어사전을 열어 정의와 맥락을 확인할 수 있습니다.</dd></div></dl></div>
+ <div class="results"><h2>결과와 기록</h2><dl><div><dt>재고 자동 반영</dt><dd>각 팀의 업무 기록을 바탕으로 재고를 갱신합니다.</dd></div><div><dt>답변 출처 확인</dt><dd>비프리의 답변에서 바로 용어사전을 열어 정의와 맥락을 확인할 수 있습니다.</dd></div></dl></div>
  <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>TypeScript · Next.js · NestJS · PostgreSQL</p>
  <details id="part-0"><summary>프로젝트 소개</summary><div><p>EPPO는 바이어, SCM, 세일즈가 발주부터 운송, 판매까지 함께 사용하는 업무 시스템입니다. 각자 맡은 일을 처리하면 그 기록을 바탕으로 재고가 자동으로 갱신됩니다.</p>
 <p>같은 업무를 설명할 때 사람마다 다른 표현을 쓰기도 합니다. 흩어져 있던 회사의 사업 용어와 개념, 업무 절차를 구성원이 함께 정리하고, EPPO의 AI 에이전트 비프리도 이 지식을 활용합니다.</p>
@@ -79,6 +81,13 @@
 <p>비프리는 질문 속 표현이 어떤 뜻인지 확인할 때 용어사전을 조회합니다. 같은 표현이 여러 개념을 가리키면 어떤 의미인지 되묻고, 답변에는 참고한 항목을 연결합니다. 용어의 뜻은 사전에서, 현재 수량 같은 값은 실제 업무 기록에서 확인합니다.</p>
 </div></details>
 <details id="part-3"><summary>사용 기술</summary><div><p>TypeScript · Next.js · NestJS · PostgreSQL</p>
+</div></details>
+<details id="design"><summary>기술적 의사결정 과정</summary><div><h3>같은 상품 10개를 한 줄에 적어도 될까?</h3>
+<p>10개 중 4개만 먼저 출발했다고 가정해 봅니다. 수량은 여전히 10개지만, 지금 창고에서 꺼낼 수 있는 건 6개입니다. 나머지 6개도 다른 차에 실리면 모두 ‘운송 중’이 되는데, 이때 다시 한 줄로 합쳐도 될까요?</p>
+<p>저는 EPPO를 처음 설계할 때 도메인 주도 설계(DDD)로 접근했습니다. 재고를 함께 관리할 수 있는 경계를 정하고, 그 최소 단위를 ‘로트’라고 불렀습니다. 두 차가 서로 다른 시간에 도착할 수 있으니 상품과 상태가 같아도 운송 정보가 다르면 로트를 나눕니다. 그래야 먼저 도착한 물량만 입고할 수 있습니다.</p>
+<h3>일의 순서가 바뀌어도 지켜야 할 것은 무엇일까?</h3>
+<p>사용자가 일하는 공간인 ‘워크벤치’에서는 업무를 작은 모듈로 나눠 상황에 맞게 조합합니다. 여기서 제가 나눈 두 가지 판단은 ‘지금 이 일을 시작할 수 있는가’와 ‘무엇을 확인해야 끝났다고 볼 수 있는가’입니다.</p>
+<p>가령 첫 번째 차가 도착하면 입고 작업을 시작할 수 있습니다. 하지만 도착 사실만으로는 몇 개를 실제로 받았는지 알 수 없습니다. 헥사고날 아키텍처를 염두에 두고, 시작 조건과 완료 기준은 각 모듈 안에 두었습니다. 화면에서 일의 순서를 바꿔도 그 판단 기준은 그대로 남습니다.</p>
 </div></details></section>
  <a class="next" href="../pawpawnut-biz/">다음 프로젝트　포포넛 비즈니스 ↗</a></article>
- <script src="../../project.js?v=cdc3976b63" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+ <script src="../../project.js?v=cc349bdebc" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

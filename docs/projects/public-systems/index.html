@@ -1,12 +1,16 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공공기관 통합 정보 시스템 · 강두원</title><link rel="icon" href="../../favicon.ico?v=f656267aa7" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg?v=f656267aa7" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=f656267aa7"><meta property="og:title" content="공공기관 통합 정보 시스템 · 강두원"><meta property="og:description" content="여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템"><meta name="description" content="여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템"><link rel="stylesheet" href="../../style.css?v=c6551f355c"><link rel="stylesheet" href="../../code.css">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공공기관 통합 정보 시스템 · 강두원</title><link rel="icon" href="../../favicon.ico?v=f656267aa7" sizes="16x16 32x32 48x48"><link rel="icon" href="../../favicon.svg?v=f656267aa7" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../apple-touch-icon.png?v=f656267aa7"><meta property="og:title" content="공공기관 통합 정보 시스템 · 강두원"><meta property="og:description" content="여러 기관의 축산물 이력과 식품 안전 인증 기록을 연결하는 시스템. 같은 통계를 열 때마다 어제의 이력을 또 더할까?"><meta name="description" content="여러 기관의 축산물 이력과 식품 안전 인증 기록을 연결하는 시스템. 같은 통계를 열 때마다 어제의 이력을 또 더할까?"><link rel="stylesheet" href="../../style.css?v=0159309211"><link rel="stylesheet" href="../../code.css">
 <header><a href="../../"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#how-i-work" lang="en">How I Work</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
  <article class="case public-systems">
  <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　16 / 18</small></div>
- <div class="case-top"><div><h1>공공기관 통합 정보 시스템</h1><p>여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템</p></div>
+ <div class="case-top"><div><h1>공공기관 통합 정보 시스템</h1><p>여러 기관의 축산물 이력과 식품 안전 인증 기록을 연결하는 시스템</p></div>
  <a class="identity" target="_blank" rel="noopener" href="../../media/public-systems/0.webp"><img src="../../media/public-systems/0.webp" alt="참여 기관 로고"></a></div>
  <div class="facts"><b>백엔드 개발</b><span>엑스코어시스템</span><span>2022년 착수</span></div>
-
+ <div class="story">
+  <h2>같은 통계를 열 때마다 어제의 이력을 또 더할까?</h2>
+  <div><p>축산물 이력은 매일 쌓입니다. 지금 필요한 건 어제까지의 합계 한 줄이어도, 조회할 때마다 원본을 읽으면 기록이 쌓일수록 기다리는 시간이 길어집니다.</p><p>여러 사람이 반복해서 조회하는 통계는 배치 작업으로 미리 계산해 두었습니다. 같은 화면에서 조회 성능이 30% 이상 개선됐습니다.</p>
+  </div>
+ </div>
  <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
 <g id="dwn-depot">
 <path fill="var(--face)" d="M21 45 100 12l79 33v60H21z"/>
@@ -29,9 +33,7 @@
       <div><strong>통계 조회</strong><p>집계한 결과 확인</p></div></li></ol>
 
 
- <div class="change"><h2>같은 이력을 조회할 때마다 다시 집계해야 할까?</h2>
- <div class="compare"><div><b>이전</b><p>매일 쌓이는 이력 데이터를 통계 조회 때마다 가공하면 담당자의 대기 시간이 늘어납니다.</p></div><div><b>개선</b><p>배치 작업이 통계 테이블을 미리 채우도록 구성하고, 기관 간 데이터 교환 형식을 표준화했습니다.</p></div></div></div>
- <div class="results"><h2>주요 성과</h2><dl><div><dt>30% 이상</dt><dd>배치 집계 적용 후 기록한 통계 조회 성능 개선 폭입니다.</dd></div><div><dt>기관 간 연계</dt><dd>축산물 이력과 식품 안전 인증 정보를 API로 연결했습니다.</dd></div></dl></div>
+ <div class="results"><h2>결과와 기록</h2><dl><div><dt>30% 이상</dt><dd>배치 집계 적용 후 기록한 통계 조회 성능 개선 폭입니다.</dd></div><div><dt>기관 간 연계</dt><dd>축산물 이력과 식품 안전 인증 정보를 API로 연결했습니다.</dd></div></dl></div>
  <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>Java · Spring MVC · MyBatis · Oracle</p>
  <details id="part-0"><summary>프로젝트 소개</summary><div><p>정부 부처 산하 공공기관의 디지털 전환 사업에 참여하여, 전자정부 표준 프레임워크(eGovFrame)를 기반으로 한 웹 서비스 및 통합 관리 시스템을 개발했습니다. 축산물 이력 관리, 식품 안전 인증(HACCP) 데이터 통합 등 높은 보안성과 데이터 정합성이 요구되는 비즈니스 로직을 구현했습니다.</p>
 </div></details>
@@ -157,4 +159,4 @@
 </ul>
 </div></details></section>
  <a class="next" href="../xportal/">다음 프로젝트　엑스포탈 ↗</a></article>
- <script src="../../project.js?v=cdc3976b63" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+ <script src="../../project.js?v=cc349bdebc" defer></script></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

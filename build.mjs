@@ -64,7 +64,7 @@ return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewpor
 <header><a href="${prefix||'./'}">${mark}Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix||'./'}#how-i-work" lang="en">How I Work</a><a href="${prefix||'./'}#career">경력</a><a href="${prefix}notes/">Dwon’s Log</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
 <main>${html}</main><footer><a href="${prefix||'./'}">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>`
 }
-const projectIntro='발주부터 판매까지 업무와 재고를 연결하는 EPPO. 팀마다 다르게 부르는 개념을 용어사전에 정리하고, AI 에이전트 비프리가 답변의 근거를 찾는 과정을 소개합니다.'
+const projectIntro='같은 상품을 두 대의 차에 나눠 실으면 재고도 나눠야 할까요? 재고와 업무를 나누는 기준을 정하고, 동료와 AI 에이전트 비프리가 함께 쓰는 용어사전을 만들었습니다.'
 const rows=posts.map(([slug,title,cat],i)=>{
  const body=md.render(fs.readFileSync('posts/'+slug+'.md','utf8'))
  const next=posts[(i+1)%posts.length]
@@ -74,7 +74,7 @@ const rows=posts.map(([slug,title,cat],i)=>{
  <section>${body}</section><a class="next" href="../${next[0]}/">다음 글 ↗　${next[1]}</a></article>`,'../'))
  return {kind:cat,html:`<a class="row" href="../${slug}/" data-kind="${cat}"><small>0${i+1}</small><div><strong>${title}</strong><p>${descriptions[i]}</p></div><em>${cat}</em><b>↗</b></a>`}
 })
-rows.unshift({kind:"Project",html:`<a class="row" href="../projects/eppo/" data-kind="Project"><small>✳</small><div><strong>EPPO · 사람과 AI가 함께 쓰는 용어사전</strong><p>${projectIntro}</p></div><em>Project</em><b>↗</b></a>`})
+rows.unshift({kind:"Project",html:`<a class="row" href="../projects/eppo/" data-kind="Project"><small>✳</small><div><strong>EPPO · 재고를 나누는 기준, 사람과 AI가 공유하는 언어</strong><p>${projectIntro}</p></div><em>Project</em><b>↗</b></a>`})
 const orbit=`<svg viewBox="0 0 300 200" aria-hidden="true"><g transform="rotate(-22 150 100)" fill="none" stroke="#121f40">
 <circle cx="150" cy="100" r="68" fill="#ffcf44"/>
 ${[14,31,50].map(r=>`<ellipse cx="150" cy="100" rx="${r}" ry="68"/>`).join('')}
@@ -93,9 +93,9 @@ document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
 
 const title='일을 쉽게 만드는 체계화 전문가'
 const highlights={
- eppo:{result:'발주부터 판매까지 업무를 연결하고, 구성원과 AI 에이전트 비프리가 함께 쓰는 용어사전을 만듭니다.'},
- 'pawpawnut-biz':{role:'개발 팀장 · 개발자 4명',result:'AI가 통화 내용을 예약 초안으로 정리하고 업주가 확인해 확정하는 기능을 출시했습니다.'},
- relay:{role:'1인 기획·디자인·개발',result:'스티커에서 할 일을 누르면 원래 대화로 작업이 전달되도록 구현하고 공개 베타를 배포했습니다.'}
+ eppo:{result:'같은 상품도 서로 다른 차에 실리면 재고를 나눕니다. 이런 업무 개념을 정리해 동료와 AI 에이전트 비프리가 함께 씁니다.'},
+ 'pawpawnut-biz':{role:'개발 팀장 · 개발자 4명',result:'AI가 전화를 듣고 예약장을 채웁니다. 날짜를 하루만 잘못 들어도 약속이 어긋나기에, 마지막 확인은 업주에게 맡겼습니다.'},
+ relay:{role:'1인 기획·디자인·개발',result:'큰 대시보드를 만들었다가 스티커 한 장으로 줄였습니다. 할 일을 누르면 원래 대화에서 작업이 이어집니다.'}
 }
 const contacts=`<div class="links socials">
 <a href="mailto:dowon.kang95@gmail.com">dowon.kang95@gmail.com ↗</a>
@@ -129,7 +129,7 @@ const glossaryExample=`<div class="knowledge" id="glossary">
  </div>
 </div>`
 const inventoryExample=`<div class="demo" hidden>
- <div class="demo-top"><h2>발주부터 판매까지</h2><small>예시 · 10개</small></div>
+ <div class="demo-top"><h2>발주부터 판매까지</h2><small>가상 예시 · 10개</small></div>
  <div class="stock" aria-live="polite">
  <p class="stage"></p>
  ${['출고 전','운송 중','창고 재고','판매 완료'].map(label=>`<div><span>${label}</span><b></b></div>`).join('')}
@@ -154,30 +154,33 @@ function media(slug,name,files,images){
  </div>`
 }
 const work=projects.map(([slug,name,date,org,role,stack,summary,url],i)=>{
- const {flow,title,before,after,results,images}=stories[slug]
+ const {flow,title,setup,decision,results,images}=stories[slug]
  const files=fs.readdirSync(dir+'media/'+slug).sort((a,b)=>parseInt(a)-parseInt(b))
  const logo=slug==='relay'?'relay-mark.svg':'media/'+slug+'/'+files[0]
  const content=fs.readFileSync('projects/'+slug+'.md','utf8')
  const chapters=content.trim().split(/^## /m).filter(Boolean).map((s,i)=>{
    const [heading,...lines]=s.trim().split('\n')
-   return `<details id="part-${i}"><summary>${heading}</summary><div>${md.render(lines.join('\n'))}</div></details>`
+   const id=slug==='eppo'&&heading==='기술적 의사결정 과정'?'design':'part-'+i
+   return `<details id="${id}"><summary>${heading}</summary><div>${md.render(lines.join('\n'))}</div></details>`
  })
  const next=projects[(i+1)%projects.length]
  const path='projects/'+slug+'/'
  fs.mkdirSync(dir+path,{recursive:true})
- fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',slug==='eppo'?summary+'. '+projectIntro:summary,`
+ fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',slug==='eppo'?summary+'. '+projectIntro:summary+'. '+title,`
  <article class="case ${slug}">
  <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　${String(i+1).padStart(2,'0')} / ${projects.length}</small></div>
  <div class="case-top"><div><h1>${name}</h1><p>${summary}</p></div>
  ${files.length===1?`<a class="identity" target="_blank" rel="noopener" href="../../${logo}"><img src="../../${logo}" alt="${images[0]}"></a>`:''}</div>
  <div class="facts"><b>${role}</b><span>${org}</span><span>${date}</span>${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}</div>
-${slug==='eppo'?'<p class="eppo-intro">발주부터 판매까지 한곳에서 처리합니다. 회사의 사업 개념과 업무 지식은 용어사전에 정리해 구성원과 AI 에이전트 비프리가 함께 활용합니다.</p>':''}
+ <div class="story">
+  <h2>${title}</h2>
+  <div><p>${setup}</p><p>${decision}</p>
+  ${slug==='eppo'?'<a class="out" href="#design">로트와 워크벤치 설계 과정 읽기 ↓</a>':''}</div>
+ </div>
  ${diagram(flow)}
 ${slug==='eppo'?inventoryExample+glossaryExample:''}
 ${media(slug,name,files,images)}
- <div class="change"><h2>${title}</h2>
- <div class="compare"><div><b>이전</b><p>${before}</p></div><div><b>개선</b><p>${after}</p></div></div></div>
- <div class="results"><h2>주요 성과</h2><dl>${results.map(([value,label])=>`<div><dt>${value}</dt><dd>${label}</dd></div>`).join('')}</dl></div>
+ <div class="results"><h2>결과와 기록</h2><dl>${results.map(([value,label])=>`<div><dt>${value}</dt><dd>${label}</dd></div>`).join('')}</dl></div>
  <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>${stack}</p>
  ${chapters.join('\n')}</section>
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>
@@ -191,7 +194,7 @@ ${media(slug,name,files,images)}
    <div class="work-link"><span>${org}</span><b>상세 보기 ↗</b></div></a>`
  }
  return `<a class="work" href="${path}"><small>${date}</small><strong>${name}</strong>
- <p>${summary}</p><div class="work-link"><span>${role}</span><b>상세 보기 ↗</b></div></a>`
+ <div class="teaser"><p>${summary}</p><span>${title}</span></div><div class="work-link"><span>${role}</span><b>상세 보기 ↗</b></div></a>`
 })
 const featuredCount=Object.keys(highlights).length
 const archive=work.slice(featuredCount)
