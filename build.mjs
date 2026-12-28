@@ -96,7 +96,7 @@ const work=projects.map(([slug,name,date,org,role,stack,summary,problem,solution
  <h1>${name}</h1><h2>${summary}</h2>
  <div class="facts">${org}　·　${date}<br>${role}<br>${stack}</div>
  <section><p>${problem}</p><p>${solution}</p>
- ${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':slug==='fuel-log'?'App Store':'서비스'}에서 보기 ↗</a>`:''}</section>
+ ${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}</section>
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>`,'../../'))
  return `<a class="work" href="${path}"><small>${date}</small><strong>${name}</strong>
  <p>${summary}</p><div>${role}　↗</div></a>`
