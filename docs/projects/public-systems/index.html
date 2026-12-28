@@ -1,10 +1,120 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>공공기관 통합 정보 시스템 · 강두원</title><meta property="og:title" content="공공기관 통합 정보 시스템 · 강두원"><meta property="og:description" content="여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템"><meta name="description" content="여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../code.css">
-<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
+<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#career">경력</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article><a href="../../#projects">← 프로젝트 목록</a>
+ <article class="case"><a href="../../#projects">← 프로젝트 목록</a>
  <div class="label">PROJECT / 15</div>
  <h1>공공기관 통합 정보 시스템</h1><h2>여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템</h2>
  <div class="facts">엑스코어시스템　·　2022년 착수<br>백엔드 개발<br>Java · Spring MVC · MyBatis · Oracle</div>
- <section><p>공공기관 표준 프레임워크에 맞춰 정산과 인증 규칙을 Spring MVC의 서비스 계층에 구현했습니다.</p><p>기관별 데이터베이스 환경에 맞춰 MyBatis와 JPA로 조회 쿼리를 작성하고, 다른 기관과 데이터를 주고받는 API를 개선했습니다.</p>
- </section>
+ <section><div class="gallery"><a href="../../media/public-systems/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/public-systems/0.webp" alt="공공기관 통합 정보 시스템 대표 이미지"></a></div>
+ <script>
+ const gallery=document.querySelector('.gallery')
+ const slides=Array.from(gallery.children)
+ const browse=document.querySelector('.browse')
+ if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
+ document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
+   const step=Number(button.dataset.step)
+   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
+   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
+   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ })
+ </script><p>공공기관 표준 프레임워크에 맞춰 정산과 인증 규칙을 Spring MVC의 서비스 계층에 구현했습니다.</p><p>기관별 데이터베이스 환경에 맞춰 MyBatis와 JPA로 조회 쿼리를 작성하고, 다른 기관과 데이터를 주고받는 API를 개선했습니다.</p>
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용 (핵심 기술 사례)</a><a href="#part-2">사용 기술 (Tech Stack)</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><ul>
+<li>나의 역할: 백엔드 개발자 (Back-end Developer)</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>담당 영역</th>
+<th>구체적 역할 및 성과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>비즈니스 로직</td>
+<td>Spring MVC 패턴 기반의 서비스 레이어 설계 및 복잡한 정산/인증 로직 구현</td>
+</tr>
+<tr>
+<td>데이터 설계</td>
+<td>MyBatis/JPA를 활용한 효율적인 쿼리 작성 및 RDBMS(Oracle/PostgreSQL) 연동</td>
+</tr>
+<tr>
+<td>API 고도화</td>
+<td>타 기관 데이터 연계를 위한 RESTful API 설계 및 공공데이터 포털 Open API 연동</td>
+</tr>
+<tr>
+<td>인증 및 보안</td>
+<td>Spring Security를 이용한 권한 관리 및 SSO(Single Sign-On) 통합 인증 구현</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-1">수행 내용 (핵심 기술 사례)</h2><h3>1. Spring MVC 기반의 계층형 아키텍처 구현</h3>
+<p>공공 시스템 특유의 복잡한 승인 절차와 검증 로직을 Controller - Service - Repository 계층으로 분리하여 유지보수성을 극대화했습니다.</p>
+<ul>
+<li>Layered Architecture: 비즈니스 로직을 서비스 레이어에 집중시켜 코드의 재사용성을 높이고 단위 테스트(JUnit) 효율을 증대시켰습니다.</li>
+<li>Dependency Injection (DI): Spring의 의존성 주입을 통해 구성 요소 간 결합도를 낮추고 유연한 시스템 확장을 가능케 했습니다.</li>
+</ul>
+<h3>2. 효율적인 대용량 데이터 처리 및 통계 기능</h3>
+<p>축산물 이력 정보 및 식품 안전 인증 데이터와 같은 대규모 데이터를 처리하기 위해 DB 최적화를 진행했습니다.</p>
+<ul>
+<li>Batch Processing: 매일 대량으로 발생하는 이력 데이터를 배치 작업을 통해 통계 테이블로 가공하여 사용자 조회 성능을 30% 이상 개선했습니다.</li>
+<li>Transaction Management: <code>@Transactional</code> 어노테이션을 활용하여 다수의 테이블에 걸친 데이터 삽입/수정 시 데이터 무결성을 보장했습니다.</li>
+</ul>
+<h3>3. RESTful API를 통한 기관 간 데이터 연계</h3>
+<p>한국식품안전관리인증원과 축산물품질평가원 간의 유기적인 데이터 교환을 위해 표준화된 인터페이스를 구축했습니다.</p>
+<ul>
+<li>JSON API Design: 공공데이터 표준 규격을 준수하는 API를 설계하여 외부 연계 시스템과의 호환성을 확보했습니다.</li>
+<li>Exception Handling: <code>@ControllerAdvice</code>를 활용한 전역 예외 처리를 통해 시스템 오류 시에도 표준화된 에러 메시지를 응답하도록 구현했습니다.</li>
+</ul>
+<h2 id="part-2">사용 기술 (Tech Stack)</h2><h3>Backend Framework</h3>
+<ul>
+<li>Java 11/17: 객체지향 프로그래밍(OOP) 기반의 견고한 비즈니스 로직 구현</li>
+<li>Spring Boot / eGovFrame: 공공기관 표준 아키텍처 준수 및 개발 생산성 향상</li>
+<li>Spring Security: Role 기반 접근 제어(RBAC)를 통한 보안 강화</li>
+</ul>
+<h3>Persistence &amp; Data</h3>
+<ul>
+<li>MyBatis / QueryDSL: 복잡한 통계 쿼리 최적화 및 동적 SQL 처리</li>
+<li>Oracle / PostgreSQL: 대용량 행정 데이터의 안정적인 저장 및 트랜잭션 관리</li>
+</ul>
+<h3>Infrastructure &amp; DevOps</h3>
+<ul>
+<li>Apache Tomcat: WAS 배포 및 운영 환경 최적화</li>
+<li>Jenkins: 지속적 통합/배포(CI/CD) 환경을 통한 효율적인 형상 관리</li>
+</ul>
+<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
+<ul>
+<li>표준 프레임워크 준수: 전자정부 표준 프레임워크를 완벽히 숙지하여 공공 사업 가이드라인에 부합하는 고품질 코드 생산.</li>
+<li>성능 최적화: 인덱스 튜닝 및 MyBatis 동적 쿼리 최적화를 통해 복잡한 통계 페이지 로딩 속도 대폭 단축.</li>
+<li>보안성 강화: SQL Injection 방지 및 개인정보 암호화 적용으로 보안 취약점 점검 통과.</li>
+</ul>
+<h3>2. 핵심 역량 정리</h3>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>상세 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java/Spring 전문성</td>
+<td>어노테이션 기반 설정 및 Spring Boot의 자동 설정(Auto-configuration) 활용 능력</td>
+</tr>
+<tr>
+<td>데이터베이스 핸들링</td>
+<td>복잡한 Join 및 서브쿼리를 포함한 대규모 RDBMS 설계 및 튜닝 역량</td>
+</tr>
+<tr>
+<td>문서화 능력</td>
+<td>산출물(ERD, API 명세서, 클래스 설계서) 작성 및 요구사항 정의서 반영 능력</td>
+</tr>
+</tbody>
+</table>
+<h3>3. 개인적 성장</h3>
+<ul>
+<li>대규모 시스템 시야: 수백만 건 이상의 공공 데이터를 다루며 데이터 정합성과 트랜잭션 관리의 중요성을 깊이 체감했습니다.</li>
+<li>협업 프로세스 체득: 현업 담당자(공무원/심사관)의 요구사항을 기술적 사양으로 변환하는 커뮤니케이션 능력을 배양했습니다.</li>
+</ul>
+</section>
  <a class="next" href="../xportal/">다음 프로젝트　엑스포탈 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

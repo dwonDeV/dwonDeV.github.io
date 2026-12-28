@@ -1,10 +1,165 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>코이너 · 강두원</title><meta property="og:title" content="코이너 · 강두원"><meta property="og:description" content="로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇"><meta name="description" content="로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../code.css">
-<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
+<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#career">경력</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article><a href="../../#projects">← 프로젝트 목록</a>
+ <article class="case"><a href="../../#projects">← 프로젝트 목록</a>
  <div class="label">PROJECT / 06</div>
  <h1>코이너</h1><h2>로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇</h2>
  <div class="facts">개인　·　2026.02 – 현재<br>백엔드·인프라<br>NestJS · Ollama · MongoDB · Docker</div>
- <section><p>여러 시간대의 가격 데이터를 수집하고 지표를 계산해 로컬에서 실행하는 언어 모델로 전달하는 시스템을 만들었습니다.</p><p>거래소 API와 WebSocket을 연결하고 반복 작업은 스케줄러로 실행했습니다. 시세 수집과 모델 호출을 별도 모듈로 나누고 텔레그램으로 처리 결과를 확인할 수 있게 했습니다.</p>
- </section>
+ <section><div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/coiner/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/0.webp" alt="코이너 대표 이미지"></a><a href="../../media/coiner/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/1.webp" alt="코이너 프로젝트 화면 1"></a></div>
+ <script>
+ const gallery=document.querySelector('.gallery')
+ const slides=Array.from(gallery.children)
+ const browse=document.querySelector('.browse')
+ if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
+ document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
+   const step=Number(button.dataset.step)
+   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
+   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
+   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ })
+ </script><p>여러 시간대의 가격 데이터를 수집하고 지표를 계산해 로컬에서 실행하는 언어 모델로 전달하는 시스템을 만들었습니다.</p><p>거래소 API와 WebSocket을 연결하고 반복 작업은 스케줄러로 실행했습니다. 시세 수집과 모델 호출을 별도 모듈로 나누고 텔레그램으로 처리 결과를 확인할 수 있게 했습니다.</p>
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용</a><a href="#part-2">사용 기술</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
+<table>
+<thead>
+<tr>
+<th>담당 영역</th>
+<th>구체적 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>아키텍처 설계</td>
+<td>NestJS 모듈 구조, 3레이어 분리 설계</td>
+</tr>
+<tr>
+<td>백엔드 개발</td>
+<td>Upbit API 연동, Ollama LLM 연동, Cron/WebSocket 자동화</td>
+</tr>
+<tr>
+<td>인프라 구성</td>
+<td>MongoDB Docker 컨테이너, 텔레그램 봇 연동</td>
+</tr>
+<tr>
+<td>프롬프트 엔지니어링</td>
+<td>멀티 타임프레임, CoT, 지표 자동 계산 및 전달 설계</td>
+</tr>
+<tr>
+<td>운영 및 개선</td>
+<td>실제 자금 투입 후 손실 원인 분석 → v2 전면 재설계</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-1">수행 내용</h2><h3>1. NestJS 모듈 구조 설계 및 JWT 인증 구현</h3>
+<p>Upbit / Ollama / Trading / Telegram / Database 5개 모듈로 역할을 명확히 분리했습니다. 각 모듈은 단일 책임 원칙에 따라 설계되어 의존성 없이 독립적으로 교체 가능합니다.</p>
+<p>Upbit 주문 API는 JWT 인증이 필요합니다. 쿼리 파라미터를 SHA512로 해시한 뒤 JWT payload에 담아 요청해야 하며, 시장가 매수(원화 금액 기준)와 매도(코인 수량 기준) 파라미터 방식이 다른 점을 파악하고 구현했습니다.</p>
+<h3>2. LLM 프롬프트 엔지니어링</h3>
+<p>캔들 원시 데이터를 그대로 전달하는 대신, RSI·이동평균선·ATR·거래량 지표를 미리 계산하고 사람이 읽기 쉬운 문장으로 변환해서 LLM에 전달합니다. 이를 통해 LLM의 해석 부담을 줄이고 판단 품질을 높였습니다.</p>
+<p>추가로 Chain of Thought 방식을 도입해 지지선/저항선 분석 → 타임프레임 신호 일치 여부 → 시장 심리 → 최종 판단 순서로 단계적으로 분석하도록 프롬프트를 구성했습니다. 응답은 반드시 JSON 포맷으로만 반환하도록 강제해 파싱 안정성을 확보했습니다.</p>
+<h3>3. 텔레그램 인라인 버튼 UI</h3>
+<p>텍스트 명령어 대신 인라인 버튼으로 봇을 제어합니다. 모든 메시지 하단에 버튼이 자동으로 붙으며, 의미 있는 이벤트(매수·매도·손절·목표달성)만 알림이 전송됩니다.</p>
+<h3>4. 서버 재시작 후 포지션 복구</h3>
+<p>코인 보유 중 서버가 재시작될 경우 봇이 포지션을 모르고 중복 매수를 시도하는 문제를 경험했습니다. 서버 시작 시 Upbit 잔고를 직접 조회해 코인이 남아있으면 자동으로 포지션을 복구하고, 텔레그램으로 알림을 발송하도록 구현했습니다.</p>
+<h3>5. v2 — WebSocket 실시간 손절 + 3단 아키텍처</h3>
+<p>v1의 핵심 문제는 LLM 응답 대기(최대 60초) 동안 손절이 멈추는 구조였습니다. 이를 해결하기 위해 역할별로 완전히 분리된 3레이어 아키텍처를 설계했습니다.</p>
+<p>LLM은 이제 &quot;어떤 조건에서 사고 팔지&quot; 규칙만 만들고, 실제 손절/익절 실행은 WebSocket이 담당합니다. LLM이 30초 걸려도 손절 속도에 전혀 영향을 주지 않습니다.</p>
+<h2 id="part-2">사용 기술</h2><h3>개발 스택</h3>
+<pre><code>// Server Framework
+NestJS (Node.js)
+TypeScript
+
+// Scheduling
+@nestjs/schedule (Cron 기반)
+
+// 실시간 통신
+WebSocket (Upbit WSS)
+
+// 데이터베이스
+MongoDB + Mongoose (Docker)
+
+// AI / LLM
+Ollama (로컬 LLM)
+  - llama3.2:3b (v1)
+  - qwen2.5:14b (v2)
+  - qwen3:8b (현재)
+</code></pre>
+<h3>외부 API 연동</h3>
+<table>
+<thead>
+<tr>
+<th>서비스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upbit REST API</td>
+<td>캔들 조회, 시장가 매수/매도, 잔고 조회</td>
+</tr>
+<tr>
+<td>Upbit WebSocket (WSS)</td>
+<td>실시간 가격 수신 (v2)</td>
+</tr>
+<tr>
+<td>Telegram Bot API</td>
+<td>봇 제어 UI (시작/중단/상태/수동 매도)</td>
+</tr>
+<tr>
+<td>Binance API</td>
+<td>해외 BTC 가격 조회 (김치 프리미엄 계산)</td>
+</tr>
+<tr>
+<td><a href="http://alternative.me">alternative.me</a></td>
+<td>공포/탐욕 지수 조회</td>
+</tr>
+<tr>
+<td><a href="http://open.er-api.com">open.er-api.com</a></td>
+<td>USD/KRW 환율 캐싱</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+<table>
+<thead>
+<tr>
+<th>지표</th>
+<th>v1</th>
+<th>v2</th>
+<th>개선</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>손절 반응 속도</td>
+<td>최대 60초</td>
+<td>~수십 ms</td>
+<td>수천 배 개선</td>
+</tr>
+<tr>
+<td>LLM 블로킹 여부</td>
+<td>매분 블로킹</td>
+<td>백그라운드 분리</td>
+<td>독립 레이어</td>
+</tr>
+<tr>
+<td>투자금 배분</td>
+<td>불균등 (버그)</td>
+<td>균등 배분</td>
+<td>설계 수정</td>
+</tr>
+<tr>
+<td>LLM 컨텍스트</td>
+<td>현재 RSI 모름</td>
+<td>실시간 지표 포함</td>
+<td>판단 정확도 향상</td>
+</tr>
+<tr>
+<td>모델 안정성</td>
+<td>JSON 파싱 실패 발생</td>
+<td>실패율 대폭 감소</td>
+<td>qwen3:8b로 업그레이드</td>
+</tr>
+</tbody>
+</table>
+</section>
  <a class="next" href="../pawpawnut/">다음 프로젝트　포포넛 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

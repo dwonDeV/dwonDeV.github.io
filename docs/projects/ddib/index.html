@@ -1,10 +1,120 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>띱 · 강두원</title><meta property="og:title" content="띱 · 강두원"><meta property="og:description" content="지도에서 근처 나눔 물품을 찾고 이웃과 채팅하는 앱"><meta name="description" content="지도에서 근처 나눔 물품을 찾고 이웃과 채팅하는 앱"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../code.css">
-<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
+<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#career">경력</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article><a href="../../#projects">← 프로젝트 목록</a>
+ <article class="case"><a href="../../#projects">← 프로젝트 목록</a>
  <div class="label">PROJECT / 10</div>
  <h1>띱</h1><h2>지도에서 근처 나눔 물품을 찾고 이웃과 채팅하는 앱</h2>
- <div class="facts">IBRDOS　·　2024.04 – 2024.05<br>개발 총괄<br>React Native · WebSocket · AWS Lambda</div>
- <section><p>기획자와 함께 물건을 발견하고 이웃에게 연락하는 흐름을 설계했습니다. 모바일 앱과 백엔드 개발을 맡았습니다.</p><p>지도에서 가까이 있는 게시물을 묶어 표시하고, 나눔 상대와 바로 대화할 수 있도록 실시간 채팅을 구현했습니다. 서버와 파일 저장에는 AWS Lambda와 S3를 사용했습니다.</p>
- </section>
+ <div class="facts">IBRDOS　·　2024.04 – 2024.05<br>개발 총괄<br>React Native · Fastify · AWS Lambda</div>
+ <section><div class="browse"><strong>프로젝트 이미지 · 4</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/ddib/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/ddib/0.webp" alt="띱 대표 이미지"></a><a href="../../media/ddib/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/ddib/1.webp" alt="띱 프로젝트 화면 1"></a><a href="../../media/ddib/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/ddib/2.webp" alt="띱 프로젝트 화면 2"></a><a href="../../media/ddib/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/ddib/3.webp" alt="띱 프로젝트 화면 3"></a></div>
+ <script>
+ const gallery=document.querySelector('.gallery')
+ const slides=Array.from(gallery.children)
+ const browse=document.querySelector('.browse')
+ if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
+ document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
+   const step=Number(button.dataset.step)
+   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
+   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
+   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ })
+ </script><p>기획자와 함께 물건을 발견하고 이웃에게 연락하는 흐름을 설계했습니다. 모바일 앱과 백엔드 개발을 맡았습니다.</p><p>지도에서 가까이 있는 게시물을 묶어 표시하고, 나눔 상대와 바로 대화할 수 있도록 실시간 채팅을 구현했습니다. 서버와 파일 저장에는 AWS Lambda와 S3를 사용했습니다.</p>
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">주요 구현 과정</a><a href="#part-2">사용 기술</a><a href="#part-3">기술적 의사결정</a><a href="#part-4">프로젝트 회고</a></nav><h2 id="part-0">인원 및 역할</h2><p>2명 (개발자 1명 + 기획자 1명)</p>
+<p>내 역할: 개발 총괄</p>
+<table>
+<thead>
+<tr>
+<th>담당 영역</th>
+<th>구체적 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>기획 참여</td>
+<td>UX 흐름 설계, 기술 검증</td>
+</tr>
+<tr>
+<td>전체 개발</td>
+<td>프론트엔드(앱) &amp; 백엔드 단독 개발</td>
+</tr>
+<tr>
+<td>인프라</td>
+<td>AWS Lambda, RDS, S3 구축</td>
+</tr>
+<tr>
+<td>핵심 기능</td>
+<td>지도 클러스터링, 실시간 채팅, 선착순 로직</td>
+</tr>
+</tbody>
+</table>
+<h2 id="part-1">주요 구현 과정</h2><h3>지도에 표시할 핀 줄이기</h3>
+<p>지도 영역을 격자로 나눠 가까운 나눔 물품을 하나의 마커로 묶었습니다. 지도를 확대하면 세부 위치를 볼 수 있습니다.</p>
+<h3>채팅방에 있을 때만 새 메시지 확인</h3>
+<p>채팅방을 열면 1초 간격으로 새 메시지를 요청합니다. 다른 화면으로 이동하면 폴링을 중단해 불필요한 요청이 쌓이지 않도록 했습니다.</p>
+<h3>선착순 신청 처리</h3>
+<p>여러 사람이 같은 초에 나눔을 신청해도 순서를 구분할 수 있도록 신청 시각을 밀리초 단위로 저장해 목록에 반영했습니다.</p>
+<h2 id="part-2">사용 기술</h2><pre><code>// Frontend (Mobile)
+React Native + TypeScript
+Expo (Build &amp; Deployment)
+Apple Maps (iOS Native Map)
+
+// Backend
+Node.js + Fastify
+Objection.js (ORM)
+
+// Infrastructure
+AWS Lambda (Serverless)
+AWS RDS (MySQL)
+AWS S3 (Image Storage)
+</code></pre>
+<h2 id="part-3">기술적 의사결정</h2><h3>채팅에 폴링을 선택한 이유</h3>
+<p>Polling 선택 이유:</p>
+<ol>
+<li>AWS Lambda 호환성: Lambda는 Stateless 환경이라 WebSocket 연결 유지가 어려움</li>
+<li>구현 복잡도: 단순한 HTTP 요청으로 구현 가능</li>
+<li>빠른 개발: 2개월 단기 프로젝트에 적합</li>
+<li>충분한 실시간성: 1초 지연은 나눔 채팅에 허용 가능</li>
+</ol>
+<h3>Why Millisecond Timestamp?</h3>
+<ul>
+<li>선착순 공정성: 초 단위로는 동시 신청 구분 불가</li>
+<li>부가 로직 최소화: 별도 락 메커니즘 불필요</li>
+<li>DB 네이티브 지원: MySQL DATETIME(3)로 ms 저장 가능</li>
+</ul>
+<h2 id="part-4">프로젝트 회고</h2><h3>기술적 성과</h3>
+<p>비록 서비스는 종료되었지만, 2개월의 짧은 기간 동안 핵심 기능들을 빠르게 구현하며 다음을 경험했습니다:</p>
+<table>
+<thead>
+<tr>
+<th>경험</th>
+<th>학습 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>지도 클러스터링</td>
+<td>많은 마커 최적화 기법</td>
+</tr>
+<tr>
+<td>실시간 채팅</td>
+<td>Polling 방식 구현 및 라이프사이클 관리</td>
+</tr>
+<tr>
+<td>동시성 제어</td>
+<td>Timestamp 기반 선착순 처리</td>
+</tr>
+<tr>
+<td>빠른 개발</td>
+<td>2개월 내 MVP 완성</td>
+</tr>
+</tbody>
+</table>
+<h3>개인적 성장</h3>
+<ol>
+<li>위치 기반 서비스 경험: Apple Maps를 활용한 위치 기반 서비스를 처음 구현하며 지도 API 사용법과 클러스터링 기법을 배웠습니다.</li>
+<li>실시간 기능 구현: WebSocket 대신 Polling 방식으로도 충분히 실시간 UX를 제공할 수 있다는 것을 배웠고, React 라이프사이클 관리의 중요성을 체감했습니다.</li>
+<li>동시성 제어: ms 단위 timestamp로 동시성 문제를 해결한 경험은, 복잡한 락 메커니즘 대신 간단한 솔루션의 효과를 보여줬습니다.</li>
+<li>제품 가설 검증: 기술적 성공이 제품 성공으로 이어지지 않을 수 있다는 것을 배웠고, 빠른 실패와 피벗의 중요성을 이해하게 되었습니다.</li>
+</ol>
+</section>
  <a class="next" href="../atflee/">다음 프로젝트　앳플리 에어스트링 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

@@ -1,10 +1,137 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>포크 · 강두원</title><meta property="og:title" content="포크 · 강두원"><meta property="og:description" content="짧은 광고 영상을 시청하고 보상을 받는 모바일 앱"><meta name="description" content="짧은 광고 영상을 시청하고 보상을 받는 모바일 앱"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../code.css">
-<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
+<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">프로젝트</a><a href="../../#career">경력</a><a href="../../notes/">개발 노트</a><a href="../../#contact">연락처</a></div></header>
 <main>
- <article><a href="../../#projects">← 프로젝트 목록</a>
+ <article class="case"><a href="../../#projects">← 프로젝트 목록</a>
  <div class="label">PROJECT / 12</div>
  <h1>포크</h1><h2>짧은 광고 영상을 시청하고 보상을 받는 모바일 앱</h2>
  <div class="facts">IBRDOS　·　2023.12 – 2024.03<br>앱 프론트엔드 개발<br>React Native · Expo · AWS Cognito</div>
- <section><p>소셜 로그인부터 영상 재생과 보상 확인까지 이어지는 앱 화면을 구현했습니다. 여러 로그인 방식은 AWS Cognito로 통합했습니다.</p><p>영상을 넘길 때마다 다음 파일을 기다리는 시간을 줄이기 위해 영상 다섯 개를 미리 불러오는 방식을 적용했습니다.</p>
- </section>
+ <section><div class="browse"><strong>프로젝트 이미지 · 5</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/pokke/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/0.webp" alt="포크 대표 이미지"></a><a href="../../media/pokke/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/1.webp" alt="포크 프로젝트 화면 1"></a><a href="../../media/pokke/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/2.webp" alt="포크 프로젝트 화면 2"></a><a href="../../media/pokke/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/3.webp" alt="포크 프로젝트 화면 3"></a><a href="../../media/pokke/4.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/pokke/4.webp" alt="포크 프로젝트 화면 4"></a></div>
+ <script>
+ const gallery=document.querySelector('.gallery')
+ const slides=Array.from(gallery.children)
+ const browse=document.querySelector('.browse')
+ if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
+ document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
+   const step=Number(button.dataset.step)
+   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
+   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
+   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ })
+ </script><p>소셜 로그인부터 영상 재생과 보상 확인까지 이어지는 앱 화면을 구현했습니다. 여러 로그인 방식은 AWS Cognito로 통합했습니다.</p><p>영상을 넘길 때마다 다음 파일을 기다리는 시간을 줄이기 위해 영상 다섯 개를 미리 불러오는 방식을 적용했습니다.</p>
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">주요 구현 과정</a><a href="#part-2">사용 기술</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><p>총 4명 (기획 1명 + 디자이너 1명 + 앱 개발 2명)</p>
+<p>내 역할: 앱 프론트엔드 개발자</p>
+<table>
+<thead>
+<tr>
+<th>담당 영역</th>
+<th>구체적 역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>전체 개발</td>
+<td>React Native로 앱 전체 개발</td>
+</tr>
+<tr>
+<td>AWS Cognito 연동</td>
+<td>소셜 로그인 통합 인증</td>
+</tr>
+<tr>
+<td>숏폼 영상 로직</td>
+<td>5개 프리로딩 전략 구현</td>
+</tr>
+<tr>
+<td>리워드 UI</td>
+<td>영상 재생 진행률 애니메이션</td>
+</tr>
+<tr>
+<td>기획 피드백</td>
+<td>게스트 로직 필요성 제안</td>
+</tr>
+<tr>
+<td>백엔드 연동</td>
+<td>클라이언트 API 연동</td>
+</tr>
+</tbody>
+</table>
+<p>협업 구조:</p>
+<ul>
+<li>클라이언트 업체: 백엔드 개발 및 API 제공</li>
+<li>IBRDOS 팀: 앱 프론트엔드 개발</li>
+<li>소통 방식: 수시 채팅 + 정기 미팅</li>
+</ul>
+<h2 id="part-1">주요 구현 과정</h2><h3>소셜 로그인 통합</h3>
+<p>AWS Cognito로 여러 로그인 경로를 연결하고 인증 상태와 토큰 갱신을 한 곳에서 관리했습니다.</p>
+<h3>영상 다섯 개만 준비하기</h3>
+<p>현재 영상의 앞뒤로 두 개씩 준비하고 범위를 벗어난 영상은 메모리에서 해제했습니다. 전체 영상을 불러올 때와 한 편씩 불러올 때의 차이를 비교해 정한 방식입니다.</p>
+<h3>시청 시간과 보상</h3>
+<p>시청이 진행될 때 다음 보상까지 얼마나 남았는지 애니메이션으로 보여주고 보상이 지급되는 순간을 구분했습니다.</p>
+<h3>게스트 계정</h3>
+<p>로그인하지 않고 앱을 닫았다가 돌아와도 이어서 쓸 수 있도록 기기에 게스트 계정 정보를 보관했습니다.</p>
+<h2 id="part-2">사용 기술</h2><pre><code>// Frontend
+React Native + TypeScript
+Expo (Cross-platform build &amp; deployment)
+
+// Authentication
+AWS Cognito
+Social Login Integration
+
+// Animation
+react-native-reanimated
+
+// Video
+React Native Video (Native Module)
+Custom Preloading Strategy
+
+// State Management
+React Context API
+AsyncStorage (Guest data persistence)
+</code></pre>
+<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+<table>
+<thead>
+<tr>
+<th>기술 과제</th>
+<th>해결 방법</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>숏폼 영상 끊김</td>
+<td>5개 프리로딩 전략</td>
+<td>끊김없는 재생</td>
+</tr>
+<tr>
+<td>메모리 관리</td>
+<td>범위 밖 영상 언로드</td>
+<td>앱 안정성</td>
+</tr>
+<tr>
+<td>게스트 데이터</td>
+<td>AsyncStorage + 서버 동기화</td>
+<td>데이터 지속성</td>
+</tr>
+<tr>
+<td>인증 시스템</td>
+<td>AWS Cognito 통합</td>
+<td>간편한 소셜 로그인</td>
+</tr>
+<tr>
+<td>리워드 UI</td>
+<td>react-native-reanimated</td>
+<td>부드러운 애니메이션</td>
+</tr>
+</tbody>
+</table>
+<h3>개인적 성장</h3>
+<ol>
+<li>성능 최적화 전략: 초기에는 모든 영상을 로딩하거나 현재 영상만 로딩하는 극단적인 방법을 시도했지만, 5개 프리로딩 전략으로 사용자 경험과 메모리 효율의 최적 균형점을 찾았습니다. 이를 통해 성능 문제는 트레이드오프라는 것을 배웠습니다.</li>
+<li>AWS Cognito 활용: 처음으로 AWS 서비스를 사용하며 관리형 서비스의 강력함을 경험했습니다. 복잡한 인증 로직을 직접 구현하지 않고도 엔터프라이즈급 보안과 편의성을 동시에 얻을 수 있었습니다.</li>
+<li>기획 기여: 개발자로서 기술적 관점에서 게스트 로직의 필요성을 제안하고 반영되는 경험을 통해, 제품 기획에 기여하는 개발자의 역할을 배웠습니다.</li>
+<li>외주 프로젝트 경험: 처음으로 외주 프로젝트를 진행하며 클라이언트와의 효율적인 커뮤니케이션 방법을 배웠습니다. 명확한 역할 분담과 정기적인 진행 상황 공유가 프로젝트 성공의 핵심임을 체감했습니다.</li>
+<li>React Native 심화: Expo를 활용하여 2개월 만에 iOS/Android 크로스플랫폼 앱을 완성하며, 크로스플랫폼 개발의 효율성을 경험했습니다. 특히 Native Module을 활용한 영상 최적화를 통해 React Native의 한계를 극복하는 법을 배웠습니다.</li>
+</ol>
+</section>
  <a class="next" href="../cabinet/">다음 프로젝트　캐비넷 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
