@@ -263,3 +263,8 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
 }
 .demo-top{flex-wrap:wrap;gap:4px 10px}
 .demo-top small{white-space:nowrap}
+
+@media(max-width:460px){
+ .filters{flex-wrap:wrap;gap:6px}
+ .filters button{padding:9px 10px;font-size:13px}
+}

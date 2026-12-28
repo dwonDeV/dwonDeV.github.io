@@ -1,6 +1,6 @@
 import {diagram} from './flows.mjs'
 import {stories} from './stories.mjs'
-import {mark,portrait} from './artwork.mjs'
+import {portrait} from './artwork.mjs'
 import { projects } from './projects.mjs'
 import fs from 'node:fs'
 import {createHash} from 'node:crypto'
@@ -55,13 +55,16 @@ fs.writeFileSync(dir+'.nojekyll','')
 for(const f of ['favicon.svg','favicon.ico','apple-touch-icon.png','diagram.svg','style.css','profile.jpg','project.js'])fs.copyFileSync(f,dir+f)
 fs.copyFileSync('node_modules/highlight.js/styles/github-dark.min.css',dir+'code.css')
 const assetVersion=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0,10)
+const mark=fs.readFileSync('favicon.svg','utf8').trim().replace('<svg ', '<svg aria-hidden="true" ')
+const iconVersion=assetVersion('favicon.svg')
 const styleVersion=assetVersion('style.css')
 const scriptVersion=assetVersion('project.js')
 function page(title,desc,html,prefix=''){
-return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="icon" href="${prefix}favicon.ico" sizes="16x16 32x32 48x48"><link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css?v=${styleVersion}"><link rel="stylesheet" href="${prefix}code.css">
+return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="icon" href="${prefix}favicon.ico?v=${iconVersion}" sizes="16x16 32x32 48x48"><link rel="icon" href="${prefix}favicon.svg?v=${iconVersion}" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png?v=${iconVersion}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css?v=${styleVersion}"><link rel="stylesheet" href="${prefix}code.css">
 <header><a href="${prefix||'./'}">${mark}Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix||'./'}#how-i-work" lang="en">How I Work</a><a href="${prefix||'./'}#career">경력</a><a href="${prefix}notes/">Dwon’s Log</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
 <main>${html}</main><footer><a href="${prefix||'./'}">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>`
 }
+const projectIntro='발주부터 판매까지 업무와 재고를 연결하는 EPPO. 팀마다 다르게 부르는 개념을 용어사전에 정리하고, AI 에이전트 비프리가 답변의 근거를 찾는 과정을 소개합니다.'
 const rows=posts.map(([slug,title,cat],i)=>{
  const body=md.render(fs.readFileSync('posts/'+slug+'.md','utf8'))
  const next=posts[(i+1)%posts.length]
@@ -69,17 +72,18 @@ const rows=posts.map(([slug,title,cat],i)=>{
  fs.writeFileSync(dir+slug+'/index.html',page(title,descriptions[i],`
  <article><a href="../notes/">← Dwon’s Log</a><div class="label">${cat} / 0${i+1}</div><h1>${title}</h1>
  <section>${body}</section><a class="next" href="../${next[0]}/">다음 글 ↗　${next[1]}</a></article>`,'../'))
- return `<a class="row" href="../${slug}/" data-kind="${cat}"><small>0${i+1}</small><div><strong>${title}</strong><p>${descriptions[i]}</p></div><em>${cat}</em><b>↗</b></a>`
+ return {kind:cat,html:`<a class="row" href="../${slug}/" data-kind="${cat}"><small>0${i+1}</small><div><strong>${title}</strong><p>${descriptions[i]}</p></div><em>${cat}</em><b>↗</b></a>`}
 })
+rows.unshift({kind:"Project",html:`<a class="row" href="../projects/eppo/" data-kind="Project"><small>✳</small><div><strong>EPPO · 사람과 AI가 함께 쓰는 용어사전</strong><p>${projectIntro}</p></div><em>Project</em><b>↗</b></a>`})
 const orbit=`<svg viewBox="0 0 300 200" aria-hidden="true"><g transform="rotate(-22 150 100)" fill="none" stroke="#121f40">
 <circle cx="150" cy="100" r="68" fill="#ffcf44"/>
 ${[14,31,50].map(r=>`<ellipse cx="150" cy="100" rx="${r}" ry="68"/>`).join('')}
 <path d="M82 100h136M94 62h112M94 138h112"/>
 <ellipse cx="150" cy="100" rx="138" ry="29"/><circle cx="37" cy="117" r="8" fill="#ff8156"/></g><path fill="#254eda" d="M242 12l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z"/></svg>`
 fs.writeFileSync(dir+'notes/index.html',page('Dwon’s Log · 강두원','Dwon의 개발 학습 기록',`
-<div class="hero"><div><div class="label">THEORY &amp; TECHNIQUE</div><h1>Dwon’s Log</h1><p>직접 만들고, 궁금한 원리를 파고든 기록.</p></div>${orbit}</div>
-<nav>${['전체','Theory','Technique'].map((c,i)=>`<button aria-pressed="${!i}" data-kind="${i?c:''}">${['전체','이론','기술'][i]} ${i?posts.filter(p=>p[2]===c).length:posts.length}</button>`).join('')}</nav>
-${rows.join('')}
+<div class="hero"><div><div class="label">DEVELOPER LOG</div><h1>Dwon’s Log</h1><p>직접 만들고, 궁금한 원리를 파고든 기록.</p></div>${orbit}</div>
+<nav class="filters">${['전체','Theory','Technique','Project'].map((c,i)=>`<button aria-pressed="${!i}" data-kind="${i?c:''}">${['전체','이론','기술','프로젝트'][i]} ${i?rows.filter(row=>row.kind===c).length:rows.length}</button>`).join('')}</nav>
+${rows.map(row=>row.html).join('')}
 <script>
 document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===btn))
@@ -103,7 +107,7 @@ const libraryTerms=[
  ['반납일','반납 기한','반납 기한은 무슨 뜻인가요?', '빌린 책을 돌려줘야 하는 마지막 날이에요. 실제 날짜는 내 대출 기록에서 확인할 수 있어요.'],
  ['대출 연장','기간 연장','책을 더 오래 읽고 싶어요.', '이 도서관에서는 ‘대출 연장’이라고 불러요. 대출 기간을 늘려 반납일을 뒤로 미루는 절차예요.']
 ]
-const glossaryExample=`<div class="knowledge">
+const glossaryExample=`<div class="knowledge" id="glossary">
  <h2>사람과 AI가 함께 쓰는 용어사전</h2>
  <p>팀마다 같은 개념을 다르게 부릅니다. EPPO는 용어의 뜻과 다른 이름을 기록하고, 관련 개념을 그래프로 연결합니다. AI 에이전트 <strong>비프리</strong>도 이 사전을 조회해 질문에 답하고, 근거가 된 항목을 알려줍니다.</p>
  <div class="knowledge-example">
@@ -161,7 +165,7 @@ const work=projects.map(([slug,name,date,org,role,stack,summary,url],i)=>{
  const next=projects[(i+1)%projects.length]
  const path='projects/'+slug+'/'
  fs.mkdirSync(dir+path,{recursive:true})
- fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',summary,`
+ fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',slug==='eppo'?summary+'. '+projectIntro:summary,`
  <article class="case ${slug}">
  <div class="crumb"><a href="../../#projects">← Dwon’s Projects</a><small>PROJECT　${String(i+1).padStart(2,'0')} / ${projects.length}</small></div>
  <div class="case-top"><div><h1>${name}</h1><p>${summary}</p></div>
@@ -237,5 +241,5 @@ ${portrait}</div>
 ${archive.slice(previewCount).join('')}</details></div></div>
 
 <div class="block" id="log"><div class="heading"><h2>Dwon’s Log</h2><a href="notes/">전체 글 보기 ↗</a></div>
-${rows.slice(0,3).map(row=>row.replace('href="../','href="')).join('')}</div>
+${rows.slice(0,3).map(row=>row.html.replace('href="../','href="')).join('')}</div>
 <div class="block" id="contact"><h2>연락처와 채널</h2>${contacts}</div>`))

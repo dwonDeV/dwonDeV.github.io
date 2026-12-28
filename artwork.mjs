@@ -2,7 +2,6 @@ const ink='#121f40'
 const blue='#254eda'
 const paper='#fffdf5'
 const star=(x,y,r,fill=ink)=>`<path transform="translate(${x} ${y}) scale(${r/20})" fill="${fill}" stroke="none" d="M0-20Q2-2 20 0Q2 2 0 20Q-2 2-20 0Q-2-2 0-20"/>`
-export const mark=`<svg aria-hidden="true" viewBox="0 0 50 50" fill="${blue}">${Array.from({length:6},(_,i)=>`<rect transform="rotate(${i*30} 25 25)" x="21" y="2" width="8" height="46" rx="2"/>`).join('')}</svg>`
 export const portrait=`<div class="portrait" role="img" aria-label="강두원 프로필 사진">
 <svg viewBox="0 0 470 424" aria-hidden="true">
 <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="${blue}" opacity=".23"/></pattern>
