@@ -1,6 +1,6 @@
 // 공개용 요약만 관리한다. 첫 세 항목은 홈페이지 대표 프로젝트다.
 export const projects = [
- ["eppo","EPPO","2026.07 - 현재","이공이공","Software Engineer","TypeScript · Next.js · NestJS · PostgreSQL","업무만 하면 재고가 알아서 관리되는 시스템"],
+ ["eppo","EPPO","2026.07 - 현재","이공이공","Software Engineer · 3인 팀","TypeScript · Next.js · NestJS · PostgreSQL","업무만 하면 재고가 알아서 관리되는 시스템"],
  ["pawpawnut-biz","포포넛 비즈니스","2025.02 – 2025.11","IBRDOS","개발 팀장","Next.js · Node.js · MySQL · AWS","반려동물 미용실·호텔·유치원의 전화 예약을 관리하는 서비스"],
  ["relay","Relay","2026.12 – 현재","개인","기획·디자인·개발","Electron · Node.js · Swift · macOS","Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱","https://github.com/dwonDeV/relay"],
  ["supplmarket","슈플마켓","2024.03 – 2025.11","IBRDOS","개발 팀장","Next.js · Node.js · AWS · MySQL","인플루언서별 판매와 정산을 관리하는 공동구매 쇼핑몰","https://supplmarket.com"],

@@ -87,7 +87,7 @@ document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
 
 const title='일을 쉽게 만드는 체계화 전문가'
 const highlights={
- eppo:{role:'Software Engineer',result:'입출고 내역으로 재고를 갱신하고, 엑셀과 PDF에서 유통기한을 자동으로 읽어 오도록 했습니다.'},
+ eppo:{result:'입출고 내역으로 재고를 갱신하고, 엑셀과 PDF에서 유통기한을 자동으로 읽어 오도록 했습니다.'},
  'pawpawnut-biz':{role:'개발 팀장 · 개발자 4명',result:'AI가 통화 내용을 예약 초안으로 정리하고 업주가 확인해 확정하는 기능을 출시했습니다.'},
  relay:{role:'1인 기획·디자인·개발',result:'스티커에서 할 일을 누르면 원래 대화로 작업이 전달되도록 구현하고 공개 베타를 배포했습니다.'}
 }
@@ -148,7 +148,7 @@ ${media(slug,name,files,images)}
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>
  <script src="../../project.js" defer></script>`,'../../'))
  if(highlights[slug]){
-  const {role:position,result}=highlights[slug]
+  const {role:position=role,result}=highlights[slug]
   return `<a class="work ${slug}" href="${path}">
    <div class="cover"><img src="${logo}" alt=""><div><small>${date}</small><strong>${name}</strong></div></div>
    <p class="purpose">${summary}</p>
