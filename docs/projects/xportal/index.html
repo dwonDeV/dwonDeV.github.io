@@ -2,10 +2,14 @@
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">Dwon’s Projects</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
  <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 16</div>
+ <div class="label">PROJECT / 17</div>
  <h1>엑스포탈</h1><h2>사내 일정과 비용 정산, 전자결재를 관리하는 업무 시스템</h2>
  <div class="facts">엑스코어시스템　·　2021.04 – 2022.06<br>백엔드·인프라<br>Java · Spring · MySQL · Jenkins</div>
- <section><div class="gallery"><a href="../../media/xportal/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/xportal/0.webp" alt="엑스포탈 대표 이미지"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>휴가를 신청하면 결재를 받고, 승인된 일정을 팀에 공유해야 합니다. 엑스포탈은 이렇게 여러 화면과 문서에 흩어져 있던 휴가 신청, 비용 정산, 문서 발급, 일정 공유를 하나의 사내 업무 플랫폼에 모았습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술 (Tech Stack)</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
+ <div class="gallery"><a href="../../media/xportal/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/xportal/0.webp" alt="엑스포탈 대표 이미지"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>각각의 화면에서 관리하던 일정을 통합 캘린더로 재설계하고 비용 정산과 문서 발급 절차를 전산화했습니다.</p><p>직급과 직책, 소속 부서에 따라 접근할 수 있는 기능을 구분하고 문서 요청부터 결재와 발급까지 이어지는 절차를 구현했습니다.</p>
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용</a><a href="#part-2">사용 기술 (Tech Stack)</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><ul>
+
+ <h2 id="part-1">인원 및 역할</h2><ul>
 <li>총 인원: 6명 → 2명</li>
 <li>나의 역할: 백엔드 메인 개발 및 인프라 개선 (팀원)</li>
 </ul>
@@ -49,7 +54,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="part-1">수행 내용</h2><h3>1. 동적 확장형 통합 캘린더 시스템 구축</h3>
+<h2 id="part-2">수행 내용</h2><h3>1. 동적 확장형 통합 캘린더 시스템 구축</h3>
 <p>기존에 휴가, 행사, 업무 일정이 별도로 관리되어 발생하던 데이터 파편화 문제를 해결했습니다.</p>
 <ul>
 <li>동적 카테고리 관리: 관리자가 DB를 통해 새로운 일정 유형(예: 재택근무, 교육 등)을 자유롭게 추가/삭제할 수 있도록 메타데이터 기반의 설계를 도입했습니다.</li>
@@ -66,7 +71,7 @@
 <li>문서 관리 시스템: 공문서 업로드/다운로드 기능을 개발하고, 운영지원본부와의 연동을 통해 수동 전달 과정을 자동화했습니다.</li>
 <li>CI/CD 파이프라인: Jenkins를 도입하여 코드 커밋 시 자동 빌드 및 개발/운영 서버 배포 환경을 구축, 휴먼 에러를 방지했습니다.</li>
 </ul>
-<h2 id="part-2">사용 기술 (Tech Stack)</h2><h3>Backend &amp; Language</h3>
+<h2 id="part-3">사용 기술 (Tech Stack)</h2><h3>Backend &amp; Language</h3>
 <ul>
 <li>Java 8 / Spring Framework: 객체지향 원칙을 준수하는 견고한 서버 아키텍처 구축</li>
 <li>MySQL: 정규화된 DB 설계를 통한 데이터 무결성 확보 및 대용량 이력 관리</li>
@@ -81,7 +86,7 @@
 <li>Jenkins: 빌드 및 배포 프로세스 자동화 (CI/CD)</li>
 <li>Git: 브랜치 전략을 활용한 코드 형상 관리 및 협업</li>
 </ul>
-<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
+<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
 <ul>
 <li>유연한 데이터 모델링: 하드코딩된 일정을 동적 관리 방식으로 전환하여 유지보수 비용을 대폭 절감.</li>
 <li>배포 안정성: Jenkins 도입 후 수동 배포 대비 배포 소요 시간을 50% 이상 단축하고 롤백 안정성 확보.</li>

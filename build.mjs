@@ -81,13 +81,13 @@ document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
 })
 </script>`,'../'))
 
-const title='일을 쉽게 만드는 개발자'
+const title='일을 쉽게 만드는 체계화 전문가'
 const contacts=`<div class="links socials">
 <a href="mailto:dowon.kang95@gmail.com">dowon.kang95@gmail.com ↗</a>
 <a href="https://github.com/dwonDeV">GitHub ↗</a>
 <a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
 <a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
-function projectContent(slug,name){
+function projectContent(slug,name,problem,solution,url){
  const dir='media/'+slug+'/'
  const files=fs.readdirSync('docs/'+dir).sort((a,b)=>parseInt(a)-parseInt(b))
  const images=files.map((f,i)=>`<a href="../../${dir+f}" target="_blank" rel="noopener"><img loading="lazy" src="../../${dir+f}" alt="${name} ${i?'프로젝트 화면 '+i:'대표 이미지'}"></a>`)
@@ -111,12 +111,18 @@ function projectContent(slug,name){
   const [heading,...lines]=s.split('\n')
   return {heading,body:md.render(lines.join('\n')),anchor:'part-'+i}
  })
+ const overview=chapters.shift()
  const toc=chapters.map(c=>`<a href="#${c.anchor}">${c.heading}</a>`).join('')
  const body=chapters.map(c=>`<h2 id="${c.anchor}">${c.heading}</h2>${c.body}`).join('')
- return {cover:`<div class="cover ${slug}"><img src="${dir+files[0]}" alt=""></div>`,gallery,details:`<nav class="toc" aria-label="프로젝트 목차">${toc}</nav>${body}`}
+ return {cover:`<div class="cover ${slug}"><img src="${dir+files[0]}" alt=""></div>`,details:`
+ <h2 class="overview">${overview.heading}</h2>${overview.body}
+ <nav class="toc" aria-label="프로젝트 목차">${toc}</nav>
+ ${gallery}<p>${problem}</p><p>${solution}</p>
+${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}
+ ${body}` }
 }
 const work=projects.map(([slug,name,date,org,role,stack,summary,problem,solution,url],i)=>{
- const {cover,gallery,details}=projectContent(slug,name)
+ const {cover,details}=projectContent(slug,name,problem,solution,url)
  const next=projects[(i+1)%projects.length]
  const path='projects/'+slug+'/'
  fs.mkdirSync(dir+path,{recursive:true})
@@ -125,16 +131,16 @@ const work=projects.map(([slug,name,date,org,role,stack,summary,problem,solution
  <div class="label">PROJECT / ${String(i+1).padStart(2,'0')}</div>
  <h1>${name}</h1><h2>${summary}</h2>
  <div class="facts">${org}　·　${date}<br>${role}<br>${stack}</div>
- <section>${gallery}<p>${problem}</p><p>${solution}</p>
- ${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}${details}</section>
+ <section>${details}</section>
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>`,'../../'))
  return `<a class="work" href="${path}">${i<3?cover:''}<small>${date}</small><strong>${name}</strong>
- <p>${summary}</p><div>${role}　↗</div></a>`
+ <p>${summary}</p><div class="work-link"><span>${role}</span><b>상세 보기 ↗</b></div></a>`
 })
-fs.writeFileSync(dir+'index.html',page(title,'Dwon’s Projects · Dwon’s Log · 강두원',`
-<div class="intro"><div class="lead"><div class="label">강두원　/　BACKEND DEVELOPER</div>
-<h1>일을 <span>쉽게</span> 만드는 개발자</h1>
-<p>천문우주학을 공부하고, 지금은 코드를 씁니다.<br>반복되는 일을 줄이는 서비스를 만듭니다.</p>
+fs.writeFileSync(dir+'index.html',page(title,'강두원 · Systems Thinker. 복잡한 일에서 규칙을 찾고 사람들이 더 쉽게 행동할 수 있는 시스템을 만듭니다.',`
+<div class="intro"><div class="lead"><div class="label">강두원　/　SYSTEMS THINKER</div>
+<h1>일을 <span>쉽게</span> 만드는 <b>체계화 전문가</b></h1>
+<div class="about"><p>공공기관 시스템부터 AI·IoT, 이커머스, 모바일 앱, SaaS까지 다양한 분야에서 서비스의 기획부터 개발, 운영까지 맡아 왔습니다.</p>
+<p>복잡한 일에서 규칙을 찾고, 흩어진 정보를 연결해 사람들이 원하는 일을 더 쉽게 해낼 수 있도록 돕습니다.</p></div>
 <div class="links actions"><a href="#projects">Dwon’s Projects <b>↓</b></a><a href="notes/">Dwon’s Log ↗</a></div></div>
 ${portrait}</div>
 <div class="block" id="projects"><div class="heading"><h2>Dwon’s Projects</h2><a href="#archive">다른 프로젝트 ${work.length-3}개 ↓</a></div>
@@ -145,14 +151,18 @@ ${portrait}</div>
 ${rows.slice(0,3).map(row=>row.replace('href="../','href="')).join('')}</div>
 <div class="block bio" id="career"><div><h2>경력</h2>
 <h3>이공이공 · Software Engineer</h3><small>2026.07 - 현재</small>
-<p><strong>EPPO</strong>는 ‘업무만 하면 재고가 알아서 관리되는 시스템’입니다. 입출고 업무를 처리하면 상품별 재고와 이동 이력이 자동으로 갱신되고, 유통기한별로 출고 가능한 수량을 확인할 수 있도록 개발하고 있습니다.</p>
+<p><a class="out" href="projects/eppo/">EPPO</a>는 ‘업무만 하면 재고가 알아서 관리되는 시스템’입니다. 입출고 업무를 처리하면 상품별 재고와 이동 이력이 자동으로 갱신되고, 유통기한별로 출고 가능한 수량을 확인할 수 있도록 개발하고 있습니다.</p>
 <p><strong>사내 AI 전환(AX)</strong>을 주도하고 있습니다. 비개발자가 자신의 업무를 조사·기획·검토로 나누고, AI에 맡길 일과 직접 판단할 일을 구분하도록 교육을 설계합니다. 반복 업무의 절차와 예외를 문서화해 팀이 함께 활용하는 방법도 다룹니다.</p>
 <h3>IBRDOS · 개발 팀장</h3><small>2023.05 – 2025.11</small>
 <p>공동구매 쇼핑몰과 반려동물 예약 서비스를 기획하고 개발팀을 이끌었습니다. 웹과 앱 개발부터 배포 자동화까지 맡았습니다.</p>
 <h3>엑스코어시스템 · 책임 개발자</h3><small>2021.04 – 2023.02</small>
 <p>사내 업무 시스템과 공공기관 서비스를 개발하고, 현장 장비에 들어가는 비전 센서 두 종류를 만들었습니다.</p></div>
-<div><h2>사용해 본 기술</h2>
-<h3>언어와 프레임워크</h3><p>Java, JavaScript, TypeScript, Python, Spring, Node.js, NestJS, React, React Native, Next.js, Expo</p>
-<h3>데이터베이스</h3><p>MySQL, MariaDB, Oracle, MongoDB, Redis, SQLite</p>
-<h3>인프라와 도구</h3><p>AWS, GCP, Jenkins, Docker, Vercel, Cloudflare, OpenCV</p></div></div>
+<div id="how-i-work"><h2>How I Work</h2>
+<ol>
+<li><h3>관찰합니다.</h3><p>사람들이 어디서 멈추고 무엇을 건너뛰는지 봅니다. <a href="projects/fuel-log/">주유기록</a>에서는 운전자들이 자주 비워 두는 주행거리 입력란에 주목했습니다.</p></li>
+<li><h3>분해합니다.</h3><p>복잡한 일을 작은 단계로 나누고 사용자가 직접 할 일을 가려냅니다. <a href="projects/planet-palette/">플래닛팔레트</a>에서는 사진만 고르면 색을 뽑고 행성을 만드는 과정을 눈앞에서 볼 수 있습니다.</p></li>
+<li><h3>체계화합니다.</h3><p>흩어진 정보가 어떻게 이어지는지 정리합니다. <a href="projects/supplmarket/">슈플마켓</a>에서는 고객의 결제 한 건을 상품별 배송과 정산 내역까지 연결했습니다.</p></li>
+<li><h3>자동화합니다.</h3><p>반복되는 일은 시스템에 맡기고 중요한 판단은 사람에게 남깁니다. <a href="projects/pawpawnut-biz/">포포넛 비즈니스</a>에서는 AI가 통화 내용으로 예약 초안을 만들고 매장 주인이 확인해 확정합니다.</p></li>
+<li><h3>진화시킵니다.</h3><p>제가 일하는 방식도 꾸준히 개선합니다. 여러 AI와 동시에 일하다가 할 일을 놓치곤 해서, 대화별로 작업을 관리하는 <a href="projects/relay/">Relay</a>를 만들었습니다.</p></li>
+</ol></div></div>
 <div class="block" id="contact"><h2>연락처와 채널</h2>${contacts}</div>`))

@@ -2,10 +2,14 @@
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">Dwon’s Projects</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
  <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 13</div>
+ <div class="label">PROJECT / 14</div>
  <h1>캐비넷</h1><h2>헬스장 회원과 수업 예약을 관리하는 앱</h2>
  <div class="facts">IBRDOS　·　2023.05 – 2023.07<br>모바일 앱 개발<br>React Native · TypeScript · Expo</div>
- <section><div class="gallery"><a href="../../media/cabinet/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/cabinet/0.webp" alt="캐비넷 대표 이미지"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>헬스장에서 종이와 별도 장부로 관리하던 회원 정보, 출결, 수업 예약, 결제 확인을 하나의 앱에 모으는 프로젝트였습니다. 회원 프로필에서 수업 일정으로 이어지는 주요 화면을 Android와 iOS에서 함께 사용할 수 있도록 개발했습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술 (Tech Stack)</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
+ <div class="gallery"><a href="../../media/cabinet/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/cabinet/0.webp" alt="캐비넷 대표 이미지"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>오프라인으로 관리하던 회원 정보와 수업 일정을 모바일에서 확인할 수 있는 앱을 개발했습니다.</p><p>회원 가입과 프로필 관리, 수업 예약 목록을 공통 컴포넌트로 구현해 Android와 iOS에서 함께 사용했습니다. 프로젝트는 출시 전 중단됐습니다.</p>
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용</a><a href="#part-2">사용 기술 (Tech Stack)</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><ul>
+
+ <h2 id="part-1">인원 및 역할</h2><ul>
 <li>총 인원: 2명</li>
 <li>나의 역할: 프론트엔드 및 앱 개발 팀원</li>
 </ul>
@@ -49,7 +54,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="part-1">수행 내용</h2><h3>1. Zero-Base에서 시작한 React Native 생태계 정복</h3>
+<h2 id="part-2">수행 내용</h2><h3>1. Zero-Base에서 시작한 React Native 생태계 정복</h3>
 <p>프로젝트 시작 당시 React 경험이 전무했으나, 실무 투입과 동시에 학습을 병행하여 빠른 속도로 앱 아키텍처를 이해하고 코드를 작성했습니다.</p>
 <ul>
 <li>Component-Driven Development: 재사용 가능한 공통 컴포넌트(Button, Input, Card 등)를 설계하여 개발 속도를 높였습니다.</li>
@@ -66,7 +71,7 @@
 <ul>
 <li>Type Safety: API 응답 데이터에 대한 타입을 선언하여 Null Safety를 확보하고 자동 완성을 통한 개발 생산성을 향상시켰습니다.</li>
 </ul>
-<h2 id="part-2">사용 기술 (Tech Stack)</h2><h3>Mobile Framework</h3>
+<h2 id="part-3">사용 기술 (Tech Stack)</h2><h3>Mobile Framework</h3>
 <ul>
 <li>React Native: 단일 코드베이스로 iOS와 Android를 동시 지원하는 크로스 플랫폼 프레임워크</li>
 <li>Expo: 개발 효율성 극대화 및 빠른 프로토타이핑을 위한 빌드/배포 자동화 툴</li>
@@ -76,7 +81,7 @@
 <li>TypeScript: 정적 타입을 도입하여 개발 단계에서의 런타임 에러 최소화 및 협업 효율 증대</li>
 <li>React Hooks: <code>useState</code>, <code>useEffect</code>, <code>useMemo</code> 등을 활용한 함수형 컴포넌트 중심의 상태 관리</li>
 </ul>
-<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
+<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
 <ul>
 <li>러닝 커브의 극복: 단 2개월 만에 React 및 TypeScript 기반의 앱 개발 역량을 확보하여 프로젝트의 실질적인 진행을 주도함.</li>
 <li>컴포넌트 중심 설계: 원칙 없는 개발이 아닌, Atomic Design 패턴을 참고한 컴포넌트 구조화를 시도하여 유지보수가 용이한 코드를 작성함.</li>

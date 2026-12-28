@@ -1,0 +1,39 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EPPO · 강두원</title><meta property="og:title" content="EPPO · 강두원"><meta property="og:description" content="업무만 하면 재고가 알아서 관리되는 시스템"><meta name="description" content="업무만 하면 재고가 알아서 관리되는 시스템"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="../../code.css">
+<header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">Dwon’s Projects</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
+<main>
+ <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
+ <div class="label">PROJECT / 01</div>
+ <h1>EPPO</h1><h2>업무만 하면 재고가 알아서 관리되는 시스템</h2>
+ <div class="facts">이공이공　·　2026.07 - 현재<br>Software Engineer<br>TypeScript · Next.js · NestJS · PostgreSQL</div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>상품을 발주하고 창고에서 받아 고객에게 보내는 동안 같은 상품을 여러 사람이 다룹니다. 창고를 떠났지만 아직 도착하지 않은 상품, 같은 품목이지만 유통기한이 다른 상품을 구별해야 다음 사람이 출고 가능한 수량을 알 수 있습니다.</p>
+<p>EPPO에서는 담당자가 평소처럼 업무를 처리하면 그 기록을 바탕으로 재고의 위치와 수량이 달라집니다. 수량이 달라진 이유가 궁금할 때는 해당 상품의 이동 이력에서 원래 업무까지 거슬러 올라갈 수 있습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">맡은 일</a><a href="#part-2">업무와 재고를 연결하는 방법</a><a href="#part-3">검증과 피드백</a></nav>
+ <div class="gallery"><a href="../../media/eppo/0.png" target="_blank" rel="noopener"><img loading="lazy" src="../../media/eppo/0.png" alt="EPPO 대표 이미지"></a></div>
+ <script>
+ const gallery=document.querySelector('.gallery')
+ const slides=Array.from(gallery.children)
+ const browse=document.querySelector('.browse')
+ if(browse){const layout=new ResizeObserver(()=>{browse.querySelector('div').hidden=gallery.scrollWidth<=gallery.clientWidth});layout.observe(gallery);slides.forEach(slide=>layout.observe(slide))}
+ document.querySelectorAll('[data-step]').forEach(button=>button.onclick=()=>{
+   const closest=slides.reduce((a,b)=>Math.abs(a.offsetLeft-gallery.scrollLeft)<Math.abs(b.offsetLeft-gallery.scrollLeft)?a:b)
+   const step=Number(button.dataset.step)
+   const atEnd=gallery.scrollWidth-gallery.clientWidth-gallery.scrollLeft<2
+   const next=step>0&&atEnd?0:slides.indexOf(closest)+step
+   gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
+ })
+ </script><p>예를 들어 창고에서 출고를 기록하면 해당 수량이 이동 중인 재고로 바뀝니다. 도착지에서 입고를 확인하면 새 창고의 재고로 이어집니다.</p><p>담당자는 출고와 입고를 처리하는 것만으로 두 창고의 재고를 갱신할 수 있습니다.</p>
+
+ <h2 id="part-1">맡은 일</h2><p>이공이공에서 Software Engineer로 일하며 물류 담당자의 업무를 관찰하고, 발주·출고·운송 화면과 재고 처리 로직을 개발합니다. 담당자가 실제로 사용하는 문서와 작업 순서를 살펴보고, 반복 입력을 줄일 수 있는 지점을 찾습니다.</p>
+<h2 id="part-2">업무와 재고를 연결하는 방법</h2><h3>같은 상품이라도 출고 조건은 다릅니다</h3>
+<p>같은 품목이 여러 번 입고되면 유통기한과 남은 수량이 달라집니다. 입고 단위로 이력을 관리하면서 담당자가 재고를 조정할 때는 품목과 유통기한을 기준으로 수량을 확인할 수 있게 했습니다.</p>
+<h3>문서에 있는 정보는 다시 입력하지 않습니다</h3>
+<p>패킹리스트에 이미 적혀 있는 유통기한을 사람이 찾아 옮기던 과정을 줄였습니다. 엑셀이나 PDF를 올리면 문서에서 날짜를 찾아 입력란에 채웁니다. 담당자는 원본과 비교해 수정한 뒤 저장합니다.</p>
+<h3>실제 출항과 시스템 입력의 순서가 다를 수 있습니다</h3>
+<p>화물이 이미 출발한 뒤 오더가 스케줄에 연결되지 않았다는 사실을 발견하는 경우가 있습니다. 이때 과거의 출항 기록을 되돌리면 다른 오더에도 영향을 줄 수 있습니다.</p>
+<p>평소에는 출항한 스케줄을 숨기되, 조정 권한이 있는 담당자는 지난 스케줄을 다시 찾아 누락된 오더를 연결할 수 있게 했습니다. 기존 출항 실적을 보존하면서 연결 관계만 바로잡을 수 있습니다.</p>
+<h2 id="part-3">검증과 피드백</h2><p>수량을 추가하고 수정한 뒤 삭제하면 처음의 재고로 돌아오는지 확인합니다. 화면을 새로 열어도 이동 이력과 합계가 일치하는지, 권한이 다른 사용자에게도 필요한 정보와 작업만 보이는지 점검합니다.</p>
+<p>운영에 반영한 뒤에는 요청한 동료에게 어느 화면에서 무엇을 할 수 있는지 안내합니다. 다음에 같은 일이 생겼을 때 담당자가 직접 처리할 수 있는지가 기준입니다.</p>
+</section>
+ <a class="next" href="../pawpawnut-biz/">다음 프로젝트　포포넛 비즈니스 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

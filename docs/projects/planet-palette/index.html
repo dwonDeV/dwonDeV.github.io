@@ -5,7 +5,11 @@
  <div class="label">PROJECT / 05</div>
  <h1>플래닛팔레트</h1><h2>여행 사진의 색으로 나만의 태양계를 만드는 웹 서비스</h2>
  <div class="facts">개인　·　2026.05 – 현재<br>기획·디자인·개발<br>Next.js · TypeScript · Supabase · Vercel</div>
- <section><div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/planet-palette/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/planet-palette/0.webp" alt="플래닛팔레트 대표 이미지"></a><a href="../../media/planet-palette/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/planet-palette/1.webp" alt="플래닛팔레트 프로젝트 화면 1"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>사진 한 장은 행성이 되고, 여러 장은 태양계가 됩니다. 사진 속에서 대표 색을 찾고 그 색이 모여 행성이 되는 과정을 화면에서 볼 수 있습니다. 가입 없이 바로 만들어 보고, 로그인하면 내 태양계를 저장하거나 링크로 공유할 수 있습니다. 움직이는 배경화면으로 간직하고 싶을 때는 영상으로 내보낼 수도 있습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술</a></nav>
+ <div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/planet-palette/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/planet-palette/0.webp" alt="플래닛팔레트 대표 이미지"></a><a href="../../media/planet-palette/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/planet-palette/1.webp" alt="플래닛팔레트 프로젝트 화면 1"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>여행지에서 찍은 사진마다 고유한 색이 있습니다. 그 색을 행성으로 바꾸고, 사진이 쌓이면 하나의 태양계가 되도록 기획했습니다.</p><p>행성과 궤도의 움직임을 디자인하고 브라우저에서 오디오와 영상을 만드는 기능을 구현했습니다. Supabase에서 사용자 인증과 사진 저장을 처리하고 사용자별 데이터 접근 권한을 설정했습니다.</p>
- <a class="out" href="https://planetpalette.vercel.app/">서비스에서 보기 ↗</a><nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용</a><a href="#part-2">사용 기술</a></nav><h2 id="part-0">인원 및 역할</h2><p>1인 프로젝트 — 기획·디자인·개발·배포·마케팅 전부 담당</p>
+<a class="out" href="https://planetpalette.vercel.app/">서비스에서 보기 ↗</a>
+ <h2 id="part-1">인원 및 역할</h2><p>1인 프로젝트 — 기획·디자인·개발·배포·마케팅 전부 담당</p>
 <table>
 <thead>
 <tr>
@@ -50,7 +55,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="part-1">수행 내용</h2><h3>버전별 히스토리</h3>
+<h2 id="part-2">수행 내용</h2><h3>버전별 히스토리</h3>
 <p>v1 (2026.05) - 출시</p>
 <ul>
 <li>사진 색 분석 → 행성 → 태양계 생성</li>
@@ -76,7 +81,7 @@
 <p><code>OfflineAudioContext</code>로 오디오 렌더링 → WebCodecs <code>AudioEncoder</code>(AAC) 인코딩 → <code>mp4-muxer</code>로 영상 트랙과 합쳐 MP4에 배경음악을 담았습니다.</p>
 <h3>4. 렌더러 이원화, 진실의 출처는 하나</h3>
 <p>화면은 SVG, 저장물은 Canvas로 렌더러가 나뉘지만, 링 반지름·색 순서 상수를 <code>planetGenerator</code> 한 곳으로 통합해 화면과 저장 결과가 항상 일치하도록 했습니다.</p>
-<h2 id="part-2">사용 기술</h2><h3>개발 스택</h3>
+<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
 <pre><code>// Frontend
 Next.js 15 (App Router) + React + TypeScript
 Tailwind CSS v4

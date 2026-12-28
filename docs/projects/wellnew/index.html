@@ -2,10 +2,14 @@
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">Dwon’s Projects</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
  <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 09</div>
+ <div class="label">PROJECT / 10</div>
  <h1>웰뉴</h1><h2>가구 브랜드를 소개하는 반응형 웹사이트</h2>
  <div class="facts">IBRDOS　·　2024.05 – 2024.12<br>프론트엔드 개발<br>Nuxt.js · Vue · GSAP</div>
- <section><div class="browse"><strong>프로젝트 이미지 · 4</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/wellnew/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/0.webp" alt="웰뉴 대표 이미지"></a><a href="../../media/wellnew/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/1.webp" alt="웰뉴 프로젝트 화면 1"></a><a href="../../media/wellnew/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/2.webp" alt="웰뉴 프로젝트 화면 2"></a><a href="../../media/wellnew/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/3.webp" alt="웰뉴 프로젝트 화면 3"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>의자 제조사 웰뉴의 제품과 계열사를 소개하는 웹사이트입니다. 방문자가 페이지를 아래로 스크롤하면 제품이 가로로 펼쳐지고, 영상에 맞춰 브랜드 로고가 바뀝니다. 휴대폰에서도 같은 순서로 브랜드와 제품을 둘러볼 수 있습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">주요 구현 과정</a><a href="#part-3">사용 기술</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
+ <div class="browse"><strong>프로젝트 이미지 · 4</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/wellnew/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/0.webp" alt="웰뉴 대표 이미지"></a><a href="../../media/wellnew/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/1.webp" alt="웰뉴 프로젝트 화면 1"></a><a href="../../media/wellnew/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/2.webp" alt="웰뉴 프로젝트 화면 2"></a><a href="../../media/wellnew/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/wellnew/3.webp" alt="웰뉴 프로젝트 화면 3"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>디자이너와 두 명이 한 팀으로 기업 홈페이지의 10개 페이지를 개발했습니다. 휴대폰부터 데스크톱까지 화면 크기에 맞춰 제품을 볼 수 있게 구성했습니다.</p><p>GSAP으로 스크롤에 반응하는 화면 전환과 캐러셀을 구현했습니다. 검색 엔진이 페이지 내용을 읽을 수 있도록 Nuxt.js의 서버 렌더링을 적용했습니다.</p>
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">주요 구현 과정</a><a href="#part-2">사용 기술</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><p>총 2명 (디자이너 1명 + 개발자 1명)</p>
+
+ <h2 id="part-1">인원 및 역할</h2><p>총 2명 (디자이너 1명 + 개발자 1명)</p>
 <p>내 역할: 프론트엔드 개발자</p>
 <table>
 <thead>
@@ -57,13 +62,13 @@
 <li>클라이언트와 직접 디자인 방향 논의</li>
 <li>반복적인 피드백 반영</li>
 </ul>
-<h2 id="part-1">주요 구현 과정</h2><h3>스크롤로 둘러보는 제품</h3>
+<h2 id="part-2">주요 구현 과정</h2><h3>스크롤로 둘러보는 제품</h3>
 <p>GSAP ScrollTrigger로 세로 스크롤 위치에 맞춰 제품이 가로로 이동하도록 구현했습니다.</p>
 <h3>영상과 로고의 동기화</h3>
 <p>캐러셀에서 제품이 전환될 때 영상과 브랜드 로고가 함께 바뀌도록 연결했습니다. 영상 로딩 시간이 달라도 선택된 항목과 일치하도록 조정했습니다.</p>
 <h3>검색과 반응형 화면</h3>
 <p>Nuxt.js 서버 렌더링으로 페이지별 메타 정보를 제공하고 모바일과 태블릿, 데스크톱에 맞춰 제품 이미지와 문구 배치를 바꿨습니다.</p>
-<h2 id="part-2">사용 기술</h2><pre><code>// Frontend Framework
+<h2 id="part-3">사용 기술</h2><pre><code>// Frontend Framework
 Vue 3 + TypeScript
 Nuxt.js 3 (SSR)
 
@@ -84,7 +89,7 @@ SSR (Server-Side Rendering)
 Meta Tags
 Sitemap
 </code></pre>
-<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>

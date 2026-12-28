@@ -5,7 +5,11 @@
  <div class="label">PROJECT / 04</div>
  <h1>Relay</h1><h2>Codex와 Claude Code에 맡긴 일을 대화별로 관리하는 Mac 앱</h2>
  <div class="facts">개인　·　2026.12 – 현재<br>기획·디자인·개발<br>Electron · Node.js · Swift · macOS</div>
- <section><div class="browse"><strong>프로젝트 이미지 · 10</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/relay/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/0.webp" alt="Relay 대표 이미지"></a><a href="../../media/relay/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/1.webp" alt="Relay 프로젝트 화면 1"></a><a href="../../media/relay/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/2.webp" alt="Relay 프로젝트 화면 2"></a><a href="../../media/relay/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/3.webp" alt="Relay 프로젝트 화면 3"></a><a href="../../media/relay/4.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/4.webp" alt="Relay 프로젝트 화면 4"></a><a href="../../media/relay/5.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/5.webp" alt="Relay 프로젝트 화면 5"></a><a href="../../media/relay/6.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/6.webp" alt="Relay 프로젝트 화면 6"></a><a href="../../media/relay/7.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/7.webp" alt="Relay 프로젝트 화면 7"></a><a href="../../media/relay/8.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/8.webp" alt="Relay 프로젝트 화면 8"></a><a href="../../media/relay/9.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/9.webp" alt="Relay 프로젝트 화면 9"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>처음 제 Mac에서 불러온 Codex 대화는 48개였습니다. 답변이 도착했다는 표시만으로는 한 대화에 맡긴 여러 일 중 무엇이 끝났는지 알기 어려웠습니다. Relay는 대화를 스티커 한 장으로 보여줍니다. 다른 앱에서 일하는 중에도 남은 일을 확인하고, 원래 대화에 다음 작업을 보낼 수 있습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술</a><a href="#part-4">기술적 의사결정 과정</a><a href="#part-5">프로젝트 성과 및 회고</a></nav>
+ <div class="browse"><strong>프로젝트 이미지 · 10</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/relay/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/0.webp" alt="Relay 대표 이미지"></a><a href="../../media/relay/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/1.webp" alt="Relay 프로젝트 화면 1"></a><a href="../../media/relay/2.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/2.webp" alt="Relay 프로젝트 화면 2"></a><a href="../../media/relay/3.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/3.webp" alt="Relay 프로젝트 화면 3"></a><a href="../../media/relay/4.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/4.webp" alt="Relay 프로젝트 화면 4"></a><a href="../../media/relay/5.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/5.webp" alt="Relay 프로젝트 화면 5"></a><a href="../../media/relay/6.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/6.webp" alt="Relay 프로젝트 화면 6"></a><a href="../../media/relay/7.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/7.webp" alt="Relay 프로젝트 화면 7"></a><a href="../../media/relay/8.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/8.webp" alt="Relay 프로젝트 화면 8"></a><a href="../../media/relay/9.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/relay/9.webp" alt="Relay 프로젝트 화면 9"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>여러 대화에 작업을 맡기면 어떤 대화에서 무엇을 기다리고 있었는지 놓치기 쉽습니다. 대화마다 할 일을 스티커로 붙이고 데스크톱에서 진행 상황을 볼 수 있도록 만들었습니다.</p><p>스티커를 떼어 별도 창으로 옮기거나 다시 합칠 수 있습니다. 대화별로 Markdown 파일을 관리하고, 할 일을 실행하면 원래 대화에 전달한 뒤 돌아온 응답을 해당 항목과 연결합니다.</p>
- <a class="out" href="https://github.com/dwonDeV/relay">GitHub에서 보기 ↗</a><nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용</a><a href="#part-2">사용 기술</a><a href="#part-3">기술적 의사결정 과정</a><a href="#part-4">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
+<a class="out" href="https://github.com/dwonDeV/relay">GitHub에서 보기 ↗</a>
+ <h2 id="part-1">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
 <table>
 <thead>
 <tr>
@@ -50,7 +55,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="part-1">수행 내용</h2><h3>버전별 히스토리</h3>
+<h2 id="part-2">수행 내용</h2><h3>버전별 히스토리</h3>
 <ul>
 <li>v0.3.23　Codex 대화별 스티커와 개별 실행을 담은 첫 공개 베타</li>
 <li>v0.4.0 – v0.4.2　Claude Code 및 터미널 대화 연결, 스티커별 AI 자동 생성</li>
@@ -71,7 +76,7 @@
 <p>AI 자동 생성은 스티커별로 켤 수 있게 하고, 대화에서 합의한 미완료 결과를 기준으로 삼았습니다. 답변 형식과 목록 관리 지시는 제외하고, 분명하지 않으면 등록을 보류합니다. 이미 만들어진 목록은 원래 세션에 재확인을 요청할 수 있습니다.</p>
 <h3>5. 창이 멈췄을 때 작업을 이어갈 수 있도록 개선</h3>
 <p>초기 배포 후 창 위에서 무지개 커서가 계속 돈다는 제보를 받았습니다. 당시 멈춘 지점은 특정하지 못했습니다. 이후 첫 화면 로딩에 실패하면 한 번 더 시도하고, 응답이 없는 창만 다시 열 수 있게 했습니다. 복구 과정에서 저장된 할 일과 대기열이 그대로 남는지도 테스트했습니다.</p>
-<h2 id="part-2">사용 기술</h2><h3>개발 스택</h3>
+<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
 <pre><code>Desktop      Electron · JavaScript · HTML · CSS
 Runtime      Node.js · Electron IPC
 AI           Swift · Apple Foundation Models
@@ -108,13 +113,13 @@ Release      GitHub Releases
 </tbody>
 </table>
 <p><a href="https://github.com/stablyai/orca">Orca</a>의 Codex 대화 상태 판별 코드 일부와 아이콘을 활용했습니다. <a href="https://github.com/dwonDeV/relay/blob/v0.4.14/ORCA-LICENSE">사용 범위와 라이선스</a></p>
-<h2 id="part-3">기술적 의사결정 과정</h2><h3>왜 Markdown으로 저장했을까?</h3>
+<h2 id="part-4">기술적 의사결정 과정</h2><h3>왜 Markdown으로 저장했을까?</h3>
 <p>스티커를 닫아도 터미널의 에이전트가 같은 할 일을 읽을 수 있어야 했습니다. 사용자는 일반 편집기로 파일을 열 수 있고 에이전트는 자기 세션의 목록만 조회합니다. 앱과 CLI가 동시에 수정할 때는 저장 직전에 잠금을 잡고 원본이 달라졌는지 확인합니다.</p>
 <h3>새로 발견한 할 일은 언제 실행해야 할까?</h3>
 <p>실행 중에 사용자가 직접 추가한 항목은 Enter로 맨 뒤에, ⌘ Enter로 현재 작업 바로 다음에 넣습니다. 대화에서 AI가 찾아낸 항목은 목록에만 추가합니다. 실행을 시작할 때 사용자가 정한 범위를 지키기 위해서입니다.</p>
 <h3>대기열과 현재 작업 조정을 왜 나눴을까?</h3>
 <p>같은 “이것도 해줘”라도 다음에 할 일과 지금 작업에 필요한 수정은 다릅니다. 기본값은 대기열이고 설정에서 현재 작업 조정으로 바꿀 수 있습니다. 실제 실행 중인 세션에 바로 전달할 수 있는지도 확인합니다.</p>
-<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+<h2 id="part-5">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
 <ul>
 <li>배포　GitHub에 소스와 Apple Silicon용 앱을 공개하고, 이전 공개 버전에서 v0.4.14 업데이트를 감지하는 것까지 확인했습니다.</li>
 <li>검증　v0.4.14에서 자동 테스트 291개를 통과했습니다. Electron 화면 테스트로 스티커 분리와 복귀, 순차 실행, 보관과 복원, 창 복구를 확인했습니다.</li>

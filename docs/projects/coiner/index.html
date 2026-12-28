@@ -5,7 +5,11 @@
  <div class="label">PROJECT / 06</div>
  <h1>코이너</h1><h2>로컬 언어 모델로 실시간 시세를 분석하는 가상자산 자동매매 봇</h2>
  <div class="facts">개인　·　2026.02 – 현재<br>백엔드·인프라<br>NestJS · Ollama · MongoDB · Docker</div>
- <section><div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/coiner/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/0.webp" alt="코이너 대표 이미지"></a><a href="../../media/coiner/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/1.webp" alt="코이너 프로젝트 화면 1"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>외부 유료 AI API 없이 개인 컴퓨터에서 실행한 언어 모델로 시세를 해석하는 실험입니다. 업비트의 시세를 수집해 지표를 계산하고, 모델이 만든 조건과 실시간 가격을 비교합니다. 텔레그램에서 봇의 동작 상태와 매매 기록을 확인할 수 있습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용</a><a href="#part-3">사용 기술</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
+ <div class="browse"><strong>프로젝트 이미지 · 2</strong><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div><div class="gallery"><a href="../../media/coiner/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/0.webp" alt="코이너 대표 이미지"></a><a href="../../media/coiner/1.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/coiner/1.webp" alt="코이너 프로젝트 화면 1"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>여러 시간대의 가격 데이터를 수집하고 지표를 계산해 로컬에서 실행하는 언어 모델로 전달하는 시스템을 만들었습니다.</p><p>거래소 API와 WebSocket을 연결하고 반복 작업은 스케줄러로 실행했습니다. 시세 수집과 모델 호출을 별도 모듈로 나누고 텔레그램으로 처리 결과를 확인할 수 있게 했습니다.</p>
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용</a><a href="#part-2">사용 기술</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
+
+ <h2 id="part-1">인원 및 역할</h2><p>총 1명 — 개인 프로젝트</p>
 <table>
 <thead>
 <tr>
@@ -50,7 +55,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="part-1">수행 내용</h2><h3>1. NestJS 모듈 구조 설계 및 JWT 인증 구현</h3>
+<h2 id="part-2">수행 내용</h2><h3>1. NestJS 모듈 구조 설계 및 JWT 인증 구현</h3>
 <p>Upbit / Ollama / Trading / Telegram / Database 5개 모듈로 역할을 명확히 분리했습니다. 각 모듈은 단일 책임 원칙에 따라 설계되어 의존성 없이 독립적으로 교체 가능합니다.</p>
 <p>Upbit 주문 API는 JWT 인증이 필요합니다. 쿼리 파라미터를 SHA512로 해시한 뒤 JWT payload에 담아 요청해야 하며, 시장가 매수(원화 금액 기준)와 매도(코인 수량 기준) 파라미터 방식이 다른 점을 파악하고 구현했습니다.</p>
 <h3>2. LLM 프롬프트 엔지니어링</h3>
@@ -63,7 +68,7 @@
 <h3>5. v2 — WebSocket 실시간 손절 + 3단 아키텍처</h3>
 <p>v1의 핵심 문제는 LLM 응답 대기(최대 60초) 동안 손절이 멈추는 구조였습니다. 이를 해결하기 위해 역할별로 완전히 분리된 3레이어 아키텍처를 설계했습니다.</p>
 <p>LLM은 이제 &quot;어떤 조건에서 사고 팔지&quot; 규칙만 만들고, 실제 손절/익절 실행은 WebSocket이 담당합니다. LLM이 30초 걸려도 손절 속도에 전혀 영향을 주지 않습니다.</p>
-<h2 id="part-2">사용 기술</h2><h3>개발 스택</h3>
+<h2 id="part-3">사용 기술</h2><h3>개발 스택</h3>
 <pre><code>// Server Framework
 NestJS (Node.js)
 TypeScript
@@ -118,7 +123,7 @@ Ollama (로컬 LLM)
 </tr>
 </tbody>
 </table>
-<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
+<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>기술적 성과</h3>
 <table>
 <thead>
 <tr>
@@ -162,4 +167,4 @@ Ollama (로컬 LLM)
 </tbody>
 </table>
 </section>
- <a class="next" href="../pawpawnut/">다음 프로젝트　포포넛 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>
+ <a class="next" href="../fuel-log/">다음 프로젝트　주유기록 ↗</a></article></main><footer><a href="../../">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>

@@ -2,10 +2,14 @@
 <header><a href="../../"><svg aria-hidden="true" viewBox="0 0 50 50" fill="#254eda"><rect transform="rotate(0 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(30 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(60 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(90 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(120 25 25)" x="21" y="2" width="8" height="46" rx="2"/><rect transform="rotate(150 25 25)" x="21" y="2" width="8" height="46" rx="2"/></svg>Dwon</a><div class="links"><a href="../../#projects">Dwon’s Projects</a><a href="../../#career">경력</a><a href="../../notes/">Dwon’s Log</a><a href="../../#contact">연락처</a></div></header>
 <main>
  <article class="case"><a href="../../#projects">← Dwon’s Projects</a>
- <div class="label">PROJECT / 15</div>
+ <div class="label">PROJECT / 16</div>
  <h1>공공기관 통합 정보 시스템</h1><h2>여러 공공기관의 정산과 인증 업무를 지원하는 정보 시스템</h2>
  <div class="facts">엑스코어시스템　·　2022년 착수<br>백엔드 개발<br>Java · Spring MVC · MyBatis · Oracle</div>
- <section><div class="gallery"><a href="../../media/public-systems/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/public-systems/0.webp" alt="공공기관 통합 정보 시스템 대표 이미지"></a></div>
+ <section>
+ <h2 class="overview">프로젝트 소개</h2><p>축산물의 이력을 관리하고 식품 안전 인증 데이터를 여러 기관과 주고받는 공공 웹 서비스입니다. 서로 다른 시스템에서 들어온 기록을 연결해 담당자가 이력을 조회하고 통계를 확인할 수 있도록 전자정부 표준 프레임워크를 기반으로 개발했습니다.</p>
+
+ <nav class="toc" aria-label="프로젝트 목차"><a href="#part-1">인원 및 역할</a><a href="#part-2">수행 내용 (핵심 기술 사례)</a><a href="#part-3">사용 기술 (Tech Stack)</a><a href="#part-4">프로젝트 성과 및 회고</a></nav>
+ <div class="gallery"><a href="../../media/public-systems/0.webp" target="_blank" rel="noopener"><img loading="lazy" src="../../media/public-systems/0.webp" alt="공공기관 통합 정보 시스템 대표 이미지"></a></div>
  <script>
  const gallery=document.querySelector('.gallery')
  const slides=Array.from(gallery.children)
@@ -19,7 +23,8 @@
    gallery.scrollTo({left:slides.at(next)?.offsetLeft||0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
  })
  </script><p>공공기관 표준 프레임워크에 맞춰 정산과 인증 규칙을 Spring MVC의 서비스 계층에 구현했습니다.</p><p>기관별 데이터베이스 환경에 맞춰 MyBatis와 JPA로 조회 쿼리를 작성하고, 다른 기관과 데이터를 주고받는 API를 개선했습니다.</p>
- <nav class="toc" aria-label="프로젝트 목차"><a href="#part-0">인원 및 역할</a><a href="#part-1">수행 내용 (핵심 기술 사례)</a><a href="#part-2">사용 기술 (Tech Stack)</a><a href="#part-3">프로젝트 성과 및 회고</a></nav><h2 id="part-0">인원 및 역할</h2><ul>
+
+ <h2 id="part-1">인원 및 역할</h2><ul>
 <li>나의 역할: 백엔드 개발자 (Back-end Developer)</li>
 </ul>
 <table>
@@ -48,7 +53,7 @@
 </tr>
 </tbody>
 </table>
-<h2 id="part-1">수행 내용 (핵심 기술 사례)</h2><h3>1. Spring MVC 기반의 계층형 아키텍처 구현</h3>
+<h2 id="part-2">수행 내용 (핵심 기술 사례)</h2><h3>1. Spring MVC 기반의 계층형 아키텍처 구현</h3>
 <p>공공 시스템 특유의 복잡한 승인 절차와 검증 로직을 Controller - Service - Repository 계층으로 분리하여 유지보수성을 극대화했습니다.</p>
 <ul>
 <li>Layered Architecture: 비즈니스 로직을 서비스 레이어에 집중시켜 코드의 재사용성을 높이고 단위 테스트(JUnit) 효율을 증대시켰습니다.</li>
@@ -66,7 +71,7 @@
 <li>JSON API Design: 공공데이터 표준 규격을 준수하는 API를 설계하여 외부 연계 시스템과의 호환성을 확보했습니다.</li>
 <li>Exception Handling: <code>@ControllerAdvice</code>를 활용한 전역 예외 처리를 통해 시스템 오류 시에도 표준화된 에러 메시지를 응답하도록 구현했습니다.</li>
 </ul>
-<h2 id="part-2">사용 기술 (Tech Stack)</h2><h3>Backend Framework</h3>
+<h2 id="part-3">사용 기술 (Tech Stack)</h2><h3>Backend Framework</h3>
 <ul>
 <li>Java 11/17: 객체지향 프로그래밍(OOP) 기반의 견고한 비즈니스 로직 구현</li>
 <li>Spring Boot / eGovFrame: 공공기관 표준 아키텍처 준수 및 개발 생산성 향상</li>
@@ -82,7 +87,7 @@
 <li>Apache Tomcat: WAS 배포 및 운영 환경 최적화</li>
 <li>Jenkins: 지속적 통합/배포(CI/CD) 환경을 통한 효율적인 형상 관리</li>
 </ul>
-<h2 id="part-3">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
+<h2 id="part-4">프로젝트 성과 및 회고</h2><h3>1. 기술적 성과</h3>
 <ul>
 <li>표준 프레임워크 준수: 전자정부 표준 프레임워크를 완벽히 숙지하여 공공 사업 가이드라인에 부합하는 고품질 코드 생산.</li>
 <li>성능 최적화: 인덱스 튜닝 및 MyBatis 동적 쿼리 최적화를 통해 복잡한 통계 페이지 로딩 속도 대폭 단축.</li>
