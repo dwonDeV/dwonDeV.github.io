@@ -237,3 +237,29 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
  .stock{gap:6px}.stock div{font-size:13px;padding:11px 2px}.stock .stage{min-height:4.95em}
  .demo{margin-top:34px}
 }
+
+.eppo-intro{margin:0 0 22px;text-wrap:pretty}
+.eppo .facts{margin-bottom:12px}
+.knowledge{margin-top:46px}
+.knowledge>p{margin:12px 0 20px;line-height:1.8;text-wrap:pretty}
+.knowledge-example{border:1.5px solid var(--ink);border-radius:18px;display:grid;grid-template-columns:42% 1fr;overflow:hidden;background:white}
+.concepts{display:grid;align-content:center;padding:24px 16px 12px;text-align:center;background:radial-gradient(#121f4015 1px,transparent 1.3px) 0 0/17px 17px,#e9f4fe}
+.concept-map{position:relative;width:100%;max-width:350px;height:204px;margin:auto}
+.concept-map svg{width:100%;height:100%;color:#748ac1}
+.concept-map button{position:absolute;top:23%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;min-height:44px;border:1.5px solid var(--ink);box-shadow:2px 3px var(--ink)}
+.concept-map button:nth-of-type(2){top:78%;left:21%}
+.concept-map button:nth-of-type(3){top:78%;left:79%}
+.concept-map button[aria-pressed=false]{background:#fff}
+.concept-map button[aria-pressed=true]:before{content:'✓ ';font-weight:bold}
+.term-answers{padding:24px 28px;align-self:center}
+.term-answers b{display:block;margin:20px 0 6px;color:var(--blue)}
+.term-answers .term-question{background:#fff0bd;border-radius:14px 14px 2px 14px;padding:9px 15px;color:var(--ink);width:fit-content;margin-left:auto}
+.term-source{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px}
+@media(max-width:740px){
+ .knowledge{margin-top:34px}.knowledge-example{grid-template-columns:1fr}
+ .concepts{padding:18px 6px 6px;font-size:15px}.concept-map{height:170px}
+ .concept-map button{padding:8px 11px;font-size:14px}
+ .term-answers{padding:18px 15px}
+}
+.demo-top{flex-wrap:wrap;gap:4px 10px}
+.demo-top small{white-space:nowrap}

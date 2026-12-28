@@ -89,7 +89,7 @@ document.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
 
 const title='일을 쉽게 만드는 체계화 전문가'
 const highlights={
- eppo:{result:'바이어의 발주부터 SCM의 운송, 세일즈의 판매까지 이어지는 업무를 재고와 연결합니다.'},
+ eppo:{result:'발주부터 판매까지 업무를 연결하고, 구성원과 AI 에이전트 비프리가 함께 쓰는 용어사전을 만듭니다.'},
  'pawpawnut-biz':{role:'개발 팀장 · 개발자 4명',result:'AI가 통화 내용을 예약 초안으로 정리하고 업주가 확인해 확정하는 기능을 출시했습니다.'},
  relay:{role:'1인 기획·디자인·개발',result:'스티커에서 할 일을 누르면 원래 대화로 작업이 전달되도록 구현하고 공개 베타를 배포했습니다.'}
 }
@@ -98,8 +98,34 @@ const contacts=`<div class="links socials">
 <a href="https://github.com/dwonDeV">GitHub ↗</a>
 <a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
 <a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
+const libraryTerms=[
+ ['대출','도서 대여','책을 대여한다는 게 무슨 뜻인가요?', '이 도서관에서 ‘도서 대여’는 ‘대출’과 같은 뜻이에요. 정해진 기간 동안 책을 빌리는 걸 말해요.'],
+ ['반납일','반납 기한','반납 기한은 무슨 뜻인가요?', '빌린 책을 돌려줘야 하는 마지막 날이에요. 실제 날짜는 내 대출 기록에서 확인할 수 있어요.'],
+ ['대출 연장','기간 연장','책을 더 오래 읽고 싶어요.', '이 도서관에서는 ‘대출 연장’이라고 불러요. 대출 기간을 늘려 반납일을 뒤로 미루는 절차예요.']
+]
+const glossaryExample=`<div class="knowledge">
+ <h2>사람과 AI가 함께 쓰는 용어사전</h2>
+ <p>팀마다 같은 개념을 다르게 부릅니다. EPPO는 용어의 뜻과 다른 이름을 기록하고, 관련 개념을 그래프로 연결합니다. AI 에이전트 <strong>비프리</strong>도 이 사전을 조회해 질문에 답하고, 근거가 된 항목을 알려줍니다.</p>
+ <div class="knowledge-example">
+   <div class="concepts">
+    <strong>가상 도서관 · 용어를 선택해 보세요</strong>
+    <div class="concept-map" role="group" aria-label="가상의 도서관 용어 관계">
+     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+       <path d="M50 23L21 78H79Z" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
+     </svg>
+     ${libraryTerms.map(([term],i)=>`<button aria-pressed="${i===0}" aria-controls="term-${i}">${term}</button>`).join('')}
+    </div>
+   </div>
+   <div class="term-answers" aria-live="polite">
+   ${libraryTerms.map(([term,alias,question,answer],i)=>`<div id="term-${i}"${i?' hidden':''}>
+    <p class="term-question">${question}</p>
+    <b>✳ 비프리 답변 예시</b><p>${answer}</p>
+    <div class="term-source">참고한 용어　<strong>${term}</strong> · ${alias}</div></div>`).join('')}
+   </div>
+ </div>
+</div>`
 const inventoryExample=`<div class="demo" hidden>
- <div class="demo-top"><h2>발주부터 판매까지</h2><small>예시 · 상품 10개</small></div>
+ <div class="demo-top"><h2>발주부터 판매까지</h2><small>예시 · 10개</small></div>
  <div class="stock" aria-live="polite">
  <p class="stage"></p>
  ${['출고 전','운송 중','창고 재고','판매 완료'].map(label=>`<div><span>${label}</span><b></b></div>`).join('')}
@@ -117,7 +143,7 @@ function media(slug,name,files,images){
    const src='../../media/'+slug+'/'+file
    return `<figure><a href="${src}" target="_blank" rel="noopener" aria-label="${images[i]} 원본 보기"><img loading="lazy" src="${src}" alt="${name} · ${images[i]}"></a><figcaption>${images[i]}</figcaption></figure>`
  })
- if(files.length===1)return slug==='eppo'?inventoryExample:''
+ if(files.length===1)return ''
  return `<div class="showcase">
    <div class="browse"><h2>프로젝트 화면</h2><div><button data-step="-1" aria-label="이전 이미지">←</button> <button data-step="1" aria-label="다음 이미지">→</button></div></div>
    <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0">${frames.join('')}</div>
@@ -141,7 +167,9 @@ const work=projects.map(([slug,name,date,org,role,stack,summary,url],i)=>{
  <div class="case-top"><div><h1>${name}</h1><p>${summary}</p></div>
  ${files.length===1?`<a class="identity" target="_blank" rel="noopener" href="../../${logo}"><img src="../../${logo}" alt="${images[0]}"></a>`:''}</div>
  <div class="facts"><b>${role}</b><span>${org}</span><span>${date}</span>${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}</div>
+${slug==='eppo'?'<p class="eppo-intro">발주부터 판매까지 한곳에서 처리합니다. 회사의 사업 개념과 업무 지식은 용어사전에 정리해 구성원과 AI 에이전트 비프리가 함께 활용합니다.</p>':''}
  ${diagram(flow)}
+${slug==='eppo'?inventoryExample+glossaryExample:''}
 ${media(slug,name,files,images)}
  <div class="change"><h2>${title}</h2>
  <div class="compare"><div><b>이전</b><p>${before}</p></div><div><b>개선</b><p>${after}</p></div></div></div>
@@ -164,7 +192,7 @@ ${media(slug,name,files,images)}
 const featuredCount=Object.keys(highlights).length
 const archive=work.slice(featuredCount)
 const previewCount=5
-fs.writeFileSync(dir+'index.html',page(title,'소프트웨어 엔지니어 강두원의 포트폴리오. 발주부터 판매까지 연결하는 EPPO, AI 예약 서비스 포포넛 비즈니스, Mac 앱 Relay를 소개합니다.',`
+fs.writeFileSync(dir+'index.html',page(title,'소프트웨어 엔지니어 강두원의 포트폴리오. 업무와 사내 지식을 연결하는 EPPO, AI 예약 서비스 포포넛 비즈니스, Mac 앱 Relay를 소개합니다.',`
 <div class="intro"><div class="lead"><div class="label">강두원　/　SOFTWARE ENGINEER</div>
 <h1>일을 <span>쉽게</span> 만드는 <b>체계화 전문가</b></h1>
 <div class="about"><p>복잡한 문제를 구조화하고, 누구나 쉽게 쓸 수 있는 제품을 만듭니다.</p>
@@ -180,7 +208,7 @@ ${portrait}</div>
 <p>운전자들이 주행거리 칸을 자주 비워 두는 걸 보고, 이전 기록으로 계산한 예상값을 먼저 보여줬습니다. 업데이트 전후 각 20일 동안 누락 건수는 157건에서 105건으로 줄었습니다.</p>
 <a href="projects/fuel-log/">주유기록 ↗</a></li>
 <li><h3>반복을 줄입니다.</h3>
-<p>SCM 담당자가 입고 때마다 문서에서 유통기한을 찾아 옮겨 적고 있었습니다. 이제 엑셀이나 PDF를 올리면 EPPO가 날짜를 채우고, 담당자는 원본과 대조해 확인합니다.</p>
+<p>업무를 마친 뒤 같은 내용을 재고 장부에 다시 적는 수고를 줄였습니다. EPPO에서 평소처럼 업무를 처리하면 그 기록이 재고에 반영됩니다.</p>
 <a href="projects/eppo/">EPPO ↗</a></li>
 <li><h3>단순하게 만듭니다.</h3>
 <p>여행 사진으로 나만의 행성을 만들 때 사용자가 할 일은 사진 한 장을 고르는 것뿐입니다. 사진 속 색이 모여 행성이 되는 과정까지 화면에서 볼 수 있습니다.</p>
@@ -195,7 +223,7 @@ ${portrait}</div>
 
 <div class="block" id="career"><div class="heading"><h2>경력</h2></div>
 <div class="position"><div><h3>이공이공 · Software Engineer</h3><small>2026.07 - 현재</small></div>
-<div><p><a class="out" href="projects/eppo/">EPPO</a>는 ‘업무만 하면 재고가 알아서 관리되는 시스템’입니다. 바이어, SCM, 세일즈가 발주부터 판매까지 전 과정을 EPPO에서 처리합니다. 저는 발주·출고·운송 화면과 상품의 이동 이력, 재고 수량을 관리하는 기능을 개발합니다.</p>
+<div><p><a class="out" href="projects/eppo/">EPPO</a>는 ‘업무만 하면 재고가 알아서 관리되는 시스템’입니다. 바이어, SCM, 세일즈가 발주부터 판매까지 함께 쓰는 업무 시스템을 3인 팀에서 개발합니다. 회사에 흩어져 있던 용어와 업무 개념을 데이터로 정리해 구성원과 AI 에이전트 비프리가 같은 기준을 참고할 수 있게 합니다.</p>
 <p><strong>사내 AI 전환(AX)</strong>을 주도합니다. 비개발자가 조사·기획·검토 과정에서 AI에 맡길 일과 직접 판단할 일을 구분하고, 반복 업무의 절차와 예외를 팀에 남길 수 있도록 교육을 설계합니다.</p></div></div>
 <div class="position"><div><h3>IBRDOS · 개발 팀장</h3><small>2023.05 – 2025.11</small></div>
 <p>공동구매 쇼핑몰 <a class="out" href="projects/supplmarket/">슈플마켓</a>과 반려동물 매장용 <a class="out" href="projects/pawpawnut-biz/">포포넛 비즈니스</a>의 개발팀을 이끌었습니다. 제품 기획, 웹과 앱 개발, 인프라 구축과 배포 자동화를 맡았습니다.</p></div>

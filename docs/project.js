@@ -44,10 +44,10 @@ reflectState()
 const demo = document.querySelector('.demo')
 if (demo) {
   const steps = [
-    ['바이어가 상품 10개를 발주했습니다. 아직 판매할 수 있는 재고는 없습니다.', [10,0,0,0], '운송 시작 →'],
-    ['SCM이 출고를 기록했습니다. 상품 10개가 창고로 이동 중입니다.', [0,10,0,0], '입고 확인 →'],
-    ['SCM이 입고를 확인했습니다. 창고에 10개가 있어 판매할 수 있습니다.', [0,0,10,0], '3개 판매 →'],
-    ['세일즈가 고객에게 3개를 판매했습니다. 창고에는 7개가 남았습니다.', [0,0,7,3], '판매 반영 완료 ✓']
+    ['상품 10개를 발주했습니다.', [10,0,0,0], '운송 시작 →'],
+    ['상품 10개가 창고로 이동 중입니다.', [0,10,0,0], '입고 확인 →'],
+    ['상품 10개가 창고에 도착했습니다.', [0,0,10,0], '3개 판매 →'],
+    ['고객에게 3개를 판매해 창고에 7개가 남았습니다.', [0,0,7,3], '판매 반영 완료 ✓']
   ]
   let stage = 0
   const [reset, advance] = demo.querySelectorAll('button')
@@ -66,4 +66,15 @@ if (demo) {
   reset.onclick = () => {stage=0; render()}
   render()
   demo.hidden = false
+}
+
+const terms = document.querySelectorAll('.concept-map button')
+for (const button of terms) {
+  button.onclick = () => {
+    for (const term of terms) {
+      const selected = term === button
+      term.setAttribute('aria-pressed', String(selected))
+      document.getElementById(term.getAttribute('aria-controls')).hidden = !selected
+    }
+  }
 }

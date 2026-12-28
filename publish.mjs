@@ -75,7 +75,10 @@ function publish(slug, source) {
     if(/createHmac|userPhone|bcrypt|mqtt\.connect|AUTHORIZATION|accessToken|password:|api\.pawpawnut|dev\.biz\.pawpawnut|redirect\.pawpawnut|applicantId=|\/api\/|\/var\/log|applicant\.phone|user_pk|error\.stack|@aws-amplify|process\.env/i.test(part))throw Error(slug+' review sample')
     return part.replace(/ \{color="[^"]+"\}/g,'')
   }).join('').trim()
+  // EPPO's private notes stay in Notion. Only reviewed public sections are exported.
+  const eppoSections = ['프로젝트 소개','인원 및 역할','용어사전과 AI 에이전트 비프리','사용 기술']
   const chapters=md.split(/^## /m).slice(1).filter(s=>!s.startsWith('서비스 화면')).map(s=>s.trim())
+    .filter(s=>slug!=='eppo'||eppoSections.includes(s.split('\n')[0]))
   if(chapters.length<4||!chapters[0].startsWith('프로젝트 소개'))throw Error(slug+' missing sections')
   const out='## '+chapters.join('\n\n## ')+'\n'
   if(/notion-file|attachment:|space_id|app\.notion\.com|notion\.so|<unknown|<mention-|file:\/\/|\/Users\/|[A-Za-z0-9_.]+@[A-Za-z0-9.-]+\.[a-z]{2,}/.test(out))throw Error(slug+' review private references')
