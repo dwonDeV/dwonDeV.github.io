@@ -1,3 +1,4 @@
+import {mark,portrait,art} from './artwork.mjs'
 import { projects } from './projects.mjs'
 import fs from 'node:fs'
 import MarkdownIt from 'markdown-it'
@@ -52,7 +53,7 @@ for(const f of ['diagram.svg','style.css','profile.jpg'])fs.copyFileSync(f,dir+f
 fs.copyFileSync('node_modules/highlight.js/styles/github-dark.min.css',dir+'code.css')
 function page(title,desc,html,prefix=''){
 return `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta name="description" content="${desc}"><link rel="stylesheet" href="${prefix}style.css"><link rel="stylesheet" href="${prefix}code.css">
-<header><a href="${prefix||'./'}"><span>✳</span> Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix}notes/">개발 노트</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
+<header><a href="${prefix||'./'}">${mark}Dwon</a><div class="links"><a href="${prefix||'./'}#projects">프로젝트</a><a href="${prefix}notes/">개발 노트</a><a href="${prefix||'./'}#contact">연락처</a></div></header>
 <main>${html}</main><footer><a href="${prefix||'./'}">강두원 · Dwon</a><a href="#">맨 위로 ↑</a></footer></html>`
 }
 const rows=posts.map(([slug,title,cat],i)=>{
@@ -64,11 +65,11 @@ const rows=posts.map(([slug,title,cat],i)=>{
  <section>${body}</section><a class="next" href="../${next[0]}/">다음 글 ↗　${next[1]}</a></article>`,'../'))
  return `<a class="row" href="../${slug}/" data-kind="${cat}"><small>0${i+1}</small><div><strong>${title}</strong><p>${descriptions[i]}</p></div><em>${cat}</em><b>↗</b></a>`
 })
-const orbit=`<svg viewBox="0 0 300 200" aria-hidden="true"><g transform="rotate(-22 150 100)" fill="none" stroke="#193e36">
-<circle cx="150" cy="100" r="68" fill="#b3ed96"/>
+const orbit=`<svg viewBox="0 0 300 200" aria-hidden="true"><g transform="rotate(-22 150 100)" fill="none" stroke="#121f40">
+<circle cx="150" cy="100" r="68" fill="#ffcf44"/>
 ${[14,31,50].map(r=>`<ellipse cx="150" cy="100" rx="${r}" ry="68"/>`).join('')}
 <path d="M82 100h136M94 62h112M94 138h112"/>
-<ellipse cx="150" cy="100" rx="138" ry="29"/><circle cx="37" cy="117" r="8" fill="#ff8156"/></g><path fill="#183d35" d="M242 12l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z"/></svg>`
+<ellipse cx="150" cy="100" rx="138" ry="29"/><circle cx="37" cy="117" r="8" fill="#ff8156"/></g><path fill="#254eda" d="M242 12l3 14 14 3-14 3-3 14-3-14-14-3 14-3Z"/></svg>`
 fs.writeFileSync(dir+'notes/index.html',page('개발 노트 · 강두원','Dwon의 개발 학습 기록',`
 <div class="hero"><div><div class="label">DWON / DEV NOTES</div><h1>개발 노트</h1><p>직접 만들고, 궁금한 원리를 파고든 기록.</p></div>${orbit}</div>
 <nav>${['전체','Theory','Technique'].map((c,i)=>`<button aria-pressed="${!i}" data-kind="${i?c:''}">${['전체','이론','기술'][i]} ${i?posts.filter(p=>p[2]===c).length:posts.length}</button>`).join('')}</nav>
@@ -93,25 +94,26 @@ const work=projects.map(([slug,name,date,org,role,stack,summary,problem,solution
  fs.writeFileSync(dir+path+'index.html',page(name+' · 강두원',summary,`
  <article><a href="../../#projects">← 프로젝트 목록</a>
  <div class="label">PROJECT / ${String(i+1).padStart(2,'0')}</div>
- <h1>${name}</h1><h2>${summary}</h2>
+ <h1>${name}</h1>${art(i)}<h2>${summary}</h2>
  <div class="facts">${org}　·　${date}<br>${role}<br>${stack}</div>
  <section><p>${problem}</p><p>${solution}</p>
  ${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}</section>
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>`,'../../'))
- return `<a class="work" href="${path}"><small>${date}</small><strong>${name}</strong>
+ return `<a class="work" href="${path}">${art(i)}<small>${date}</small><strong>${name}</strong>
  <p>${summary}</p><div>${role}　↗</div></a>`
 })
 fs.writeFileSync(dir+'index.html',page(title,'강두원의 포트폴리오와 개발 노트',`
-<div class="intro"><div><div class="label">DWON / BACKEND DEVELOPER</div>
-<h1>일을 쉽게 만드는 개발자</h1>
-<h2>강두원</h2>
-<p>예약 전화 내용을 자동으로 정리하고, 주유 기록에 필요한 입력을 세 개에서 두 개로 줄였습니다. 사람들이 매일 반복하는 일을 더 간단하게 만듭니다.</p>
-<div class="links actions"><a href="#projects">프로젝트 보기 ↓</a><a href="notes/">개발 노트 ↗</a></div></div>
-<div class="portrait"><img src="profile.jpg" alt="강두원" width="596" height="840"><span aria-hidden="true">✳</span></div></div>
-<div class="block" id="projects"><div class="label">SELECTED WORK</div><h2>대표 프로젝트</h2>
+<div class="intro"><div class="lead"><div class="label">강두원　/　BACKEND DEVELOPER</div>
+<h1>일을 <span>쉽게</span> 만드는 개발자</h1>
+<p>천문우주학을 공부하고, 지금은 코드를 씁니다.<br>반복되는 일을 줄이는 서비스를 만듭니다.</p>
+<div class="links actions"><a href="#projects">프로젝트 보기 <b>↓</b></a><a href="notes/">개발 노트 ↗</a></div></div>
+${portrait}</div>
+<div class="block" id="projects"><div class="heading"><h2>대표 프로젝트</h2><a href="#archive">다른 프로젝트 ${work.length-3}개 ↓</a></div>
 <div class="featured">${work.slice(0,3).join('')}</div>
-<h2>다른 프로젝트 <small>${work.length-3}</small></h2>
+<h2 id="archive">다른 프로젝트 <small>${work.length-3}</small></h2>
 <div class="archive">${work.slice(3).join('')}</div></div>
+<div class="block"><div class="heading"><h2>개발 노트</h2><a href="notes/">전체 글 보기 ↗</a></div>
+${rows.slice(0,3).map(row=>row.replace('href="../','href="')).join('')}</div>
 <div class="block bio"><div><h2>경력</h2>
 <h3>IBRDOS · 개발 팀장</h3><small>2023.05 – 2025.11</small>
 <p>공동구매 쇼핑몰과 반려동물 예약 서비스를 기획하고 개발팀을 이끌었습니다. 웹과 앱 개발부터 배포 자동화까지 맡았습니다.</p>
