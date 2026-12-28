@@ -49,10 +49,13 @@ if (demo) {
     ['10개가 모두 운송 중입니다. 차가 다르니 4개와 6개는 별도 로트로 관리합니다.', [0,10,0,0], '첫 번째 차 도착 →'],
     ['먼저 도착한 4개만 입고했습니다. 나머지 6개는 아직 운송 중입니다.', [0,6,4,0], '3개 판매 →'],
     ['입고한 4개 중 3개가 팔렸습니다. 창고에는 1개가 남았습니다.', [0,6,1,3], '두 번째 차 도착 →'],
-    ['두 번째 차의 6개를 입고했습니다. 남은 1개와 합쳐 창고 재고는 7개입니다.', [0,0,7,3], '입고 완료 ✓']
+    ['두 번째 차의 6개까지 도착해 운송은 끝났습니다. 3개가 팔려 창고에는 7개가 남았습니다.', [0,0,7,3], '입고 완료 ✓']
   ]
   let stage = 0
   const [reset, advance] = demo.querySelectorAll('button')
+  const followUp = demo.querySelector('a')
+  // Reopen the note even when its fragment is already in the URL.
+  followUp.addEventListener('click', () => { document.querySelector(followUp.hash).open = true })
   const render = () => {
     const [message,counts,action] = steps[stage]
     demo.querySelector('.stage').textContent = message
@@ -63,6 +66,7 @@ if (demo) {
     reset.disabled = stage === 0
     advance.disabled = stage === steps.length - 1
     advance.textContent = action
+    followUp.hidden = !advance.disabled
   }
   advance.onclick = () => {stage++; render()}
   reset.onclick = () => {stage=0; render()}

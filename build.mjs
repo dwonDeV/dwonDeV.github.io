@@ -1,3 +1,4 @@
+import {eppoCase} from './eppo.mjs'
 import {diagram} from './flows.mjs'
 import {stories} from './stories.mjs'
 import {portrait} from './artwork.mjs'
@@ -102,40 +103,6 @@ const contacts=`<div class="links socials">
 <a href="https://github.com/dwonDeV">GitHub ↗</a>
 <a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
 <a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
-const libraryTerms=[
- ['대출','도서 대여','책을 대여한다는 게 무슨 뜻인가요?', '이 도서관에서 ‘도서 대여’는 ‘대출’과 같은 뜻이에요. 정해진 기간 동안 책을 빌리는 걸 말해요.'],
- ['반납일','반납 기한','반납 기한은 무슨 뜻인가요?', '빌린 책을 돌려줘야 하는 마지막 날이에요. 실제 날짜는 내 대출 기록에서 확인할 수 있어요.'],
- ['대출 연장','기간 연장','책을 더 오래 읽고 싶어요.', '이 도서관에서는 ‘대출 연장’이라고 불러요. 대출 기간을 늘려 반납일을 뒤로 미루는 절차예요.']
-]
-const glossaryExample=`<div class="knowledge" id="glossary">
- <h2>사람과 AI가 함께 쓰는 용어사전</h2>
- <p>팀마다 같은 개념을 다르게 부릅니다. EPPO는 용어의 뜻과 다른 이름을 기록하고, 관련 개념을 그래프로 연결합니다. AI 에이전트 <strong>비프리</strong>도 이 사전을 조회해 질문에 답하고, 근거가 된 항목을 알려줍니다.</p>
- <div class="knowledge-example">
-   <div class="concepts">
-    <strong>가상 도서관 · 용어를 선택해 보세요</strong>
-    <div class="concept-map" role="group" aria-label="가상의 도서관 용어 관계">
-     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-       <path d="M50 23L21 78H79Z" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>
-     </svg>
-     ${libraryTerms.map(([term],i)=>`<button aria-pressed="${i===0}" aria-controls="term-${i}">${term}</button>`).join('')}
-    </div>
-   </div>
-   <div class="term-answers" aria-live="polite">
-   ${libraryTerms.map(([term,alias,question,answer],i)=>`<div id="term-${i}"${i?' hidden':''}>
-    <p class="term-question">${question}</p>
-    <b>✳ 비프리 답변 예시</b><p>${answer}</p>
-    <div class="term-source">참고한 용어　<strong>${term}</strong> · ${alias}</div></div>`).join('')}
-   </div>
- </div>
-</div>`
-const inventoryExample=`<div class="demo" hidden>
- <div class="demo-top"><h2>발주부터 판매까지</h2><small>가상 예시 · 10개</small></div>
- <div class="stock" aria-live="polite">
- <p class="stage"></p>
- ${['출고 전','운송 중','창고 재고','판매 완료'].map(label=>`<div><span>${label}</span><b></b></div>`).join('')}
- </div>
- <div class="demo-controls"><button>처음부터</button><button>운송 시작 →</button></div>
-</div>`
 function media(slug,name,files,images){
  if(files.length!==images.length)throw Error('Review new images for '+slug)
  const start=({'pawpawnut-biz':2,relay:5,supplmarket:2,'fuel-log':2,coiner:1,wellnew:1,atflee:6,pawpawnut:2,ddib:1,pokke:2,ymath:1,vision:4})[slug]||0
@@ -153,16 +120,30 @@ function media(slug,name,files,images){
    <div class="gallery" role="region" aria-label="프로젝트 이미지" tabindex="0">${frames.join('')}</div>
  </div>`
 }
+function projectCase(slug,name,files,content,stack,story){
+ if(slug==='eppo')return eppoCase(content,story,md)
+ const {title,setup,decision,flow,images,results}=story
+ const chapters=content.trim().split(/^## /m).filter(Boolean).map((s,i)=>{
+   const [heading,...lines]=s.trim().split('\n')
+   return `<details id="part-${i}"><summary>${heading}</summary><div>${md.render(lines.join('\n'))}</div></details>`
+ })
+ return ` <div class="story">
+  <h2>${title}</h2>
+  <div><p>${setup}</p><p>${decision}</p>
+  </div>
+ </div>
+ ${diagram(flow)}
+
+${media(slug,name,files,images)}
+ <div class="results"><h2>결과와 기록</h2><dl>${results.map(([value,label])=>`<div><dt>${value}</dt><dd>${label}</dd></div>`).join('')}</dl></div>
+ <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>${stack}</p>
+ ${chapters.join('\n')}</section>`
+}
 const work=projects.map(([slug,name,date,org,role,stack,summary,url],i)=>{
- const {flow,title,setup,decision,results,images}=stories[slug]
+ const {title,images}=stories[slug]
  const files=fs.readdirSync(dir+'media/'+slug).sort((a,b)=>parseInt(a)-parseInt(b))
  const logo=slug==='relay'?'relay-mark.svg':'media/'+slug+'/'+files[0]
  const content=fs.readFileSync('projects/'+slug+'.md','utf8')
- const chapters=content.trim().split(/^## /m).filter(Boolean).map((s,i)=>{
-   const [heading,...lines]=s.trim().split('\n')
-   const id=slug==='eppo'&&heading==='기술적 의사결정 과정'?'design':'part-'+i
-   return `<details id="${id}"><summary>${heading}</summary><div>${md.render(lines.join('\n'))}</div></details>`
- })
  const next=projects[(i+1)%projects.length]
  const path='projects/'+slug+'/'
  fs.mkdirSync(dir+path,{recursive:true})
@@ -172,17 +153,7 @@ const work=projects.map(([slug,name,date,org,role,stack,summary,url],i)=>{
  <div class="case-top"><div><h1>${name}</h1><p>${summary}</p></div>
  ${files.length===1?`<a class="identity" target="_blank" rel="noopener" href="../../${logo}"><img src="../../${logo}" alt="${images[0]}"></a>`:''}</div>
  <div class="facts"><b>${role}</b><span>${org}</span><span>${date}</span>${url?`<a class="out" href="${url}">${slug==='relay'?'GitHub':'서비스'}에서 보기 ↗</a>`:''}</div>
- <div class="story">
-  <h2>${title}</h2>
-  <div><p>${setup}</p><p>${decision}</p>
-  ${slug==='eppo'?'<a class="out" href="#design">로트와 워크벤치 설계 과정 읽기 ↓</a>':''}</div>
- </div>
- ${diagram(flow)}
-${slug==='eppo'?inventoryExample+glossaryExample:''}
-${media(slug,name,files,images)}
- <div class="results"><h2>결과와 기록</h2><dl>${results.map(([value,label])=>`<div><dt>${value}</dt><dd>${label}</dd></div>`).join('')}</dl></div>
- <section class="deep"><div class="deep-head"><h2>개발 과정과 기술 선택</h2><button hidden>모두 펼치기</button></div><p>${stack}</p>
- ${chapters.join('\n')}</section>
+${projectCase(slug,name,files,content,stack,stories[slug])}
  <a class="next" href="../${next[0]}/">다음 프로젝트　${next[1]} ↗</a></article>
  <script src="../../project.js?v=${scriptVersion}" defer></script>`,'../../'))
  if(highlights[slug]){

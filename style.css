@@ -225,7 +225,37 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
 .deep-head,.demo-top,.demo-controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .deep-head button,.demo-controls button{flex:none;font-size:14px;padding:9px 14px}
 .deep-head button:hover,.demo-controls button:enabled:hover{color:var(--blue)}
-.demo{margin-top:46px}
+.eppo-intro{margin:0 0 26px;display:grid;grid-template-columns:1fr 1fr;gap:28px;line-height:1.8;text-wrap:pretty}
+.eppo-intro b{color:var(--blue);font-size:14px;display:block;margin-bottom:6px}
+.eppo-intro p{color:var(--ink)}
+.eppo .story{border:0;margin:28px 0 30px;padding:27px 28px;border-radius:18px;background:var(--ink);color:white}
+.eppo .story h2:before{color:var(--gold)}
+.eppo .story p{color:#d6e2ff}
+.eppo .story p+p{color:white}
+.eppo section h2,.eppo section p{margin:0}
+.choice{padding:42px 0 0;border:0;color:var(--ink)}
+.choice-copy p{color:#273452}
+.choice+.choice{border-top:1px solid var(--rule);margin-top:38px}
+.choice-copy{display:grid;grid-template-columns:1fr 1.9fr;gap:32px}
+.choice-copy small{display:block;font-weight:700;color:var(--blue);font-size:14px;margin-bottom:9px}
+.choice-copy h2{text-wrap:balance}
+.choice-copy p,.eppo .deep details p{line-height:1.85;text-wrap:pretty}
+.choice-copy p+p,.eppo .deep details p+p{margin-top:12px}
+.eppo .deep #part-3{margin:7px 0 24px}
+.eppo .deep #part-3 p{color:var(--muted)}
+.eppo .deep summary{gap:18px;text-wrap:pretty;line-height:1.5}
+.eppo .deep summary:after{flex:none}
+.eppo .deep details>div{margin-inline:0}
+@media(max-width:740px){
+ .eppo-intro,.choice-copy{grid-template-columns:1fr;gap:14px}
+ .eppo .story{padding:21px 17px;margin-block:22px 24px}
+ .choice{padding-top:27px}
+ .choice+.choice{margin-top:28px}
+ .choice-copy small{margin:0 0 6px}
+}
+.demo{margin-top:24px;background:#fff;border-radius:18px;border:1px solid var(--ink);padding:22px 24px}
+.demo-top h3{font-size:20px}
+.demo-top small{color:var(--muted)}
 .stock{display:grid;grid-template-columns:repeat(4,1fr);margin:19px 0 13px;gap:12px}
 .stock .stage{grid-column:1/-1;text-wrap:pretty;color:var(--ink)}
 .stock div{background:#f1f2f3;border-radius:12px;padding:17px;text-align:center;color:var(--muted)}
@@ -233,16 +263,16 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
 .stock b{display:block;font-size:26px}
 .demo-controls button:last-child:enabled{background:var(--blue);color:white}
 .demo-controls button:disabled{opacity:.56;cursor:default}
+.demo a:not([hidden]){display:block;margin-top:16px;border-top:1px solid var(--rule);padding-top:12px;font-weight:650}
 @media(max-width:560px){
  .deep-head button{font-size:13px;padding:8px 10px}
  .deep-head h2{font-size:20px}
  .stock{gap:6px}.stock div{font-size:13px;padding:11px 2px}.stock .stage{min-height:4.95em}
- .demo{margin-top:34px}
+ .demo{margin-top:20px;padding:16px 12px}
+ .demo-top h3{font-size:18px}
 }
 
-.knowledge{margin-top:46px}
-.knowledge>p{margin:12px 0 20px;line-height:1.8;text-wrap:pretty}
-.knowledge-example{border:1.5px solid var(--ink);border-radius:18px;display:grid;grid-template-columns:42% 1fr;overflow:hidden;background:white}
+.knowledge-example{margin-top:24px;border:1.5px solid var(--ink);border-radius:18px;display:grid;grid-template-columns:42% 1fr;overflow:hidden;background:white}
 .concepts{display:grid;align-content:center;padding:24px 16px 12px;text-align:center;background:radial-gradient(#121f4015 1px,transparent 1.3px) 0 0/17px 17px,#e9f4fe}
 .concept-map{position:relative;width:100%;max-width:350px;height:204px;margin:auto}
 .concept-map svg{width:100%;height:100%;color:#748ac1}
@@ -256,7 +286,7 @@ ul,ol{padding-left:22px}article>h1{margin-bottom:24px}article h2{font-size:21px}
 .term-answers .term-question{background:#fff0bd;border-radius:14px 14px 2px 14px;padding:9px 15px;color:var(--ink);width:fit-content;margin-left:auto}
 .term-source{margin-top:14px;border-top:1px solid var(--rule);padding-top:12px;font-size:14px}
 @media(max-width:740px){
- .knowledge{margin-top:34px}.knowledge-example{grid-template-columns:1fr}
+ .knowledge-example{grid-template-columns:1fr;margin-top:20px}
  .concepts{padding:18px 6px 6px;font-size:15px}.concept-map{height:170px}
  .concept-map button{padding:8px 11px;font-size:14px}
  .term-answers{padding:18px 15px}
