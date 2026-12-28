@@ -54,10 +54,9 @@ footer{font-size:14px}
 .outcome p{margin-top:5px}
 .featured .work-link{display:flex;justify-content:space-between;padding:20px var(--pad);font-size:14px;font-weight:650}
 .featured .work:hover{transform:translate(-2px,-4px);box-shadow:5px 8px var(--ink)}
-.archive summary{list-style:none;cursor:pointer;text-align:center;font-weight:650;padding:13px;border:1px solid var(--rule);border-radius:12px;color:var(--blue)}
-.archive summary::-webkit-details-marker,details:not([open]) summary span:last-child,details[open] summary span:first-child{display:none}
-.archive summary:hover{background:#edf1ff}
-.archive details[open] summary{margin-bottom:12px}
+.archive button{width:100%;font:inherit;font-weight:650;padding:13px;border:1px solid var(--rule);border-radius:12px;color:var(--blue);overflow-anchor:none}
+.archive button:hover{background:#edf1ff}
+#more-projects a:first-child{scroll-margin-block:10px}
 .archive a{display:grid;align-items:center;grid-template-columns:158px 1fr 2fr 156px;gap:20px;border-top:1px solid var(--rule);padding:21px 0}
 .archive strong{font-size:18px}
 .archive .teaser span{display:block;color:var(--ink);font-weight:600;margin-top:4px;text-wrap:pretty}

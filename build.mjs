@@ -240,8 +240,29 @@ ${portrait}</div>
 
 <div class="block" id="archive"><div class="heading"><h2>다른 프로젝트 <small>${archive.length}</small></h2></div>
 <div class="archive">${archive.slice(0,previewCount).join('')}
-<details><summary><span>나머지 ${archive.length-previewCount}개 보기 ↓</span><span>프로젝트 접기 ↑</span></summary>
-${archive.slice(previewCount).join('')}</details></div></div>
+${archive.length>previewCount?`<div id="more-projects">${archive.slice(previewCount).join('')}</div>
+<button type="button" aria-controls="more-projects" aria-expanded="false" hidden>나머지 ${archive.length-previewCount}개 보기 ↓</button>
+<script>
+const moreProjects = document.getElementById('more-projects')
+const toggleProjects = document.querySelector('.archive button')
+const showLabel = toggleProjects.textContent
+moreProjects.hidden = true
+toggleProjects.hidden = false
+toggleProjects.onclick = () => {
+  const top = toggleProjects.getBoundingClientRect().top
+  const expanding = moreProjects.hidden
+  moreProjects.hidden = !expanding
+  toggleProjects.setAttribute('aria-expanded', String(expanding))
+  toggleProjects.textContent = expanding ? '프로젝트 접기 ↑' : showLabel
+  if (expanding) {
+    const first = moreProjects.firstElementChild
+    first.focus({preventScroll:true})
+    first.scrollIntoView({block:'nearest'})
+  } else {
+    window.scrollBy(0, toggleProjects.getBoundingClientRect().top - top)
+  }
+}
+</script>`:''}</div></div>
 
 <div class="block" id="log"><div class="heading"><h2>Dwon’s Log</h2><a href="notes/">전체 글 보기 ↗</a></div>
 ${rows.slice(0,3).map(row=>row.html.replace('href="../','href="')).join('')}</div>
