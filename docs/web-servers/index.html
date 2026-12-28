@@ -1,0 +1,465 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기 · Dwon</title><meta name="description" content="프로세스와 스레드, 이벤트 루프로 이해하는 동시 요청 처리"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../code.css">
+<header><a href="../"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
+<main>
+ <article><a href="../">← 전체 글</a><div class="label">Theory / 02</div><h1>NestJS vs Spring Boot: 웹 서버 동작 원리부터 파헤치기</h1>
+ <section><p><img src="../diagram.svg" alt="웹 서버 동작 구조"></p>
+<h2>시작하며</h2>
+<p>나는 컴퓨터공학을 전공하지 않았다. 그래서 CS 지식이 부족한 편인데, 이번 기회에 웹 서버 어플리케이션의 작동 방식을 제대로 정리해보기로 했다. 특히 내가 주로 사용하는 NestJS와, 많은 기업에서 사용하는 Spring Boot의 차이를 깊이 이해하고 싶었다.</p>
+<p>HTTP나 라우팅 같은 개념은 이미 알고 있었지만, <strong>왜 Node.js는 싱글 스레드인데 동시에 여러 요청을 처리할 수 있는지</strong>, <strong>Spring Boot는 왜 멀티 스레드를 사용하는지</strong>에 대한 근본적인 이해가 부족했다.</p>
+<p>이 글에서는 그 의문을 해결하는 과정에서 배운 CS 기초 개념들을 정리했다.</p>
+<hr>
+<h1>1. 프로세스와 스레드</h1>
+<h2>프로세스란?</h2>
+<p><strong>실행 중인 프로그램</strong>이다. 디스크에 저장된 프로그램 파일을 실행하면 메모리에 로드되는데, 이게 프로세스다.</p>
+<pre><code class="language-javascript">[디스크의 프로그램]
+      ↓ 실행
+[메모리에 로드됨] ← 이게 프로세스
+</code></pre>
+<p><strong>특징</strong></p>
+<ul>
+<li>독립적인 메모리 공간 (코드, 데이터, 힙, 스택)</li>
+<li>다른 프로세스와 메모리 공유 안 함</li>
+<li>프로세스 하나가 죽어도 다른 프로세스는 영향 없음</li>
+</ul>
+<p><strong>예시</strong></p>
+<ul>
+<li>Chrome 브라우저 실행 → 프로세스 1개</li>
+<li>VSCode 실행 → 또 다른 프로세스 1개</li>
+<li>Spring Boot 앱 실행 → 또 다른 프로세스 1개</li>
+</ul>
+<h2>스레드란?</h2>
+<p><strong>프로세스 안에서 실제로 실행되는 작업 단위</strong>다.</p>
+<pre><code class="language-javascript">[프로세스]
+  ├─ [스레드1]  ← 실제 일하는 단위
+  ├─ [스레드2]
+  └─ [스레드3]
+     ↑
+   메모리 공유
+</code></pre>
+<p><strong>특징</strong></p>
+<ul>
+<li>같은 프로세스의 스레드들은 메모리 공유</li>
+<li>가볍고 생성/전환 비용이 프로세스보다 저렴</li>
+<li>하나의 스레드가 잘못되면 전체 프로세스 영향</li>
+</ul>
+<p><strong>일상 비유</strong></p>
+<pre><code class="language-javascript">프로세스 = 회사
+스레드 = 직원
+
+회사(프로세스) 안에서
+여러 직원(스레드)이 동시에 일함
+</code></pre>
+<h3>Node.js vs JVM의 차이</h3>
+<pre><code class="language-javascript">[Node.js 프로세스]
+  └─ [메인 스레드 1개]  ← 싱글 스레드
+
+[JVM 프로세스]
+  ├─ [스레드1]
+  ├─ [스레드2]
+  ├─ [스레드3]
+  └─ ... (수백 개 가능)  ← 멀티 스레드
+</code></pre>
+<p>이게 NestJS와 Spring Boot의 <strong>가장 근본적인 차이점</strong>이다.</p>
+<hr>
+<h1>2. CPU와 코어</h1>
+<p><strong>CPU</strong>: 컴퓨터의 두뇌</p>
+<p><strong>코어</strong>: CPU 안의 실제 연산 장치</p>
+<pre><code class="language-javascript">[CPU]
+  ├─ [코어1]  ← 실제 계산하는 부분
+  ├─ [코어2]
+  ├─ [코어3]
+  └─ [코어4]
+</code></pre>
+<p><strong>중요한 포인트</strong></p>
+<ul>
+<li>코어 1개는 <strong>동시에 1개의 스레드만</strong> 실행 가능</li>
+<li>4코어 CPU = 동시에 4개 스레드 실행 가능</li>
+<li>스레드가 4개보다 많으면? → 빠르게 번갈아가며 실행 (컨텍스트 스위칭)</li>
+</ul>
+<hr>
+<h1>3. 컨텍스트 스위칭 (Context Switching)</h1>
+<p><strong>CPU가 한 스레드에서 다른 스레드로 전환하는 것</strong>이다.</p>
+<pre><code class="language-javascript">시간 →
+[코어1]
+0~10ms:  [스레드A 실행]
+           ↓ (저장)
+10~20ms: [스레드B 실행]  ← 컨텍스트 스위칭 발생
+           ↓ (저장)
+20~30ms: [스레드A 재개]  ← 다시 컨텍스트 스위칭
+</code></pre>
+<h2>무슨 일이 일어나나?</h2>
+<ol>
+<li><strong>현재 스레드A 상태 저장</strong>
+<ul>
+<li>레지스터 값</li>
+<li>프로그램 카운터 (어디까지 실행했는지)</li>
+<li>스택 포인터</li>
+</ul>
+</li>
+<li><strong>다음 스레드B 상태 복원</strong>
+<ul>
+<li>이전에 저장한 레지스터 값 로드</li>
+<li>실행 위치로 이동</li>
+</ul>
+</li>
+<li><strong>스레드B 실행</strong></li>
+</ol>
+<h2>비용</h2>
+<ul>
+<li>시간: 수 마이크로초 (μs)</li>
+<li>캐시 미스: CPU 캐시가 무효화됨</li>
+</ul>
+<p><strong>예시로 이해하기</strong></p>
+<pre><code class="language-javascript">책 A를 읽다가 (스레드A)
+  ↓
+책갈피 끼우고 (상태 저장)
+  ↓
+책 B를 펼쳐서 (스레드B 상태 복원)
+  ↓
+책 B를 읽음 (스레드B 실행)
+  ↓
+다시 책 A로... (컨텍스트 스위칭)
+</code></pre>
+<h2>왜 문제가 되나?</h2>
+<p>스레드가 1,000개면...</p>
+<pre><code class="language-javascript">코어가 4개밖에 없는데
+1,000개 스레드를 빠르게 전환하며 실행
+  ↓
+컨텍스트 스위칭 비용이 엄청남
+  ↓
+실제 작업보다 전환하는데 시간 소모
+</code></pre>
+<hr>
+<h1>4. 동기 vs 비동기</h1>
+<h2>동기 (Blocking)</h2>
+<p><strong>작업이 끝날 때까지 기다림</strong></p>
+<pre><code class="language-ts">// 동기 예시
+console.log('1. 시작');
+const result = database.query('SELECT * FROM users');  // 끝날 때까지 대기
+console.log('2. 결과:', result);
+console.log('3. 끝');
+
+// 출력 순서: 1 → 2 → 3 (순차적)
+</code></pre>
+<p><strong>시간 흐름</strong></p>
+<pre><code class="language-javascript">0초: console.log('1. 시작')
+1초: database.query() 시작 → 결과 기다림... 🛑
+4초: database.query() 완료
+4초: console.log('2. 결과')
+4초: console.log('3. 끝')
+</code></pre>
+<h2>비동기 (Non-blocking)</h2>
+<p><strong>작업을 시작하고 기다리지 않음</strong></p>
+<pre><code class="language-ts">// 비동기 예시
+console.log('1. 시작');
+database.query('SELECT * FROM users', (result) =&gt; {
+  console.log('2. 결과:', result);  // 나중에 실행됨
+});
+console.log('3. 끝');
+
+// 출력 순서: 1 → 3 → 2 (비순차적!)
+</code></pre>
+<p><strong>시간 흐름</strong></p>
+<pre><code class="language-javascript">0초: console.log('1. 시작')
+0초: database.query() 시작 (백그라운드)
+0초: console.log('3. 끝')  ← 기다리지 않고 바로 실행
+3초: database.query() 완료 → 콜백 실행
+3초: console.log('2. 결과')
+</code></pre>
+<hr>
+<h1>5. I/O Bound vs CPU Bound</h1>
+<h2>I/O Bound</h2>
+<p><strong>대부분 시간을 I/O 대기에 사용하는 작업</strong></p>
+<p>I/O란? Input/Output</p>
+<ul>
+<li>디스크 읽기/쓰기</li>
+<li>네트워크 통신 (API 호출, DB 조회)</li>
+<li>파일 처리</li>
+</ul>
+<pre><code class="language-ts"><span class="hljs-comment">// I/O Bound 작업</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">getUser</span>(<span class="hljs-params"><span class="hljs-attr">id</span>: <span class="hljs-built_in">string</span></span>) {
+  <span class="hljs-keyword">const</span> user = <span class="hljs-keyword">await</span> db.<span class="hljs-title function_">query</span>(<span class="hljs-string">&#x27;SELECT * FROM users WHERE id = ?&#x27;</span>, id);
+  <span class="hljs-comment">// ↑ CPU는 거의 안 쓰고 DB 응답만 기다림</span>
+  
+  <span class="hljs-keyword">const</span> posts = <span class="hljs-keyword">await</span> api.<span class="hljs-title function_">get</span>(<span class="hljs-string">`/posts?userId=<span class="hljs-subst">${id}</span>`</span>);
+  <span class="hljs-comment">// ↑ CPU는 거의 안 쓰고 API 응답만 기다림</span>
+  
+  <span class="hljs-keyword">return</span> { user, posts };
+}
+</code></pre>
+<p><strong>시간 분석</strong></p>
+<pre><code class="language-javascript">전체 실행 시간: 5초
+- 실제 CPU 사용: 0.01초 (0.2%)
+- I/O 대기: 4.99초 (99.8%)
+</code></pre>
+<h3>Node.js가 유리한 이유</h3>
+<pre><code class="language-javascript">[싱글 스레드]
+요청1: DB 조회 시작 → 대기하지 않고 다음으로
+요청2: API 호출 시작 → 대기하지 않고 다음으로
+요청3: 파일 읽기 시작 → 대기하지 않고 다음으로
+  ↓
+모두 동시에 I/O 진행 중
+  ↓
+먼저 완료된 것부터 처리
+</code></pre>
+<h2>CPU Bound</h2>
+<p><strong>대부분 시간을 CPU 연산에 사용하는 작업</strong></p>
+<pre><code class="language-java"><span class="hljs-comment">// CPU Bound 작업</span>
+<span class="hljs-keyword">public</span> <span class="hljs-type">Image</span> <span class="hljs-title function_">processImage</span><span class="hljs-params">(<span class="hljs-type">byte</span>[] imageData)</span> {
+    <span class="hljs-comment">// 픽셀별 연산</span>
+    <span class="hljs-keyword">for</span> (<span class="hljs-type">int</span> <span class="hljs-variable">i</span> <span class="hljs-operator">=</span> <span class="hljs-number">0</span>; i &lt; imageData.length; i++) {
+        <span class="hljs-comment">// 복잡한 수학 계산</span>
+        imageData[i] = complexCalculation(imageData[i]);
+    }
+    <span class="hljs-keyword">return</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Image</span>(imageData);
+}
+</code></pre>
+<p><strong>시간 분석</strong></p>
+<pre><code class="language-javascript">전체 실행 시간: 5초
+- 실제 CPU 사용: 4.99초 (99.8%)
+- I/O 대기: 0.01초 (0.2%)
+</code></pre>
+<h3>JVM이 유리한 이유</h3>
+<pre><code class="language-javascript">[4코어 CPU]
+[스레드1] → 코어1에서 이미지 처리
+[스레드2] → 코어2에서 이미지 처리
+[스레드3] → 코어3에서 이미지 처리
+[스레드4] → 코어4에서 이미지 처리
+  ↓
+4배 빠르게 처리
+</code></pre>
+<hr>
+<h1>6. 동시성 vs 병렬성</h1>
+<h2>동시성 (Concurrency)</h2>
+<p><strong>여러 작업을 번갈아가며 처리 (실제론 하나씩)</strong></p>
+<pre><code class="language-javascript">[싱글 코어]
+시간 →
+작업A: ■□□■□□■□□
+작업B: □■□□■□□■□
+작업C: □□■□□■□□■
+
+한 번에 하나씩 빠르게 전환
+→ 동시에 진행되는 것처럼 보임
+</code></pre>
+<p><strong>Node.js가 이 방식</strong></p>
+<pre><code class="language-ts"><span class="hljs-comment">// 동시성: 빠르게 번갈아가며 처리</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">handleRequests</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> task1 = <span class="hljs-title function_">fetchUser</span>();     <span class="hljs-comment">// 시작</span>
+  <span class="hljs-keyword">const</span> task2 = <span class="hljs-title function_">fetchPosts</span>();    <span class="hljs-comment">// 시작</span>
+  <span class="hljs-keyword">const</span> task3 = <span class="hljs-title function_">fetchComments</span>(); <span class="hljs-comment">// 시작</span>
+  
+  <span class="hljs-comment">// 세 작업 모두 진행 중</span>
+  <span class="hljs-comment">// 하나의 스레드가 번갈아가며 체크</span>
+}
+</code></pre>
+<h2>병렬성 (Parallelism)</h2>
+<p><strong>여러 작업을 실제로 동시에 처리 (코어 여러 개 사용)</strong></p>
+<pre><code class="language-javascript">[4코어 CPU]
+시간 →
+코어1: ■■■■■■■■■  ← 작업A
+코어2: ■■■■■■■■■  ← 작업B
+코어3: ■■■■■■■■■  ← 작업C
+코어4: ■■■■■■■■■  ← 작업D
+
+정말로 동시에 실행됨
+</code></pre>
+<p><strong>JVM이 이 방식</strong></p>
+<pre><code class="language-java"><span class="hljs-comment">// 병렬성: 실제로 동시 실행</span>
+<span class="hljs-type">ExecutorService</span> <span class="hljs-variable">executor</span> <span class="hljs-operator">=</span> Executors.newFixedThreadPool(<span class="hljs-number">4</span>);
+
+executor.submit(() -&gt; processImage1());  <span class="hljs-comment">// 코어1</span>
+executor.submit(() -&gt; processImage2());  <span class="hljs-comment">// 코어2</span>
+executor.submit(() -&gt; processImage3());  <span class="hljs-comment">// 코어3</span>
+executor.submit(() -&gt; processImage4());  <span class="hljs-comment">// 코어4</span>
+
+<span class="hljs-comment">// 4개 이미지를 정말로 동시에 처리</span>
+</code></pre>
+<hr>
+<h1>7. 이벤트 루프 (Event Loop)</h1>
+<p><strong>Node.js의 핵심 메커니즘</strong></p>
+<pre><code class="language-javascript">┌───────────────────────────┐
+│      Call Stack           │ ← 현재 실행 중인 코드
+└───────────────────────────┘
+            ↓
+┌───────────────────────────┐
+│      Event Loop           │ ← 계속 돌면서 체크
+└───────────────────────────┘
+     ↙         ↓        ↘
+[Timer]   [I/O Poll]  [Check]
+Queue      Queue       Queue
+</code></pre>
+<h2>동작 순서</h2>
+<pre><code class="language-ts"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;1&#x27;</span>);
+
+<span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;2&#x27;</span>);
+}, <span class="hljs-number">0</span>);
+
+<span class="hljs-title class_">Promise</span>.<span class="hljs-title function_">resolve</span>().<span class="hljs-title function_">then</span>(<span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;3&#x27;</span>);
+});
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&#x27;4&#x27;</span>);
+
+<span class="hljs-comment">// 출력: 1 → 4 → 3 → 2</span>
+</code></pre>
+<p><strong>왜 이 순서인가?</strong></p>
+<pre><code class="language-javascript">1. Call Stack: console.log('1') 실행
+2. Call Stack: setTimeout은 Timer Queue로
+3. Call Stack: Promise는 Microtask Queue로
+4. Call Stack: console.log('4') 실행
+5. Call Stack 비었음
+6. Event Loop: Microtask Queue 확인 → '3' 출력
+7. Event Loop: Timer Queue 확인 → '2' 출력
+</code></pre>
+<hr>
+<h1>8. 스레드 풀 (Thread Pool)</h1>
+<p><strong>미리 생성해둔 스레드들의 집합</strong></p>
+<pre><code class="language-javascript">[스레드 풀] (크기: 200)
+  ├─ [스레드1] 대기 중
+  ├─ [스레드2] 대기 중
+  ├─ [스레드3] 요청 처리 중
+  └─ ...
+
+요청 들어옴 → 대기 중인 스레드 할당
+처리 완료 → 스레드 다시 풀로 반환
+</code></pre>
+<h2>왜 사용하나?</h2>
+<ul>
+<li>스레드 생성/삭제 비용이 큼</li>
+<li>미리 만들어두고 재사용</li>
+<li>개수 제한으로 리소스 관리</li>
+</ul>
+<p><strong>Spring Boot 설정</strong></p>
+<pre><code class="language-yaml">server:
+  tomcat:
+    threads:
+      max: 200        # 최대 200개 스레드
+      min-spare: 10   # 최소 10개는 대기
+</code></pre>
+<p><strong>요청이 200개를 넘으면?</strong></p>
+<pre><code class="language-javascript">201번째 요청 → 대기 큐에 추가
+스레드 하나 완료 → 대기 큐에서 꺼내서 처리
+</code></pre>
+<hr>
+<h1>9. NestJS vs Spring Boot 비교</h1>
+<h2>NestJS (Node.js)</h2>
+<h3>특징</h3>
+<ul>
+<li><strong>싱글 스레드 + 이벤트 루프 모델</strong></li>
+<li><strong>Non-blocking I/O</strong>: I/O 작업 중에도 다른 요청 처리 가능</li>
+<li><strong>메모리 효율적</strong>: 스레드가 하나라서 메모리 사용량 적음</li>
+<li><strong>컨텍스트 스위칭 없음</strong>: 스레드 전환 비용 없음</li>
+</ul>
+<h3>장점</h3>
+<p>✅ I/O 바운드 작업에 강함</p>
+<ul>
+<li>채팅 서버</li>
+<li>실시간 알림</li>
+<li>API 게이트웨이</li>
+</ul>
+<h3>단점</h3>
+<p>❌ CPU 연산이 많으면 전체가 멈춤</p>
+<ul>
+<li>이미지 처리</li>
+<li>동영상 인코딩</li>
+<li>복잡한 계산</li>
+</ul>
+<h2>Spring Boot (JVM)</h2>
+<h3>특징</h3>
+<ul>
+<li><strong>멀티 스레드 모델</strong></li>
+<li><strong>Blocking I/O (기본)</strong>: 각 요청이 스레드 하나를 점유</li>
+<li><strong>멀티 스레드</strong>: CPU 연산을 여러 코어에서 병렬 처리</li>
+<li><strong>메모리 사용량 큼</strong>: 스레드 하나당 ~1MB 메모리</li>
+</ul>
+<h3>장점</h3>
+<p>✅ CPU 바운드 작업에 강함</p>
+<ul>
+<li>데이터 분석</li>
+<li>복잡한 비즈니스 로직</li>
+<li>병렬 처리가 필요한 작업</li>
+</ul>
+<p>✅ 트랜잭션이 복잡할 때</p>
+<ul>
+<li>금융 시스템</li>
+<li>ERP 시스템</li>
+</ul>
+<h3>단점</h3>
+<p>❌ I/O 대기 중에도 스레드 점유</p>
+<p>❌ 컨텍스트 스위칭 비용 발생</p>
+<hr>
+<h1>10. 실제 비교: 동시 요청 10,000개 처리</h1>
+<h2>Node.js (NestJS)</h2>
+<pre><code class="language-javascript">[메인 스레드 1개]
+ ↓
+요청 10,000개를 빠르게 순회하며
+I/O 작업만 시작하고 넘김
+ ↓
+메모리: ~50MB
+응답 시간: I/O 속도에 의존
+</code></pre>
+<h2>JVM (Spring Boot)</h2>
+<pre><code class="language-javascript">[스레드 풀 200개]
+ ↓
+요청 200개씩 처리
+나머지 9,800개는 대기
+ ↓
+메모리: ~200MB
+응답 시간: 스레드 풀 크기에 의존
+</code></pre>
+<hr>
+<h1>비교 표</h1>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>NestJS (Node.js)</th>
+<th>Spring Boot (JVM)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>동시성 모델</td>
+<td>싱글 스레드 + 이벤트 루프</td>
+<td>멀티 스레드</td>
+</tr>
+<tr>
+<td>I/O 처리</td>
+<td>Non-blocking (기본)</td>
+<td>Blocking (기본)</td>
+</tr>
+<tr>
+<td>CPU 연산</td>
+<td>약함</td>
+<td>강함</td>
+</tr>
+<tr>
+<td>메모리</td>
+<td>효율적</td>
+<td>많이 사용</td>
+</tr>
+<tr>
+<td>비동기</td>
+<td>기본 제공</td>
+<td>선택 사항</td>
+</tr>
+<tr>
+<td>적합한 작업</td>
+<td>I/O Bound</td>
+<td>CPU Bound</td>
+</tr>
+<tr>
+<td>컨텍스트 스위칭</td>
+<td>거의 없음</td>
+<td>빈번함</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h1>마치며</h1>
+<p>이번 학습을 통해 <strong>NestJS와 Spring Boot의 근본적인 차이</strong>를 이해할 수 있었다. 단순히 &quot;Node.js는 빠르다&quot;, &quot;Java는 안정적이다&quot;가 아니라, <strong>왜 그런지</strong>를 프로세스, 스레드, I/O, CPU 레벨에서 이해하게 됐다.</p>
+<p>특히 &quot;왜 Node.js는 싱글 스레드인데 동시에 여러 요청을 처리할 수 있는가?&quot;라는 의문이 이벤트 루프와 Non-blocking I/O 개념으로 명확하게 해결됐다.</p>
+<p>앞으로 프레임워크를 선택할 때는 단순히 &quot;익숙함&quot;이 아니라, **서비스의 특성(I/O Bound vs CPU Bound)**​을 고려해서 결정해야겠다는 생각이 들었다.</p>
+<p>CS 지식이 부족하다고 생각했는데, 이렇게 하나씩 정리하다 보니 실무 경험과 연결되면서 이해가 훨씬 잘 됐다. 앞으로도 궁금한 개념들을 이렇게 정리해 나가야겠다.</p>
+</section><a class="next" href="../hashmap/">다음 글 ↗　HashMap의 내부 동작 원리와 시간 복잡도</a></article></main><footer><a href="../">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>

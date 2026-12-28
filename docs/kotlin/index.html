@@ -1,0 +1,333 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kotlin · Dwon</title><meta name="description" content="Spring Boot로 게시판을 만들며 배운 코틀린 문법과 CRUD"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../code.css">
+<header><a href="../"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
+<main>
+ <article><a href="../">← 전체 글</a><div class="label">Technique / 06</div><h1>Kotlin</h1>
+ <section><h1>Kotlin + Spring Boot 게시판 프로젝트 학습 기록</h1>
+<h2>프로젝트 시작</h2>
+<p>Kotlin과 Spring Boot를 함께 사용해서 간단한 게시판을 만들어보기로 했다. 기존에 Java로 Spring Boot를 써본 적은 있지만, Kotlin은 처음이라 새롭게 배우는 기분이었다.</p>
+<p><strong>개발 환경</strong></p>
+<ul>
+<li>Spring Boot 4.0.1</li>
+<li>Kotlin 2.2.21</li>
+<li>Gradle (Kotlin DSL)</li>
+<li>MySQL</li>
+<li>JDK 21</li>
+</ul>
+<h2>Gradle 설정부터 시작했다</h2>
+<p><code>build.gradle.kts</code> 파일을 작성하면서 Kotlin DSL의 문법에 적응해야 했다. Java와 다르게 문자열 처리나 함수 호출 방식이 조금 달랐다.</p>
+<pre><code class="language-kotlin">plugins {
+    kotlin(<span class="hljs-string">&quot;jvm&quot;</span>) version <span class="hljs-string">&quot;2.2.21&quot;</span>
+    kotlin(<span class="hljs-string">&quot;plugin.spring&quot;</span>) version <span class="hljs-string">&quot;2.2.21&quot;</span>
+    kotlin(<span class="hljs-string">&quot;plugin.jpa&quot;</span>) version <span class="hljs-string">&quot;2.2.21&quot;</span>
+    id(<span class="hljs-string">&quot;org.springframework.boot&quot;</span>) version <span class="hljs-string">&quot;4.0.1&quot;</span>
+    id(<span class="hljs-string">&quot;io.spring.dependency-management&quot;</span>) version <span class="hljs-string">&quot;1.1.7&quot;</span>
+}
+</code></pre>
+<p>Kotlin에서 JPA를 사용하려면 <code>kotlin-plugin-jpa</code> 플러그인이 필요하다는 걸 알았다. 이게 없으면 Entity 클래스가 제대로 동작하지 않는다.</p>
+<p>주요 의존성들:</p>
+<ul>
+<li><code>spring-boot-starter-web</code> - REST API 만들 때 필요했다</li>
+<li><code>spring-boot-starter-data-jpa</code> - 데이터베이스 연동용</li>
+<li><code>mysql-connector-j</code> - MySQL 드라이버</li>
+<li><code>spring-boot-devtools</code> - 코드 수정하면 자동으로 재시작되는 편리한 기능</li>
+</ul>
+<h2>Entity 클래스를 만들었다</h2>
+<p>처음으로 Kotlin으로 JPA Entity를 작성해봤다. Java와는 확실히 다른 느낌이었다.</p>
+<pre><code class="language-kotlin"><span class="hljs-meta">@Entity</span>
+<span class="hljs-meta">@Table(name = <span class="hljs-string">&quot;board&quot;</span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">Board</span>(
+    <span class="hljs-meta">@Id</span>
+    <span class="hljs-meta">@GeneratedValue(strategy = GenerationType.IDENTITY)</span>
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;pk&quot;</span>)</span>
+    <span class="hljs-keyword">val</span> id: <span class="hljs-built_in">Long</span>? = <span class="hljs-literal">null</span>,
+
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;title&quot;</span>, length = 128, nullable = false)</span>
+    <span class="hljs-keyword">var</span> title: String,
+
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;content&quot;</span>, columnDefinition = <span class="hljs-string">&quot;TEXT&quot;</span>, nullable = false)</span>
+    <span class="hljs-keyword">var</span> content: String,
+
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;password&quot;</span>, length = 32, nullable = false)</span>
+    <span class="hljs-keyword">var</span> password: String,
+
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;view_count&quot;</span>, nullable = false)</span>
+    <span class="hljs-keyword">var</span> viewCount: <span class="hljs-built_in">Int</span> = <span class="hljs-number">0</span>,
+
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;updated_at&quot;</span>)</span>
+    <span class="hljs-keyword">var</span> updatedAt: LocalDateTime? = <span class="hljs-literal">null</span>,
+
+    <span class="hljs-meta">@Column(name = <span class="hljs-string">&quot;created_at&quot;</span>, nullable = false, updatable = false)</span>
+    <span class="hljs-keyword">val</span> createdAt: LocalDateTime = LocalDateTime.now()
+)
+</code></pre>
+<p>여기서 배운 것들:</p>
+<ul>
+<li><code>val</code>은 불변(immutable), <code>var</code>는 가변(mutable)이다</li>
+<li><code>id: Long?</code>처럼 물음표를 붙이면 null이 가능하다는 의미다</li>
+<li>생성자에서 바로 필드를 선언할 수 있어서 코드가 훨씬 간결했다</li>
+<li>기본값 설정도 간단하게 할 수 있다 (<code>viewCount = 0</code>)</li>
+</ul>
+<p>Java였다면 getter/setter를 일일이 만들어야 했을 텐데, Kotlin은 자동으로 생성해준다.</p>
+<h2>DTO를 만들었다</h2>
+<p>Entity를 그대로 API 응답으로 보내면 안 된다는 건 알고 있었다. 그래서 DTO를 만들었는데, Kotlin의 <code>data class</code>가 정말 편리했다.</p>
+<pre><code class="language-kotlin"><span class="hljs-keyword">data</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">BoardRequest</span>(
+    <span class="hljs-keyword">val</span> title: String,
+    <span class="hljs-keyword">val</span> content: String,
+    <span class="hljs-keyword">val</span> password: String
+)
+
+<span class="hljs-keyword">data</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">BoardResponse</span>(
+    <span class="hljs-keyword">val</span> id: <span class="hljs-built_in">Long</span>,
+    <span class="hljs-keyword">val</span> title: String,
+    <span class="hljs-keyword">val</span> content: String,
+    <span class="hljs-keyword">val</span> viewCount: <span class="hljs-built_in">Int</span>,
+    <span class="hljs-keyword">val</span> createdAt: LocalDateTime,
+    <span class="hljs-keyword">val</span> updatedAt: LocalDateTime?
+) {
+    <span class="hljs-keyword">companion</span> <span class="hljs-keyword">object</span> {
+        <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">from</span><span class="hljs-params">(board: <span class="hljs-type">Board</span>)</span></span>: BoardResponse {
+            <span class="hljs-keyword">return</span> BoardResponse(
+                id = board.id!!,
+                title = board.title,
+                content = board.content,
+                viewCount = board.viewCount,
+                createdAt = board.createdAt,
+                updatedAt = board.updatedAt
+            )
+        }
+    }
+}
+</code></pre>
+<p><code>data class</code>로 선언하면 <code>equals()</code>, <code>hashCode()</code>, <code>toString()</code> 메서드를 자동으로 만들어준다. Java에서 Lombok의 <code>@Data</code>와 비슷하지만, 언어 차원에서 지원한다는 게 더 좋았다.</p>
+<p><code>companion object</code>는 Java의 static 메서드 같은 거다. <code>BoardResponse.from(board)</code> 형태로 Entity를 DTO로 변환할 수 있게 만들었다.</p>
+<h2>Repository를 만들었다</h2>
+<p>Spring Data JPA의 Repository는 정말 간단했다.</p>
+<pre><code class="language-kotlin"><span class="hljs-meta">@Repository</span>
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">BoardRepository</span> : <span class="hljs-type">JpaRepository</span>&lt;<span class="hljs-type">Board, Long</span>&gt;
+</code></pre>
+<p>이게 끝이다. 인터페이스만 선언하면 Spring이 알아서 구현체를 만들어준다. <code>findAll()</code>, <code>findById()</code>, <code>save()</code>, <code>delete()</code> 같은 기본 메서드들을 바로 사용할 수 있다.</p>
+<h2>Service 계층을 구현했다</h2>
+<p>비즈니스 로직을 담당하는 Service를 만들었다. 여기서 트랜잭션 관리도 함께 했다.</p>
+<pre><code class="language-kotlin"><span class="hljs-meta">@Service</span>
+<span class="hljs-meta">@Transactional(readOnly = true)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BoardService</span>(
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">val</span> boardRepository: BoardRepository
+) {
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">findAll</span><span class="hljs-params">()</span></span>: List&lt;BoardResponse&gt; {
+        <span class="hljs-keyword">return</span> boardRepository.findAll().map { BoardResponse.from(it) }
+    }
+
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">findById</span><span class="hljs-params">(id: <span class="hljs-type">Long</span>)</span></span>: BoardResponse {
+        <span class="hljs-keyword">val</span> board = boardRepository.findById(id)
+            .orElseThrow { NoSuchElementException(<span class="hljs-string">&quot;Board not found with id: <span class="hljs-variable">$id</span>&quot;</span>) }
+        <span class="hljs-keyword">return</span> BoardResponse.from(board)
+    }
+
+    <span class="hljs-meta">@Transactional</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">create</span><span class="hljs-params">(request: <span class="hljs-type">BoardRequest</span>)</span></span>: BoardResponse {
+        <span class="hljs-keyword">val</span> board = Board(
+            title = request.title,
+            content = request.content,
+            password = request.password
+        )
+        <span class="hljs-keyword">val</span> saved = boardRepository.save(board)
+        <span class="hljs-keyword">return</span> BoardResponse.from(saved)
+    }
+
+    <span class="hljs-meta">@Transactional</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">update</span><span class="hljs-params">(id: <span class="hljs-type">Long</span>, request: <span class="hljs-type">BoardUpdateRequest</span>)</span></span>: BoardResponse {
+        <span class="hljs-keyword">val</span> board = boardRepository.findById(id)
+            .orElseThrow { NoSuchElementException(<span class="hljs-string">&quot;Board not found with id: <span class="hljs-variable">$id</span>&quot;</span>) }
+
+        <span class="hljs-keyword">if</span> (board.password != request.password) {
+            <span class="hljs-keyword">throw</span> IllegalArgumentException(<span class="hljs-string">&quot;Password does not match&quot;</span>)
+        }
+
+        board.title = request.title
+        board.content = request.content
+        board.updatedAt = LocalDateTime.now()
+
+        <span class="hljs-keyword">return</span> BoardResponse.from(board)
+    }
+
+    <span class="hljs-meta">@Transactional</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">delete</span><span class="hljs-params">(id: <span class="hljs-type">Long</span>, password: <span class="hljs-type">String</span>)</span></span> {
+        <span class="hljs-keyword">val</span> board = boardRepository.findById(id)
+            .orElseThrow { NoSuchElementException(<span class="hljs-string">&quot;Board not found with id: <span class="hljs-variable">$id</span>&quot;</span>) }
+
+        <span class="hljs-keyword">if</span> (board.password != password) {
+            <span class="hljs-keyword">throw</span> IllegalArgumentException(<span class="hljs-string">&quot;Password does not match&quot;</span>)
+        }
+
+        boardRepository.delete(board)
+    }
+}
+</code></pre>
+<p>여기서 배운 것들:</p>
+<ul>
+<li>클래스 레벨에 <code>@Transactional(readOnly = true)</code>를 붙이면 모든 메서드가 읽기 전용 트랜잭션으로 동작한다</li>
+<li>쓰기 작업(create, update, delete)에는 별도로 <code>@Transactional</code>을 붙여서 덮어쓴다</li>
+<li>Kotlin의 <code>.map { }</code> 같은 람다 표현식이 정말 간결하고 읽기 좋았다</li>
+<li>생성자 주입은 <code>private val</code>로 간단하게 할 수 있다</li>
+</ul>
+<p>update 메서드를 보면 <code>board.title = request.title</code>처럼 직접 값을 변경만 하는데도 DB에 반영된다. 이게 JPA의 Dirty Checking(변경 감지) 기능이다. 트랜잭션이 끝날 때 자동으로 UPDATE 쿼리가 나간다.</p>
+<h2>Controller를 만들었다</h2>
+<p>REST API의 진입점인 Controller를 작성했다.</p>
+<pre><code class="language-kotlin"><span class="hljs-meta">@RestController</span>
+<span class="hljs-meta">@RequestMapping(<span class="hljs-string">&quot;/board&quot;</span>)</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">BoardController</span>(
+    <span class="hljs-keyword">private</span> <span class="hljs-keyword">val</span> boardService: BoardService
+) {
+    <span class="hljs-meta">@GetMapping</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">findAll</span><span class="hljs-params">()</span></span>: ResponseEntity&lt;List&lt;BoardResponse&gt;&gt; {
+        <span class="hljs-keyword">return</span> ResponseEntity.ok(boardService.findAll())
+    }
+
+    <span class="hljs-meta">@GetMapping(<span class="hljs-string">&quot;/{id}&quot;</span>)</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">findById</span><span class="hljs-params">(<span class="hljs-meta">@PathVariable</span> id: <span class="hljs-type">Long</span>)</span></span>: ResponseEntity&lt;BoardResponse&gt; {
+        <span class="hljs-keyword">return</span> ResponseEntity.ok(boardService.findById(id))
+    }
+
+    <span class="hljs-meta">@PostMapping</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">create</span><span class="hljs-params">(<span class="hljs-meta">@RequestBody</span> request: <span class="hljs-type">BoardRequest</span>)</span></span>: ResponseEntity&lt;BoardResponse&gt; {
+        <span class="hljs-keyword">return</span> ResponseEntity.status(HttpStatus.CREATED).body(boardService.create(request))
+    }
+
+    <span class="hljs-meta">@PutMapping(<span class="hljs-string">&quot;/{id}&quot;</span>)</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">update</span><span class="hljs-params">(
+        <span class="hljs-meta">@PathVariable</span> id: <span class="hljs-type">Long</span>,
+        <span class="hljs-meta">@RequestBody</span> request: <span class="hljs-type">BoardUpdateRequest</span>
+    )</span></span>: ResponseEntity&lt;BoardResponse&gt; {
+        <span class="hljs-keyword">return</span> ResponseEntity.ok(boardService.update(id, request))
+    }
+
+    <span class="hljs-meta">@DeleteMapping(<span class="hljs-string">&quot;/{id}&quot;</span>)</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">delete</span><span class="hljs-params">(
+        <span class="hljs-meta">@PathVariable</span> id: <span class="hljs-type">Long</span>,
+        <span class="hljs-meta">@RequestParam</span> password: <span class="hljs-type">String</span>
+    )</span></span>: ResponseEntity&lt;<span class="hljs-built_in">Void</span>&gt; {
+        boardService.delete(id, password)
+        <span class="hljs-keyword">return</span> ResponseEntity.noContent().build()
+    }
+}
+</code></pre>
+<p>RESTful API 설계 원칙대로 만들었다:</p>
+<ul>
+<li>GET <code>/board</code> - 전체 목록 조회</li>
+<li>GET <code>/board/{id}</code> - 단건 조회</li>
+<li>POST <code>/board</code> - 생성 (201 Created 반환)</li>
+<li>PUT <code>/board/{id}</code> - 수정</li>
+<li>DELETE <code>/board/{id}</code> - 삭제 (204 No Content 반환)</li>
+</ul>
+<p>Kotlin에서는 함수의 파라미터가 여러 줄이면 읽기 좋게 정렬할 수 있다.</p>
+<h2>CORS 설정을 추가했다</h2>
+<p>프론트엔드와 연동할 때 CORS 에러가 나는 걸 대비해서 미리 설정했다.</p>
+<pre><code class="language-kotlin"><span class="hljs-meta">@Configuration</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">CorsConfig</span> {
+    <span class="hljs-meta">@Bean</span>
+    <span class="hljs-function"><span class="hljs-keyword">fun</span> <span class="hljs-title">corsFilter</span><span class="hljs-params">()</span></span>: CorsFilter {
+        <span class="hljs-keyword">val</span> config = CorsConfiguration()
+        config.allowCredentials = <span class="hljs-literal">true</span>
+        config.addAllowedOriginPattern(<span class="hljs-string">&quot;*&quot;</span>)
+        config.addAllowedHeader(<span class="hljs-string">&quot;*&quot;</span>)
+        config.addAllowedMethod(<span class="hljs-string">&quot;*&quot;</span>)
+
+        <span class="hljs-keyword">val</span> source = UrlBasedCorsConfigurationSource()
+        source.registerCorsConfiguration(<span class="hljs-string">&quot;/**&quot;</span>, config)
+
+        <span class="hljs-keyword">return</span> CorsFilter(source)
+    }
+}
+</code></pre>
+<p>개발 환경에서는 편하게 모든 출처를 허용했다. 하지만 실제 서비스할 때는 보안을 위해 특정 도메인만 허용해야 한다는 걸 알고 있다.</p>
+<h2>데이터베이스 연결 설정</h2>
+<p><a href="http://application.properties"><code>application.properties</code></a> 파일에 MySQL 연결 정보를 설정했다.</p>
+<pre><code class="language-javascript">spring.<span class="hljs-property">datasource</span>.<span class="hljs-property">url</span>=<span class="hljs-attr">jdbc</span>:<span class="hljs-attr">mysql</span>:<span class="hljs-comment">//localhost:3306/dwonslog?useSSL=false&amp;serverTimezone=Asia/Seoul&amp;characterEncoding=UTF-8</span>
+spring.<span class="hljs-property">datasource</span>.<span class="hljs-property">username</span>=root
+spring.<span class="hljs-property">datasource</span>.<span class="hljs-property">driver</span>-<span class="hljs-keyword">class</span>-name=com.<span class="hljs-property">mysql</span>.<span class="hljs-property">cj</span>.<span class="hljs-property">jdbc</span>.<span class="hljs-property">Driver</span>
+
+spring.<span class="hljs-property">jpa</span>.<span class="hljs-property">hibernate</span>.<span class="hljs-property">ddl</span>-auto=update
+spring.<span class="hljs-property">jpa</span>.<span class="hljs-property">show</span>-sql=<span class="hljs-literal">true</span>
+spring.<span class="hljs-property">jpa</span>.<span class="hljs-property">properties</span>.<span class="hljs-property">hibernate</span>.<span class="hljs-property">format_sql</span>=<span class="hljs-literal">true</span>
+spring.<span class="hljs-property">jpa</span>.<span class="hljs-property">properties</span>.<span class="hljs-property">hibernate</span>.<span class="hljs-property">dialect</span>=org.<span class="hljs-property">hibernate</span>.<span class="hljs-property">dialect</span>.<span class="hljs-property">MySQLDialect</span>
+</code></pre>
+<p><code>ddl-auto=update</code>로 설정하면 Entity 클래스를 수정할 때마다 자동으로 테이블 스키마가 변경된다. 개발할 때는 편하지만, 실제 운영 환경에서는 <code>validate</code>나 <code>none</code>으로 설정해야 한다.</p>
+<p><code>show-sql=true</code>는 JPA가 실행하는 SQL 쿼리를 콘솔에 보여준다. 어떤 쿼리가 나가는지 확인하면서 공부하기 좋았다.</p>
+<h2>실행해보고 테스트했다</h2>
+<p>Postman으로 API를 하나씩 테스트해봤다.</p>
+<p><strong>게시글 생성 (POST /board)</strong></p>
+<pre><code class="language-json">{
+  &quot;title&quot;: &quot;첫 번째 게시글&quot;,
+  &quot;content&quot;: &quot;Kotlin과 Spring Boot로 만들어봤습니다.&quot;,
+  &quot;password&quot;: &quot;1234&quot;
+}
+</code></pre>
+<p><strong>전체 조회 (GET /board)</strong></p>
+<p>응답으로 게시글 목록이 잘 나왔다.</p>
+<p><strong>수정 (PUT /board/1)</strong></p>
+<p>비밀번호 검증이 제대로 동작하는지 확인했다. 틀린 비밀번호를 넣으면 400 에러가 나왔다.</p>
+<p><strong>삭제 (DELETE /board/1?password=1234)</strong></p>
+<p>삭제도 비밀번호를 확인한 후 진행됐다.</p>
+<h2>Kotlin을 써보니 좋았던 점</h2>
+<h3>1. 코드가 짧아졌다</h3>
+<p>Java에 비해 보일러플레이트 코드가 확실히 줄었다. getter/setter, equals, hashCode 같은 걸 일일이 만들거나 Lombok을 쓸 필요가 없었다.</p>
+<h3>2. Null 안전성</h3>
+<p><code>String?</code>처럼 명시적으로 nullable을 표시하니까 NPE(NullPointerException) 걱정이 줄었다. 컴파일 타임에 null 체크를 강제하는 게 마음에 들었다.</p>
+<h3>3. 함수형 프로그래밍</h3>
+<pre><code class="language-kotlin">boardRepository.findAll().map { BoardResponse.from(it) }
+</code></pre>
+<p>이런 식으로 람다와 고차 함수를 쓰니까 코드가 훨씬 읽기 쉬웠다.</p>
+<h3>4. Named Arguments</h3>
+<pre><code class="language-kotlin"><span class="hljs-keyword">val</span> board = Board(
+    title = request.title,
+    content = request.content,
+    password = request.password
+)
+</code></pre>
+<p>파라미터 이름을 명시할 수 있어서 코드의 가독성이 좋아졌다.</p>
+<h2>프로젝트 구조</h2>
+<p>최종적으로 만든 구조는 다음과 같다:</p>
+<pre><code class="language-javascript">com.<span class="hljs-property">dwon</span>.<span class="hljs-property">KotlinSpringBoot</span>/
+├── config/
+│   └── <span class="hljs-title class_">CorsConfig</span>.<span class="hljs-property">kt</span>
+├── controller/
+│   ├── <span class="hljs-title class_">BoardController</span>.<span class="hljs-property">kt</span>
+│   └── <span class="hljs-title class_">HelloController</span>.<span class="hljs-property">kt</span>
+├── dto/
+│   └── <span class="hljs-title class_">BoardDto</span>.<span class="hljs-property">kt</span>
+├── entity/
+│   ├── <span class="hljs-title class_">Board</span>.<span class="hljs-property">kt</span>
+│   └── <span class="hljs-title class_">Comment</span>.<span class="hljs-property">kt</span>
+├── repository/
+│   ├── <span class="hljs-title class_">BoardRepository</span>.<span class="hljs-property">kt</span>
+│   └── <span class="hljs-title class_">CommentRepository</span>.<span class="hljs-property">kt</span>
+└── service/
+    └── <span class="hljs-title class_">BoardService</span>.<span class="hljs-property">kt</span>
+</code></pre>
+<p>전형적인 레이어드 아키텍처다. Controller → Service → Repository → Entity 순으로 의존한다.</p>
+<h2>배운 점 정리</h2>
+<ol>
+<li><strong>Kotlin으로 Spring Boot를 사용하는 방법</strong> - Java와 거의 비슷하지만 문법이 더 간결했다</li>
+<li><strong>JPA Entity 설계</strong> - <code>val</code>/<code>var</code>, nullable 타입을 적절히 활용하는 법</li>
+<li><strong>DTO 패턴</strong> - Entity와 API 응답을 분리하는 이유를 이해했다</li>
+<li><strong>RESTful API 설계</strong> - HTTP 메서드와 상태 코드를 올바르게 사용하는 법</li>
+<li><strong>트랜잭션 관리</strong> - <code>@Transactional</code>을 언제 어떻게 써야 하는지</li>
+<li><strong>Dirty Checking</strong> - JPA가 자동으로 변경사항을 감지하고 UPDATE 쿼리를 날리는 원리</li>
+</ol>
+<h2>아쉬운 점과 개선할 부분</h2>
+<h3>1. 비밀번호 평문 저장</h3>
+<p>지금은 비밀번호를 그대로 DB에 저장하고 있다. 실제로는 BCrypt 같은 해시 알고리즘으로 암호화해야 한다.</p>
+<h3>2. 전역 예외 처리</h3>
+<p>지금은 Service에서 예외를 던지면 그대로 클라이언트에게 전달된다. <code>@ControllerAdvice</code>를 사용해서 전역 예외 처리를 추가하면 더 깔끔한 에러 응답을 만들 수 있을 것 같다.</p>
+<h3>3. 페이징 처리</h3>
+<p>게시글이 많아지면 전체 조회가 느려질 수 있다. Spring Data JPA의 <code>Pageable</code>을 사용해서 페이징을 구현해야 한다.</p>
+<h3>4. 조회수 증가</h3>
+<p>조회수(viewCount) 필드는 만들어뒀지만 실제로 증가시키는 로직은 아직 구현하지 않았다.</p>
+<h3>5. 테스트 코드</h3>
+<p>단위 테스트나 통합 테스트를 전혀 작성하지 않았다. 실무에서는 테스트가 필수인데, 다음에는 꼭 추가해봐야겠다.</p>
+<h3>6. API 문서화</h3>
+<p>Swagger나 SpringDoc을 사용해서 API 문서를 자동으로 생성하면 좋을 것 같다.</p>
+<h2>마치며</h2>
+<p>Kotlin과 Spring Boot를 함께 사용해보니 확실히 Java보다 생산성이 높다는 걸 느꼈다. 코드도 간결하고 null 안전성도 보장되니까 안심하고 개발할 수 있었다.</p>
+<p>다음에는 더 복잡한 기능들(파일 업로드, 댓글, 인증/인가 등)을 추가해보고 싶다. 그리고 테스트 코드도 제대로 작성해봐야겠다.</p>
+</section><a class="next" href="../bst/">다음 글 ↗　이진 탐색 트리(BST)와 균형 이진 탐색 트리</a></article></main><footer><a href="../">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>

@@ -1,0 +1,271 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NestJS와 TypeORM 연결 · Dwon</title><meta name="description" content="환경 변수 설정부터 엔티티 정의와 테스트까지"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../code.css">
+<header><a href="../"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
+<main>
+ <article><a href="../">← 전체 글</a><div class="label">Technique / 05</div><h1>NestJS와 TypeORM 연결</h1>
+ <section><h1>왜 NestJS와 TypeORM을 연결하려고 했나?</h1>
+<p>대규모 트래픽 상황을 재현하려면 실제 데이터베이스와 연동된 API 서버가 필요했다. NestJS는 TypeScript 기반의 Node.js 프레임워크이고, TypeORM은 TypeScript에서 사용할 수 있는 대표적인 ORM이다. 두 가지를 조합하면 타입 안정성을 유지하면서도 빠르게 백엔드 API를 구축할 수 있다.</p>
+<p>앞으로 부하 테스트, 캐싱 전략, DB 인덱싱 등 다양한 성능 최적화 실험을 진행할 예정이기 때문에 기본 세팅을 확실하게 잡아두는 것이 중요했다.</p>
+<h1>프로젝트 구조 파악하기</h1>
+<p>먼저 전체 구조를 살펴봤다. NestJS의 모듈 시스템을 이해하는 게 핵심이었다.</p>
+<pre><code class="language-javascript">src/
+├── app.module.ts        # 루트 모듈
+├── app.controller.ts    # 기본 컨트롤러
+├── app.service.ts       # 기본 서비스
+├── main.ts              # 애플리케이션 진입점
+├── database/            # DB 설정 모듈
+│   ├── database.module.ts
+│   ├── database.config.ts
+│   └── index.ts
+└── entities/            # TypeORM 엔티티
+    ├── board.entity.ts
+    ├── comment.entity.ts
+    └── index.ts
+</code></pre>
+<p>NestJS는 모듈 기반 아키텍처를 사용한다. <code>AppModule</code>이 최상위 모듈이고, 여기에 <code>DatabaseModule</code>을 import해서 사용하는 구조다.</p>
+<h1>환경 변수 설정부터 시작했다</h1>
+<p>데이터베이스 연결 정보를 하드코딩하면 안 되니까 환경 변수로 관리하기로 했다. NestJS의 <code>@nestjs/config</code> 패키지를 사용했다.</p>
+<h2>ConfigModule 전역 설정</h2>
+<p><code>app.module.ts</code>에서 ConfigModule을 전역으로 설정했다:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Module</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/common&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">ConfigModule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/config&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppController</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./app.controller&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppService</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./app.service&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">DatabaseModule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./database&#x27;</span>;
+
+<span class="hljs-meta">@Module</span>({
+  <span class="hljs-attr">imports</span>: [
+    <span class="hljs-title class_">ConfigModule</span>.<span class="hljs-title function_">forRoot</span>({
+      <span class="hljs-attr">isGlobal</span>: <span class="hljs-literal">true</span>,
+      <span class="hljs-attr">envFilePath</span>: <span class="hljs-string">&#x27;.env&#x27;</span>,
+    }),
+    <span class="hljs-title class_">DatabaseModule</span>,
+  ],
+  <span class="hljs-attr">controllers</span>: [<span class="hljs-title class_">AppController</span>],
+  <span class="hljs-attr">providers</span>: [<span class="hljs-title class_">AppService</span>],
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AppModule</span> {}
+</code></pre>
+<p><code>isGlobal: true</code>로 설정하면 모든 모듈에서 ConfigService를 사용할 수 있다. 매번 import할 필요가 없어서 편리했다.</p>
+<h2>database.config.ts 작성</h2>
+<p>데이터베이스 설정을 별도 파일로 분리했다. <code>registerAs</code>를 사용하면 네임스페이스별로 설정을 그룹화할 수 있다:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { registerAs } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/config&#x27;</span>;
+
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">default</span> <span class="hljs-title function_">registerAs</span>(<span class="hljs-string">&#x27;database&#x27;</span>, <span class="hljs-function">() =&gt;</span> ({
+  <span class="hljs-attr">host</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">DB_HOST</span> || <span class="hljs-string">&#x27;localhost&#x27;</span>,
+  <span class="hljs-attr">port</span>: <span class="hljs-built_in">parseInt</span>(process.<span class="hljs-property">env</span>.<span class="hljs-property">DB_PORT</span> ?? <span class="hljs-string">&#x27;10&#x27;</span>, <span class="hljs-number">10</span>) || <span class="hljs-number">3306</span>,
+  <span class="hljs-attr">username</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">DB_USERNAME</span> || <span class="hljs-string">&#x27;root&#x27;</span>,
+  <span class="hljs-attr">password</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">DB_PASSWORD</span> || <span class="hljs-string">&#x27;password&#x27;</span>,
+  <span class="hljs-attr">database</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">DB_DATABASE</span> || <span class="hljs-string">&#x27;massive_traffic&#x27;</span>,
+  <span class="hljs-attr">synchronize</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">NODE_ENV</span> !== <span class="hljs-string">&#x27;production&#x27;</span>,
+  <span class="hljs-attr">logging</span>: process.<span class="hljs-property">env</span>.<span class="hljs-property">NODE_ENV</span> !== <span class="hljs-string">&#x27;production&#x27;</span>,
+}));
+</code></pre>
+<p>여기서 중요한 부분:</p>
+<ul>
+<li><code>synchronize</code>와 <code>logging</code>을 프로덕션에서는 끈다</li>
+<li><code>synchronize: true</code>는 개발 시 편하지만 프로덕션에서는 위험하다 (자동으로 스키마를 변경하기 때문)</li>
+<li>기본값을 제공해서 환경 변수가 없어도 로컬 개발이 가능하게 했다</li>
+</ul>
+<h1>TypeORM 연결 설정</h1>
+<h2>DatabaseModule 구성</h2>
+<p><code>database.module.ts</code>에서 TypeORM을 설정했다:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Module</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/common&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">TypeOrmModule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/typeorm&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">ConfigModule</span>, <span class="hljs-title class_">ConfigService</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/config&#x27;</span>;
+<span class="hljs-keyword">import</span> databaseConfig <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./database.config&#x27;</span>;
+
+<span class="hljs-meta">@Module</span>({
+  <span class="hljs-attr">imports</span>: [
+    <span class="hljs-title class_">ConfigModule</span>.<span class="hljs-title function_">forFeature</span>(databaseConfig),
+    <span class="hljs-title class_">TypeOrmModule</span>.<span class="hljs-title function_">forRootAsync</span>({
+      <span class="hljs-attr">imports</span>: [<span class="hljs-title class_">ConfigModule</span>],
+      <span class="hljs-attr">useFactory</span>: <span class="hljs-function">(<span class="hljs-params"><span class="hljs-attr">configService</span>: <span class="hljs-title class_">ConfigService</span></span>) =&gt;</span> ({
+        <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;mysql&#x27;</span>,
+        <span class="hljs-attr">host</span>: configService.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;database.host&#x27;</span>),
+        <span class="hljs-attr">port</span>: configService.<span class="hljs-property">get</span>&lt;<span class="hljs-built_in">number</span>&gt;(<span class="hljs-string">&#x27;database.port&#x27;</span>),
+        <span class="hljs-attr">username</span>: configService.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;database.username&#x27;</span>),
+        <span class="hljs-attr">password</span>: configService.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;database.password&#x27;</span>),
+        <span class="hljs-attr">database</span>: configService.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;database.database&#x27;</span>),
+        <span class="hljs-attr">entities</span>: [__dirname + <span class="hljs-string">&#x27;/../**/*.entity{.ts,.js}&#x27;</span>],
+        <span class="hljs-attr">synchronize</span>: configService.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;database.synchronize&#x27;</span>),
+        <span class="hljs-attr">logging</span>: configService.<span class="hljs-title function_">get</span>(<span class="hljs-string">&#x27;database.logging&#x27;</span>),
+      }),
+      <span class="hljs-attr">inject</span>: [<span class="hljs-title class_">ConfigService</span>],
+    }),
+  ],
+})
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">DatabaseModule</span> {}
+</code></pre>
+<h2>왜 forRootAsync를 사용했나?</h2>
+<p>처음에는 <code>forRoot</code>를 쓸까 고민했는데, <code>forRootAsync</code>를 선택한 이유:</p>
+<ol>
+<li>ConfigService를 주입받아 환경 변수를 읽을 수 있다</li>
+<li>비동기 설정이 필요한 경우를 대비할 수 있다</li>
+<li>의존성 주입 패턴을 일관되게 유지할 수 있다</li>
+</ol>
+<h2>entities 경로 설정 주의점</h2>
+<pre><code class="language-ts"><span class="hljs-attr">entities</span>: [__dirname + <span class="hljs-string">&#x27;/../**/*.entity{.ts,.js}&#x27;</span>]
+</code></pre>
+<p>이 부분이 중요했다. <code>**/*.entity{.ts,.js}</code> 패턴을 사용하면:</p>
+<ul>
+<li>개발 환경에서는 <code>.ts</code> 파일을 찾는다</li>
+<li>프로덕션 빌드 후에는 <code>.js</code> 파일을 찾는다</li>
+<li><code>**</code>는 모든 하위 디렉토리를 재귀적으로 탐색한다</li>
+</ul>
+<h1>엔티티 작성하기</h1>
+<h2>Board 엔티티</h2>
+<p>게시판 테이블을 표현하는 엔티티를 작성했다:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> {
+  <span class="hljs-title class_">Entity</span>,
+  <span class="hljs-title class_">Column</span>,
+  <span class="hljs-title class_">PrimaryGeneratedColumn</span>,
+  <span class="hljs-title class_">CreateDateColumn</span>,
+  <span class="hljs-title class_">UpdateDateColumn</span>,
+} <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;typeorm&#x27;</span>;
+
+<span class="hljs-meta">@Entity</span>(<span class="hljs-string">&#x27;board&#x27;</span>)
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Board</span> {
+  <span class="hljs-meta">@PrimaryGeneratedColumn</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;bigint&#x27;</span> })
+  <span class="hljs-attr">pk</span>: <span class="hljs-built_in">number</span>;
+
+  <span class="hljs-meta">@Column</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;varchar&#x27;</span>, <span class="hljs-attr">length</span>: <span class="hljs-number">128</span> })
+  <span class="hljs-attr">title</span>: <span class="hljs-built_in">string</span>;
+
+  <span class="hljs-meta">@Column</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;text&#x27;</span> })
+  <span class="hljs-attr">content</span>: <span class="hljs-built_in">string</span>;
+
+  <span class="hljs-meta">@Column</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;varchar&#x27;</span>, <span class="hljs-attr">length</span>: <span class="hljs-number">32</span>, <span class="hljs-attr">select</span>: <span class="hljs-literal">false</span> })
+  <span class="hljs-attr">password</span>: <span class="hljs-built_in">string</span>;
+
+  <span class="hljs-meta">@Column</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;view_count&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;int&#x27;</span>, <span class="hljs-attr">default</span>: <span class="hljs-number">0</span> })
+  <span class="hljs-attr">viewCount</span>: <span class="hljs-built_in">number</span>;
+
+  <span class="hljs-meta">@UpdateDateColumn</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;updated_at&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;timestamp&#x27;</span>, <span class="hljs-attr">nullable</span>: <span class="hljs-literal">true</span> })
+  <span class="hljs-attr">updatedAt</span>: <span class="hljs-title class_">Date</span> | <span class="hljs-literal">null</span>;
+
+  <span class="hljs-meta">@CreateDateColumn</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;created_at&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;timestamp&#x27;</span> })
+  <span class="hljs-attr">createdAt</span>: <span class="hljs-title class_">Date</span>;
+}
+</code></pre>
+<h3>엔티티 작성 시 배운 점들</h3>
+<p><strong>1. @PrimaryGeneratedColumn vs @PrimaryColumn</strong></p>
+<ul>
+<li><code>@PrimaryGeneratedColumn</code>을 사용하면 자동 증가하는 ID를 만들 수 있다</li>
+<li><code>bigint</code> 타입을 사용한 이유는 대규모 트래픽에서 int 범위를 초과할 수 있기 때문이다</li>
+</ul>
+<p><strong>2. select: false 옵션</strong></p>
+<pre><code class="language-ts"><span class="hljs-meta">@Column</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;varchar&#x27;</span>, <span class="hljs-attr">length</span>: <span class="hljs-number">32</span>, <span class="hljs-attr">select</span>: <span class="hljs-literal">false</span> })
+<span class="hljs-attr">password</span>: <span class="hljs-built_in">string</span>;
+</code></pre>
+<p>비밀번호 같은 민감한 정보는 기본 조회에서 제외하는 게 보안상 좋다. 필요할 때만 명시적으로 select해서 가져온다.</p>
+<p><strong>3. 컬럼명 매핑</strong></p>
+<pre><code class="language-ts"><span class="hljs-meta">@Column</span>({ <span class="hljs-attr">name</span>: <span class="hljs-string">&#x27;view_count&#x27;</span>, <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;int&#x27;</span>, <span class="hljs-attr">default</span>: <span class="hljs-number">0</span> })
+<span class="hljs-attr">viewCount</span>: <span class="hljs-built_in">number</span>;
+</code></pre>
+<p>DB에는 snake_case로 저장하고, TypeScript에서는 camelCase로 사용할 수 있다. <code>name</code> 옵션으로 매핑한다.</p>
+<p><strong>4. CreateDateColumn과 UpdateDateColumn</strong></p>
+<ul>
+<li><code>@CreateDateColumn</code>: 레코드 생성 시 자동으로 현재 시간 저장</li>
+<li><code>@UpdateDateColumn</code>: 레코드 수정 시 자동으로 현재 시간 갱신</li>
+<li>수동으로 관리하지 않아도 되니 편리하다</li>
+</ul>
+<h2>Comment 엔티티</h2>
+<p>간단한 댓글 엔티티도 만들었다:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Entity</span>, <span class="hljs-title class_">Column</span>, <span class="hljs-title class_">PrimaryColumn</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;typeorm&#x27;</span>;
+
+<span class="hljs-meta">@Entity</span>(<span class="hljs-string">&#x27;comment&#x27;</span>)
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">Comment</span> {
+  <span class="hljs-meta">@PrimaryColumn</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;bigint&#x27;</span> })
+  <span class="hljs-attr">pk</span>: <span class="hljs-built_in">number</span>;
+
+  <span class="hljs-meta">@Column</span>({ <span class="hljs-attr">type</span>: <span class="hljs-string">&#x27;text&#x27;</span> })
+  <span class="hljs-attr">content</span>: <span class="hljs-built_in">string</span>;
+}
+</code></pre>
+<p>아직은 단순하게 구성했다. 나중에 대규모 트래픽 테스트하면서 필요한 필드를 추가할 예정이다.</p>
+<h1>기본 컨트롤러와 서비스</h1>
+<h2>AppController</h2>
+<p>가장 기본적인 엔드포인트를 제공하는 컨트롤러:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Controller</span>, <span class="hljs-title class_">Get</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/common&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppService</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./app.service&#x27;</span>;
+
+<span class="hljs-meta">@Controller</span>()
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AppController</span> {
+  <span class="hljs-title function_">constructor</span>(<span class="hljs-params"><span class="hljs-keyword">private</span> <span class="hljs-keyword">readonly</span> <span class="hljs-attr">appService</span>: <span class="hljs-title class_">AppService</span></span>) {}
+
+  <span class="hljs-meta">@Get</span>()
+  <span class="hljs-title function_">getHello</span>(): <span class="hljs-built_in">string</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-property">appService</span>.<span class="hljs-title function_">getHello</span>();
+  }
+}
+</code></pre>
+<p>NestJS의 의존성 주입이 작동하는 부분이다. <code>AppService</code>를 생성자에서 주입받아 사용한다.</p>
+<h2>AppService</h2>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Injectable</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/common&#x27;</span>;
+
+<span class="hljs-meta">@Injectable</span>()
+<span class="hljs-keyword">export</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">AppService</span> {
+  <span class="hljs-title function_">getHello</span>(): <span class="hljs-built_in">string</span> {
+    <span class="hljs-keyword">return</span> <span class="hljs-string">&#x27;Hello World!&#x27;</span>;
+  }
+}
+</code></pre>
+<p><code>@Injectable()</code> 데코레이터를 붙이면 NestJS의 IoC 컨테이너가 관리하는 프로바이더가 된다.</p>
+<h1>애플리케이션 실행</h1>
+<h2>main.ts</h2>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">NestFactory</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/core&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppModule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./app.module&#x27;</span>;
+
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">bootstrap</span>(<span class="hljs-params"></span>) {
+  <span class="hljs-keyword">const</span> app = <span class="hljs-keyword">await</span> <span class="hljs-title class_">NestFactory</span>.<span class="hljs-title function_">create</span>(<span class="hljs-title class_">AppModule</span>);
+  <span class="hljs-keyword">await</span> app.<span class="hljs-title function_">listen</span>(process.<span class="hljs-property">env</span>.<span class="hljs-property">PORT</span> ?? <span class="hljs-number">3000</span>);
+}
+<span class="hljs-title function_">bootstrap</span>();
+</code></pre>
+<p>간단하다. <code>NestFactory.create()</code>로 애플리케이션 인스턴스를 생성하고, <code>listen()</code>으로 서버를 시작한다.</p>
+<h1>테스트 코드 살펴보기</h1>
+<p>NestJS는 기본적으로 테스트 코드를 제공한다:</p>
+<pre><code class="language-ts"><span class="hljs-keyword">import</span> { <span class="hljs-title class_">Test</span>, <span class="hljs-title class_">TestingModule</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;@nestjs/testing&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppController</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./app.controller&#x27;</span>;
+<span class="hljs-keyword">import</span> { <span class="hljs-title class_">AppService</span> } <span class="hljs-keyword">from</span> <span class="hljs-string">&#x27;./app.service&#x27;</span>;
+
+<span class="hljs-title function_">describe</span>(<span class="hljs-string">&#x27;AppController&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+  <span class="hljs-keyword">let</span> <span class="hljs-attr">appController</span>: <span class="hljs-title class_">AppController</span>;
+
+  <span class="hljs-title function_">beforeEach</span>(<span class="hljs-title function_">async</span> () =&gt; {
+    <span class="hljs-keyword">const</span> <span class="hljs-attr">app</span>: <span class="hljs-title class_">TestingModule</span> = <span class="hljs-keyword">await</span> <span class="hljs-title class_">Test</span>.<span class="hljs-title function_">createTestingModule</span>({
+      <span class="hljs-attr">controllers</span>: [<span class="hljs-title class_">AppController</span>],
+      <span class="hljs-attr">providers</span>: [<span class="hljs-title class_">AppService</span>],
+    }).<span class="hljs-title function_">compile</span>();
+
+    appController = app.<span class="hljs-property">get</span>&lt;<span class="hljs-title class_">AppController</span>&gt;(<span class="hljs-title class_">AppController</span>);
+  });
+
+  <span class="hljs-title function_">describe</span>(<span class="hljs-string">&#x27;root&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">it</span>(<span class="hljs-string">&#x27;should return &quot;Hello World!&quot;&#x27;</span>, <span class="hljs-function">() =&gt;</span> {
+      <span class="hljs-title function_">expect</span>(appController.<span class="hljs-title function_">getHello</span>()).<span class="hljs-title function_">toBe</span>(<span class="hljs-string">&#x27;Hello World!&#x27;</span>);
+    });
+  });
+});
+</code></pre>
+<p><code>Test.createTestingModule()</code>을 사용하면 실제 모듈 구조를 그대로 테스트 환경에서 재현할 수 있다. 대규모 트래픽 테스트를 진행하기 전에 단위 테스트로 기본 동작을 검증하는 게 중요하다.</p>
+<h1>다음 단계는?</h1>
+<p>이제 기본 세팅이 완료됐다. 앞으로 진행할 작업들:</p>
+<ol>
+<li><strong>Board API 구현</strong> - CRUD 엔드포인트 작성</li>
+<li><strong>대량 데이터 생성</strong> - 부하 테스트용 더미 데이터 삽입</li>
+<li><strong>부하 테스트 시나리오 작성</strong> - K6나 Artillery 같은 도구 사용</li>
+<li><strong>성능 병목 지점 파악</strong> - DB 쿼리, 메모리 사용량 모니터링</li>
+<li><strong>최적화 적용</strong> - 인덱싱, 캐싱, 커넥션 풀 튜닝</li>
+<li><strong>결과 비교 및 분석</strong> - 최적화 전후 성능 차이 측정</li>
+</ol>
+<p>TypeORM의 <code>synchronize</code> 옵션으로 개발 초기에는 빠르게 스키마를 동기화하지만, 실제 프로덕션에서는 마이그레이션을 사용해야 한다. 이 부분도 나중에 정리할 예정이다.</p>
+<h1>핵심 포인트 정리</h1>
+<ul>
+<li>NestJS는 <strong>모듈 기반 아키텍처</strong>를 사용한다</li>
+<li>TypeORM 연결은 <strong>forRootAsync</strong>를 사용해 환경 변수를 주입받는다</li>
+<li>엔티티 작성 시 <strong>select: false, CreateDateColumn</strong> 같은 옵션을 잘 활용한다</li>
+<li><strong>synchronize는 개발용</strong>, 프로덕션에서는 마이그레이션을 사용한다</li>
+<li>대규모 트래픽 대비 <strong>bigint 타입</strong> 사용을 고려한다</li>
+</ul>
+</section><a class="next" href="../kotlin/">다음 글 ↗　Kotlin</a></article></main><footer><a href="../">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>

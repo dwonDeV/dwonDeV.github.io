@@ -1,0 +1,308 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HashMap의 내부 동작 원리와 시간 복잡도 · Dwon</title><meta name="description" content="전화번호부 예제로 살펴본 해시 충돌과 검색 비용"><link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../code.css">
+<header><a href="../"><span>✳</span> Dwon</a><a href="https://github.com/dwonDeV">GitHub ↗</a></header>
+<main>
+ <article><a href="../">← 전체 글</a><div class="label">Theory / 03</div><h1>HashMap의 내부 동작 원리와 시간 복잡도</h1>
+ <section><h1>HashMap이 뭔지 확실히 알았다</h1>
+<p>BST를 공부하다가 HashMap을 비교하는 질문이 나와서 공부하게 됐다.</p>
+<h2>Key-Value 저장 방식</h2>
+<p>전화번호부를 떠올려보면 이해하기 쉽다.</p>
+<pre><code class="language-javascript">이름(Key)  → 전화번호(Value)
+&quot;철수&quot;     → &quot;010-XXXX-5678&quot;
+&quot;영희&quot;     → &quot;010-XXXX-5432&quot;
+&quot;민수&quot;     → &quot;010-XXXX-6666&quot;
+</code></pre>
+<p><strong>사물함에 비유해봤다:</strong></p>
+<ul>
+<li>사물함 번호만 알면 바로 찾을 수 있다</li>
+<li>다른 사물함을 하나씩 열어볼 필요가 없다</li>
+</ul>
+<hr>
+<h1>해시 함수라는 게 핵심이었다</h1>
+<h2>해시 함수의 역할을 이해했다</h2>
+<p><strong>&quot;Key를 숫자로 바꾸는 마법&quot;</strong></p>
+<pre><code class="language-javascript">Key        해시 함수       숫자(인덱스)
+&quot;철수&quot;   ─────────→        3
+&quot;영희&quot;   ─────────→        7
+&quot;민수&quot;   ─────────→        1
+</code></pre>
+<p>이렇게 하면 배열의 인덱스로 바로 접근할 수 있겠구나 싶었다.</p>
+<h2>내부가 배열로 되어 있다</h2>
+<p>HashMap은 내부에 배열을 가지고 있다.</p>
+<pre><code class="language-javascript">인덱스    저장된 데이터
+[0]       (비어있음)
+[1]       &quot;민수&quot; → &quot;010-XXXX-6666&quot;
+[2]       (비어있음)
+[3]       &quot;철수&quot; → &quot;010-XXXX-5678&quot;
+[4]       (비어있음)
+[5]       (비어있음)
+[6]       (비어있음)
+[7]       &quot;영희&quot; → &quot;010-XXXX-5432&quot;
+</code></pre>
+<p>배열이니까 인덱스로 바로 접근할 수 있다!</p>
+<hr>
+<h1>데이터를 저장하는 과정을 따라해봤다</h1>
+<h2><code>map.put(&quot;철수&quot;, &quot;010-XXXX-5678&quot;)</code> 하면?</h2>
+<p>단계별로 확인해봤다:</p>
+<p><strong>1단계: 해시 값 계산</strong></p>
+<pre><code class="language-java">int hash = hashCode(&quot;철수&quot;);  // 예: 12345
+</code></pre>
+<p><strong>2단계: 배열 인덱스 계산</strong></p>
+<pre><code class="language-java">int index = hash % 배열크기;  // 12345 % 16 = 3
+</code></pre>
+<p><strong>3단계: 해당 인덱스에 저장</strong></p>
+<pre><code class="language-javascript">[3] ← &quot;철수&quot; → &quot;010-XXXX-5678&quot;
+</code></pre>
+<h2>흐름을 그려봤다</h2>
+<pre><code class="language-javascript">&quot;철수&quot; 입력
+    ↓
+hashCode() 함수
+    ↓
+12345 (해시값)
+    ↓
+12345 % 16 = 3 (인덱스)
+    ↓
+[0] [1] [2] [3] [4] ...
+             ↑
+        여기 저장!
+</code></pre>
+<p>간단하구나. 해시 계산 → 인덱스 계산 → 저장!</p>
+<hr>
+<h1>데이터를 찾는 과정도 해봤다</h1>
+<h2><code>map.get(&quot;철수&quot;)</code> 하면?</h2>
+<p><strong>1단계: 똑같이 해시 값 계산</strong></p>
+<pre><code class="language-java">int hash = hashCode(&quot;철수&quot;);  // 12345
+int index = hash % 16;        // 3
+</code></pre>
+<p><strong>2단계: 해당 인덱스에서 바로 가져오기</strong></p>
+<pre><code class="language-javascript">[3]에 가서 값 가져옴 → &quot;010-XXXX-5678&quot;
+</code></pre>
+<p><strong>배열이니까 인덱스로 바로 접근!</strong> 엄청 빠르다. O(1)!</p>
+<p>이래서 HashMap이 빠르구나 이해했다.</p>
+<hr>
+<h1>문제 상황을 발견했다 - 충돌</h1>
+<h2>해시값이 같을 수 있다</h2>
+<p>만약 &quot;철수&quot;와 &quot;영수&quot;의 해시값이 같은 인덱스를 가리킨다면?</p>
+<pre><code class="language-javascript">&quot;철수&quot; → hash → 12345 % 16 = 3
+&quot;영수&quot; → hash → 51234 % 16 = 3  ← 똑같은 3번!
+</code></pre>
+<p><strong>둘 다 [3]에 저장하려고 하네?</strong> 이게 **충돌(Collision)**​이다.</p>
+<h2>해결 방법 1: Chaining</h2>
+<p>Java HashMap은 같은 인덱스에 <strong>연결 리스트로 연결</strong>한다.</p>
+<pre><code class="language-javascript">[3] → [&quot;철수&quot;:&quot;010-1234&quot;] → [&quot;영수&quot;:&quot;010-9999&quot;]
+      ↑첫번째              ↑두번째
+</code></pre>
+<p>시각적으로 보면:</p>
+<pre><code class="language-javascript">배열 인덱스
+[0]  →  null
+[1]  →  null
+[2]  →  null
+[3]  →  ●──→●──→null
+        │    │
+     &quot;철수&quot; &quot;영수&quot;
+[4]  →  null
+...
+</code></pre>
+<p>이렇게 하면 충돌을 해결할 수 있겠구나.</p>
+<h2>해결 방법 2: 트리로 변환 (Java 8+)</h2>
+<p>중요한 걸 배웠다. <strong>리스트가 8개 이상 차면 트리로 바꾼다!</strong></p>
+<pre><code class="language-javascript">리스트 길이 &lt; 8개:  연결 리스트
+리스트 길이 ≥ 8개:  Red-Black 트리로 변환
+</code></pre>
+<p>이유를 생각해봤다:</p>
+<ul>
+<li>리스트 탐색: O(n) - 느림</li>
+<li>트리 탐색: O(log n) - 빠름</li>
+</ul>
+<p>시각화:</p>
+<pre><code class="language-javascript">Before (리스트):              After (트리):
+[3] → ●→●→●→●→●→●→●→●        [3] →     ●
+     8개 이상...                      /   \
+     O(n)                           ●     ●
+                                   / \   / \
+                                  ●  ● ●  ●
+                                 O(log n)
+</code></pre>
+<p>BST 공부한 게 여기서 도움이 되네!</p>
+<hr>
+<h1>용량이 부족하면 자동 확장된다</h1>
+<h2>Load Factor라는 개념</h2>
+<p>HashMap은 <strong>너무 꽉 차면 크기를 늘린다</strong>.</p>
+<pre><code class="language-javascript">Load Factor = 저장된 데이터 / 배열 크기
+</code></pre>
+<p><strong>기본값: 0.75 (75%)</strong></p>
+<h2>확장 과정을 따라해봤다</h2>
+<h3>초기 상태 (크기: 16)</h3>
+<pre><code class="language-javascript">[0] [1] [2] [3] [4] ... [15]
+ ●   ●       ●   ●      ●
+ 
+총 12개 저장됨
+12 / 16 = 0.75  ← 75%! 임계점 도달!
+</code></pre>
+<h3>확장 발동!</h3>
+<p><strong>1. 새로운 배열 생성 (크기 2배)</strong></p>
+<pre><code class="language-javascript">기존: 16 → 새로운: 32
+</code></pre>
+<p><strong>2. 모든 데이터를 새 배열로 재배치 (rehashing)</strong></p>
+<pre><code class="language-javascript">기존 [3]의 &quot;철수&quot;
+→ 새로운 해시 계산
+→ 12345 % 32 = 13
+→ 새 배열의 [13]에 저장
+</code></pre>
+<p><strong>주의할 점:</strong> 이 과정은 모든 데이터를 다시 배치하기 때문에 <strong>느리다!</strong></p>
+<hr>
+<h1>시간 복잡도를 정리했다</h1>
+<h2>이상적인 경우 (충돌 없음)</h2>
+<table>
+<thead>
+<tr>
+<th>연산</th>
+<th>시간 복잡도</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>put</td>
+<td>O(1)</td>
+<td>해시 계산 → 인덱스 접근 → 저장</td>
+</tr>
+<tr>
+<td>get</td>
+<td>O(1)</td>
+<td>해시 계산 → 인덱스 접근 → 조회</td>
+</tr>
+<tr>
+<td>remove</td>
+<td>O(1)</td>
+<td>해시 계산 → 인덱스 접근 → 삭제</td>
+</tr>
+</tbody>
+</table>
+<p><strong>평균 O(1)! 엄청 빠르다.</strong></p>
+<h2>최악의 경우 (모두 한 곳에 충돌)</h2>
+<pre><code class="language-javascript">[0]  →  null
+[1]  →  null
+[2]  →  null
+[3]  →  ●→●→●→●→●→●→●→●
+        모든 데이터가 여기 모임!
+[4]  →  null
+...
+</code></pre>
+<p><strong>Java 7 이하:</strong></p>
+<ul>
+<li>리스트만 사용 → <strong>O(n)</strong> (느림)</li>
+</ul>
+<p><strong>Java 8 이상:</strong></p>
+<ul>
+<li>8개 이상이면 트리로 변환 → <strong>O(log n)</strong> (괜찮음)</li>
+</ul>
+<h2>정리</h2>
+<pre><code class="language-javascript">평균: O(1)
+최악(Java 8+): O(log n)
+최악(Java 7): O(n)
+</code></pre>
+<hr>
+<h1>BST와 비교해봤다</h1>
+<h2>HashMap vs TreeMap</h2>
+<table>
+<thead>
+<tr>
+<th>특징</th>
+<th>HashMap</th>
+<th>TreeMap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>자료구조</td>
+<td>해시 테이블</td>
+<td>Red-Black 트리</td>
+</tr>
+<tr>
+<td>시간 복잡도</td>
+<td>O(1)</td>
+<td>O(log n)</td>
+</tr>
+<tr>
+<td>순서</td>
+<td>없음</td>
+<td>Key 정렬</td>
+</tr>
+<tr>
+<td>null Key</td>
+<td>허용</td>
+<td>불허</td>
+</tr>
+<tr>
+<td>사용 케이스</td>
+<td>빠른 조회</td>
+<td>정렬/범위 검색</td>
+</tr>
+</tbody>
+</table>
+<h3>언제 뭘 쓸까?</h3>
+<p><strong>HashMap을 쓰는 경우:</strong></p>
+<ul>
+<li>빠른 조회가 중요할 때</li>
+<li>순서가 필요 없을 때</li>
+</ul>
+<p><strong>TreeMap을 쓰는 경우:</strong></p>
+<ul>
+<li>정렬된 순서가 필요할 때</li>
+<li>범위 검색이 필요할 때 (예: 1000원~5000원 상품)</li>
+</ul>
+<hr>
+<h1>실제로 사용해봤다</h1>
+<h2>Java로 테스트</h2>
+<pre><code class="language-java">HashMap&lt;String, String&gt; map = new HashMap&lt;&gt;();
+map.put(&quot;철수&quot;, &quot;010-XXXX-5678&quot;);
+map.put(&quot;영희&quot;, &quot;010-XXXX-5432&quot;);
+
+System.out.println(map.get(&quot;철수&quot;));  // &quot;010-XXXX-5678&quot;
+</code></pre>
+<p>바로 찾아진다. 빠르다!</p>
+<h2>초기 용량 설정</h2>
+<p>1000개를 저장할 거라면?</p>
+<pre><code class="language-javascript">예상 데이터: 1000개
+초기 용량: 1000 / 0.75 = 1333 → 1500으로 설정
+</code></pre>
+<pre><code class="language-java"><span class="hljs-type">HashMap</span>&lt;Integer, String&gt; <span class="hljs-variable">map</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">HashMap</span>&lt;&gt;(<span class="hljs-number">1500</span>);
+</code></pre>
+<p>이렇게 하면 rehashing 횟수를 줄일 수 있다.</p>
+<hr>
+<h1>핵심 요약</h1>
+<p>학습하면서 정리한 핵심:</p>
+<ol>
+<li><strong>HashMap = 배열 + 해시 함수 + 충돌 처리</strong></li>
+<li><strong>평균 O(1)의 빠른 성능</strong></li>
+<li><strong>충돌 발생 시: 리스트 → 8개 이상이면 트리</strong></li>
+<li><strong>75% 차면 자동으로 2배 확장</strong></li>
+<li><strong>빠른 조회가 필요하면 HashMap, 정렬이 필요하면 TreeMap</strong></li>
+</ol>
+<h2>동작 흐름 정리</h2>
+<pre><code class="language-javascript">Key 입력
+   ↓
+해시 함수 (Key → 숫자)
+   ↓
+배열 인덱스 계산
+   ↓
+저장/조회 (O(1))
+   ↓
+충돌 발생? → 리스트/트리로 해결
+</code></pre>
+<h2>장단점</h2>
+<p><strong>장점:</strong></p>
+<p>✅ 평균 O(1)의 빠른 성능</p>
+<p>✅ Key로 직접 접근 가능</p>
+<p>✅ 구현이 비교적 간단</p>
+<p><strong>단점:</strong></p>
+<p>❌ 순서 보장 안 됨</p>
+<p>❌ 해시 충돌 발생 가능</p>
+<p>❌ Resize 시 성능 저하</p>
+<p>❌ 메모리 오버헤드 (Load Factor로 인한 빈 공간)</p>
+<hr>
+<h1>실무에서의 경험</h1>
+<p>커머스 프로젝트에서 상품 정보를 빠르게 조회하는 기능을 만들 때 HashMap을 사용했다. 상품 ID를 Key로 하고 상품 객체를 Value로 저장해서 O(1)에 조회할 수 있었다.</p>
+<p>다만 가격 범위로 필터링하는 기능은 데이터베이스의 B-Tree 인덱스를 사용했다. HashMap으로는 범위 검색이 어려워서 그런 경우에는 BST 계열이 더 적합하다는 걸 배웠다.</p>
+<p>면접에서 이런 실무 경험을 같이 설명하면 좋을 것 같다!</p>
+</section><a class="next" href="../gradle/">다음 글 ↗　Gradle</a></article></main><footer><a href="../">Dwon / 개발 노트</a><a href="#">맨 위로 ↑</a></footer></html>
