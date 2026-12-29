@@ -101,7 +101,7 @@ const highlights={
 const contacts=`<div class="links socials">
 <a href="mailto:dowon.kang95@gmail.com">dowon.kang95@gmail.com ↗</a>
 <a href="https://github.com/dwonDeV">GitHub ↗</a>
-<a href="https://www.linkedin.com/in/%EB%91%90%EC%9B%90-%EA%B0%95-293bb9397/">LinkedIn ↗</a>
+<a href="https://www.linkedin.com/in/duwon-kang-293bb9397/">LinkedIn ↗</a>
 <a href="https://developer-dwon.tistory.com/">Tistory ↗</a></div>`
 function media(slug,name,files,images){
  if(files.length!==images.length)throw Error('Review new images for '+slug)
